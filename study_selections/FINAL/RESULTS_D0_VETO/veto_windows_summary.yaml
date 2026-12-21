@@ -1,0 +1,347 @@
+channels:
+- KKK
+- KPIPI
+- KPIK
+- PIPIPI
+means:
+  'true':
+    mu_mev: 1863.8675192367118
+    sigma_mev: 7.32747926416221
+    spread_mev: 0.7321387128557576
+    sigma_range_mev:
+    - 6.193644303366102
+    - 8.34916673438705
+    n_fits: 6
+    fits:
+    - KKK:B_M13_KK
+    - KPIPI:B_M13_Kpi
+    - KPIPI:B_M23_pipi
+    - KPIK:B_M13_KK
+    - KPIK:B_M23_piK
+    - PIPIPI:B_M13_pipi
+  mis:
+    mu_mev: 1863.7886670909138
+    sigma_mev: 8.399333388004889
+    spread_mev: 1.9006308822691338
+    sigma_range_mev:
+    - 5.6394795024801985
+    - 11.255560667697095
+    n_fits: 12
+    fits:
+    - KKK:B_M13_Kpi
+    - KKK:B_M13_piK
+    - KKK:B_M23_Kpi
+    - KKK:B_M23_piK
+    - KPIPI:B_M13_KK
+    - KPIK:B_M13_Kpi
+    - KPIK:B_M13_piK
+    - KPIK:B_M23_KK
+    - PIPIPI:B_M13_Kpi
+    - PIPIPI:B_M13_piK
+    - PIPIPI:B_M23_Kpi
+    - PIPIPI:B_M23_piK
+fits:
+- channel: KKK
+  variable: B_M13_KK
+  class: 'true'
+  mu_mev: 1864.0031765897554
+  sigma_eff_mev: 6.703045423924248
+  chi2_ndf: 1.9419299819174518
+  used: true
+  reason: ''
+- channel: KKK
+  variable: B_M13_Kpi
+  class: mis
+  mu_mev: 1863.3959619936745
+  sigma_eff_mev: 10.516028219762987
+  chi2_ndf: 2.2499358212466882
+  used: true
+  reason: ''
+- channel: KKK
+  variable: B_M13_piK
+  class: mis
+  mu_mev: 1863.6611620969334
+  sigma_eff_mev: 10.094857717171632
+  chi2_ndf: 1.0649568945610859
+  used: true
+  reason: ''
+- channel: KKK
+  variable: B_M23_Kpi
+  class: mis
+  mu_mev: 1863.365180581098
+  sigma_eff_mev: 10.275897955798039
+  chi2_ndf: 1.834900985719087
+  used: true
+  reason: ''
+- channel: KKK
+  variable: B_M23_piK
+  class: mis
+  mu_mev: 1863.5975216247662
+  sigma_eff_mev: 9.534210239055286
+  chi2_ndf: 0.8664531138017654
+  used: true
+  reason: ''
+- channel: KPIPI
+  variable: B_M13_KK
+  class: mis
+  mu_mev: 1863.863603702555
+  sigma_eff_mev: 6.816195645237578
+  chi2_ndf: 1.3623322887143476
+  used: true
+  reason: ''
+- channel: KPIPI
+  variable: B_M13_Kpi
+  class: 'true'
+  mu_mev: 1863.8175655134032
+  sigma_eff_mev: 7.12346269498159
+  chi2_ndf: 4.549502477388543
+  used: true
+  reason: ''
+- channel: KPIPI
+  variable: B_M23_Kpi
+  class: mis
+  mu_mev: 1863.44805287699
+  sigma_eff_mev: 13.175149916091552
+  chi2_ndf: 2.162324291925955
+  used: false
+  reason: 'parametro no limite do fit: sigma_cb'
+- channel: KPIPI
+  variable: B_M23_pipi
+  class: 'true'
+  mu_mev: 1863.8754307916809
+  sigma_eff_mev: 8.34916673438705
+  chi2_ndf: 1.370708313444938
+  used: true
+  reason: ''
+- channel: KPIK
+  variable: B_M13_KK
+  class: 'true'
+  mu_mev: 1863.9469078567122
+  sigma_eff_mev: 6.193644303366102
+  chi2_ndf: 3.3214455401674394
+  used: true
+  reason: ''
+- channel: KPIK
+  variable: B_M13_Kpi
+  class: mis
+  mu_mev: 1863.38662874954
+  sigma_eff_mev: 9.363907233038171
+  chi2_ndf: 2.70852845499981
+  used: true
+  reason: ''
+- channel: KPIK
+  variable: B_M13_piK
+  class: mis
+  mu_mev: 1863.4586584970432
+  sigma_eff_mev: 11.255560667697095
+  chi2_ndf: 1.3094330050599159
+  used: true
+  reason: ''
+- channel: KPIK
+  variable: B_M23_KK
+  class: mis
+  mu_mev: 1864.2140614896334
+  sigma_eff_mev: 5.6394795024801985
+  chi2_ndf: 1.144373651200101
+  used: true
+  reason: ''
+- channel: KPIK
+  variable: B_M23_piK
+  class: 'true'
+  mu_mev: 1863.9543489172531
+  sigma_eff_mev: 7.71767522430233
+  chi2_ndf: 1.2137853730975692
+  used: true
+  reason: ''
+- channel: PIPIPI
+  variable: B_M13_Kpi
+  class: mis
+  mu_mev: 1864.0364647760914
+  sigma_eff_mev: 6.686511012192867
+  chi2_ndf: 0.9276079472538167
+  used: true
+  reason: ''
+- channel: PIPIPI
+  variable: B_M13_piK
+  class: mis
+  mu_mev: 1864.815808829612
+  sigma_eff_mev: 8.00457359294843
+  chi2_ndf: 1.0101739765542295
+  used: true
+  reason: ''
+- channel: PIPIPI
+  variable: B_M13_pipi
+  class: 'true'
+  mu_mev: 1863.6076857514663
+  sigma_eff_mev: 7.877881204011934
+  chi2_ndf: 1.247318291129868
+  used: true
+  reason: ''
+- channel: PIPIPI
+  variable: B_M23_Kpi
+  class: mis
+  mu_mev: 1864.055021359389
+  sigma_eff_mev: 6.5129054394336645
+  chi2_ndf: 1.0356109181918454
+  used: true
+  reason: ''
+- channel: PIPIPI
+  variable: B_M23_piK
+  class: mis
+  mu_mev: 1863.6139313906306
+  sigma_eff_mev: 6.091873431242717
+  chi2_ndf: 1.2077431427941416
+  used: true
+  reason: ''
+windows:
+  KKK:
+  - variable: B_M13_KK
+    class: 'true'
+    lo_mev: 1827.2301
+    hi_mev: 1940.8219
+    plain_lo_mev: 1827.2301
+    plain_hi_mev: 1885.85
+    source: media dos fits (true) - 5 / + 3 sigma + strip
+  - variable: B_M23_KK
+    class: 'true'
+    lo_mev: 1827.2301
+    hi_mev: 1940.8219
+    plain_lo_mev: 1827.2301
+    plain_hi_mev: 1885.85
+    source: media dos fits (true) - 5 / + 3 sigma + strip
+  - variable: B_M13_piK
+    class: mis
+    lo_mev: 1821.792
+    hi_mev: 1888.9867
+    plain_lo_mev: 1821.792
+    plain_hi_mev: 1888.9867
+    source: media dos fits (mis) - 5 / + 3 sigma
+  - variable: B_M23_piK
+    class: mis
+    lo_mev: 1821.792
+    hi_mev: 1888.9867
+    plain_lo_mev: 1821.792
+    plain_hi_mev: 1888.9867
+    source: media dos fits (mis) - 5 / + 3 sigma
+  - variable: B_M13_Kpi
+    class: mis
+    lo_mev: 1821.792
+    hi_mev: 1888.9867
+    plain_lo_mev: 1821.792
+    plain_hi_mev: 1888.9867
+    source: media dos fits (mis) - 5 / + 3 sigma
+  - variable: B_M23_Kpi
+    class: mis
+    lo_mev: 1821.792
+    hi_mev: 1888.9867
+    plain_lo_mev: 1821.792
+    plain_hi_mev: 1888.9867
+    source: media dos fits (mis) - 5 / + 3 sigma
+  KPIPI:
+  - variable: B_M23_pipi
+    class: 'true'
+    lo_mev: 1812.5752
+    hi_mev: 1900.5049
+    plain_lo_mev: 1812.5752
+    plain_hi_mev: 1900.5049
+    source: media dos fits (true) - 7 / + 5 sigma
+  - variable: B_M13_Kpi
+    class: 'true'
+    lo_mev: 1812.5752
+    hi_mev: 1900.5049
+    plain_lo_mev: 1812.5752
+    plain_hi_mev: 1900.5049
+    source: media dos fits (true) - 7 / + 5 sigma
+  - variable: B_M23_Kpi
+    class: mis
+    lo_mev: 1804.9933
+    hi_mev: 1905.7853
+    plain_lo_mev: 1804.9933
+    plain_hi_mev: 1905.7853
+    source: media dos fits (mis) - 7 / + 5 sigma
+  - variable: B_M13_KK
+    class: mis
+    lo_mev: 1804.9933
+    hi_mev: 1905.7853
+    plain_lo_mev: 1804.9933
+    plain_hi_mev: 1905.7853
+    source: media dos fits (mis) - 7 / + 5 sigma
+  KPIK:
+  - variable: B_M23_piK
+    class: 'true'
+    lo_mev: 1786.9173
+    hi_mev: 1893.1774
+    plain_lo_mev: 1819.9026
+    plain_hi_mev: 1893.1774
+    source: media dos fits (true) - 6 / + 4 sigma + strip
+  - variable: B_M13_KK
+    class: 'true'
+    lo_mev: 1819.9026
+    hi_mev: 1940.8219
+    plain_lo_mev: 1819.9026
+    plain_hi_mev: 1893.1774
+    source: media dos fits (true) - 6 / + 4 sigma + strip
+  - variable: B_M13_Kpi
+    class: mis
+    lo_mev: 1813.3927
+    hi_mev: 1897.386
+    plain_lo_mev: 1813.3927
+    plain_hi_mev: 1897.386
+    source: media dos fits (mis) - 6 / + 4 sigma
+  - variable: B_M13_piK
+    class: mis
+    lo_mev: 1813.3927
+    hi_mev: 1897.386
+    plain_lo_mev: 1813.3927
+    plain_hi_mev: 1897.386
+    source: media dos fits (mis) - 6 / + 4 sigma
+  - variable: B_M23_KK
+    class: mis
+    lo_mev: 1813.3927
+    hi_mev: 1897.386
+    plain_lo_mev: 1813.3927
+    plain_hi_mev: 1897.386
+    source: media dos fits (mis) - 6 / + 4 sigma
+  PIPIPI:
+  - variable: B_M13_pipi
+    class: 'true'
+    lo_mev: 1786.9173
+    hi_mev: 1885.85
+    plain_lo_mev: 1827.2301
+    plain_hi_mev: 1885.85
+    source: media dos fits (true) - 5 / + 3 sigma + strip
+  - variable: B_M23_pipi
+    class: 'true'
+    lo_mev: 1786.9173
+    hi_mev: 1885.85
+    plain_lo_mev: 1827.2301
+    plain_hi_mev: 1885.85
+    source: media dos fits (true) - 5 / + 3 sigma + strip
+  - variable: B_M13_Kpi
+    class: mis
+    lo_mev: 1821.792
+    hi_mev: 1888.9867
+    plain_lo_mev: 1821.792
+    plain_hi_mev: 1888.9867
+    source: media dos fits (mis) - 5 / + 3 sigma
+  - variable: B_M23_Kpi
+    class: mis
+    lo_mev: 1821.792
+    hi_mev: 1888.9867
+    plain_lo_mev: 1821.792
+    plain_hi_mev: 1888.9867
+    source: media dos fits (mis) - 5 / + 3 sigma
+  - variable: B_M13_piK
+    class: mis
+    lo_mev: 1821.792
+    hi_mev: 1888.9867
+    plain_lo_mev: 1821.792
+    plain_hi_mev: 1888.9867
+    source: media dos fits (mis) - 5 / + 3 sigma
+  - variable: B_M23_piK
+    class: mis
+    lo_mev: 1821.792
+    hi_mev: 1888.9867
+    plain_lo_mev: 1821.792
+    plain_hi_mev: 1888.9867
+    source: media dos fits (mis) - 5 / + 3 sigma

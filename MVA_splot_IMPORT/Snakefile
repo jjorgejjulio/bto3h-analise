@@ -1,0 +1,36 @@
+import os
+import sys
+
+MVASPLOT_DIR = workflow.current_basedir
+sys.path.insert(0, MVASPLOT_DIR)
+from mvasplot import config as mvasplot_config
+
+MVASPLOT_CONFIG = os.path.abspath(config.get("mvasplot_config") or os.environ.get("MVASPLOT_CONFIG")
+                                  or os.path.join(MVASPLOT_DIR, "config.yaml"))
+MVASPLOT_CFG = mvasplot_config.load(MVASPLOT_CONFIG)
+MVASPLOT_ON = mvasplot_config.steps(MVASPLOT_CFG)
+MVASPLOT_IO = mvasplot_config.workflow_io(MVASPLOT_CFG)
+MVASPLOT_RUN = os.path.join(MVASPLOT_DIR, "run.py")
+MVASPLOT_PYTHON = str(MVASPLOT_CFG.get("python") or "python")
+MVASPLOT_THREADS = int(MVASPLOT_CFG.get("n_threads", 8))
+MVASPLOT_LOGS = mvasplot_config.out_dir(MVASPLOT_CFG, "logs")
+
+
+rule mvasplot_all:
+    input:
+        [f for _, out in MVASPLOT_IO.values() for step in mvasplot_config.STEPS if MVASPLOT_ON[step] for f in out[step]]
+
+
+for _mvasplot_ch, (_mvasplot_in, _mvasplot_out) in MVASPLOT_IO.items():
+    for _mvasplot_step in mvasplot_config.STEPS:
+        if not MVASPLOT_ON[_mvasplot_step]:
+            continue
+
+        rule:
+            name: f"mvasplot_{_mvasplot_step}_{_mvasplot_ch}"
+            input: _mvasplot_in[_mvasplot_step]
+            output: _mvasplot_out[_mvasplot_step]
+            params: python=MVASPLOT_PYTHON, run=MVASPLOT_RUN, config=MVASPLOT_CONFIG, channel=_mvasplot_ch, step=_mvasplot_step
+            threads: MVASPLOT_THREADS
+            log: os.path.join(MVASPLOT_LOGS, f"{_mvasplot_step}_{_mvasplot_ch}.log")
+            shell: '{params.python} "{params.run}" --config "{params.config}" --channel {params.channel} --step {params.step} --threads {threads} > "{log}" 2>&1'

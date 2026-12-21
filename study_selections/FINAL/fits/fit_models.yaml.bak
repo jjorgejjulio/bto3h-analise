@@ -1,0 +1,110 @@
+# =============================================================================
+# Modelo de massa do B -- UM lugar so para TODOS os fits de dado do pipeline:
+#   PID tight (steps/PID_TIGHT_*.py), sPlot (utils_selections/splot.py), threshold do MVA (MVA/mva/threshold.py)
+#   e fit final (FINAL_FIT/: fit dos dados todos e fit simultaneo B-/B+).
+# O que estiver aqui SOBREPOE o que os YAMLs de cada etapa disserem (range do fit, fit_ranges, signal_mc fit_ranges,
+# peaking_configs) e cada etapa avisa no log o que trocou. Mudou aqui = muda em todos os fits.
+#
+# Os modelos por canal e nivel sao os APROVADOS no fits/notebooks/fit_playground.ipynb (fits/validated_models.yaml,
+# 2026-11-03): valid = True, chi2/ndf < 2, nada no limite (KKK L2 aceito com 2.97, nivel loose).
+#
+# Fica FORA deste arquivo (ja e central em outro lugar):
+#   sideband ............................ configs/paths.yaml          (mass_windows.sideband_mev)
+#   quais cross-feeds entram em cada fit  configs/crossfeed/crossfeed.yaml (use_in_fits)
+#   range/chute do fit de cada cross-feed configs/crossfeed/crossfeed.yaml (fit.pairs)
+#
+# Modelo:
+#   sinal        2 CB + Gauss, media comum; caudas, potencias e fracoes do fit do MC de sinal; larguras = res_scale x MC
+#   reflexoes    2 CB por cross-feed (fit do MC de cross-feed), yield livre
+#   combinatorio exponencial (ou soma de 2)
+# Opcoes (options), cada uma solta um pedaco da forma NO DADO:
+#   free_tails       alpha1/alpha2 do sinal livres (onde as caudas comecam)
+#   free_n           n1/n2 do sinal livres (quao devagar a cauda cai)
+#   free_widths      um fator de largura por CB (k1, k2), alem do res_scale comum; a Gauss segue o res_scale
+#   comb: exp2       combinatorio = f_exp * exp(lambda) + (1 - f_exp) * exp(lambda2)
+#   peak_shift       true: um deslocamento comum das reflexoes; each: um por reflexao
+#   peak_scale       um fator comum de largura das reflexoes
+#   peak_stretch     a distancia de TODAS as reflexoes ate m_B multiplicada por um fator comum (o deslocamento do
+#                    mis-ID cresce com o momento do traco mal identificado, e o PID muda esse espectro)
+#   media da reflexao = m_B + stretch * (mu_MC - m_B) + shift;  larguras = peak_scale * sigma_MC
+# Valores: [chute, min, max], massa em GeV (o sPlot converte para MeV).
+# =============================================================================
+
+# Nivel do modelo usado por cada etapa. O PID tight ajusta o dado logo apos o PID loose (L2); sPlot, threshold do
+# MVA e fit final ajustam o dado depois do PID tight/veto (L4/L5), cujo modelo aprovado mais proximo e o do L3.
+stage_level:
+  pid_tight: L2
+  splot: L3
+  mva_threshold: L3
+  final_fit: L3
+
+defaults:
+  fit_ranges:
+    mu: [5.279, 5.22, 5.35]
+    # largura no dado = res_scale * largura do MC. Era [1.0, 0.5, 3.0] e ainda podia ser alargado nas
+    # retentativas: no KPIK o sinal foi a res_scale = 2.16 (sigma_eff 35 MeV) e engoliu os dois peakings.
+    res_scale: [1.0, 0.8, 1.5]
+    lambda: [-2.0, -25.0, 1.0]
+  # Nas retentativas, perform_fit alarga o limite de um parametro que grudou. So os listados aqui podem
+  # ser alargados (res_scale NAO: e o que deixava o sinal virar um "fundo largo").
+  widen_bounds: [mu, lambda]
+  # Fit do MC de sinal (2 CB + Gauss, tudo livre)
+  signal_mc_fit_ranges:
+    sigma1: [0.015, 0.005, 0.05]
+    sigma2: [0.035, 0.005, 0.2]
+    sigma3: [0.020, 0.008, 0.15]
+  # limites dos parametros das opcoes (o chute de alpha/n e o valor do MC)
+  option_bounds:
+    alpha1: [null, 0.2, 8.0]
+    alpha2: [null, -8.0, -0.2]
+    n1: [null, 0.5, 60.0]
+    n2: [null, 0.5, 60.0]
+    k1: [1.0, 0.5, 2.0]
+    k2: [1.0, 0.5, 2.0]
+    lambda2: [-8.0, -40.0, -0.5]
+    f_exp: [0.7, 0.0, 1.0]
+    peak_shift: [0.0, -0.03, 0.03]
+    peak_scale: [1.0, 0.6, 1.8]
+    peak_stretch: [1.0, 0.5, 2.0]
+
+channels:
+  KKK:
+    fit_ranges:
+      lambda: [-2.0, -15.0, 0.0]
+    levels:
+      # 2026-11-04 (fits/notebooks/kkk_study.ipynb, escolha do Jorge): SO a reflexao KPIPI -> KKK (peaks), deslocada
+      # (+10.8 MeV) e alargada (x1.17): chi2/ndf 1.56, valido, pulls limpos. N_sig 1.03 M (com as 2 reflexoes: 0.885 M):
+      # sem a KPIK -> KKK (~77k em 5.32 GeV) a cauda direita do sinal fica bem mais longa que a do MC (alpha2 -0.46,
+      # MC ~ -3) e cobre essa regiao. Antes: as 2 reflexoes + free_widths + peak_shift (2.05). So o L2 (PID tight):
+      # o L3 segue com as 2 (use_in_fits do crossfeed.yaml).
+      L2: {range_mev: [5160, 5450], peaks: [KPIPI], options: {free_tails: true, peak_shift: true, peak_scale: true}}   # chi2/ndf 1.56
+      L3: {range_mev: [5160, 5450], options: {free_tails: true}}                      # chi2/ndf 1.68
+  KPIPI:
+    fit_ranges:
+      lambda: [-2.0, -60.0, 1.0]       # com 2 exponenciais a 1a ficou em -25 (o limite antigo) no L2
+    signal_mc_fit_ranges:
+      sigma1: [0.014, 0.005, 0.05]
+      sigma2: [0.016, 0.005, 0.03]
+      sigma3: [0.023, 0.005, 0.05]
+    levels:
+      L2: {range_mev: [5160, 5450], options: {free_tails: true, comb: exp2}}          # chi2/ndf 0.95
+      L3: {range_mev: [5160, 5450], options: {free_tails: true, comb: exp2}}          # chi2/ndf 0.92
+  KPIK:
+    signal_mc_fit_ranges:
+      sigma1: [0.014, 0.005, 0.05]
+      sigma2: [0.016, 0.005, 0.03]
+      sigma3: [0.023, 0.005, 0.05]
+    levels:
+      L2: {range_mev: [5180, 5400], options: {peak_shift: each, peak_scale: true}}    # chi2/ndf 1.24 (N_sig suspeito)
+      L3: {range_mev: [5165, 5400], options: {peak_shift: each, peak_scale: true}}    # chi2/ndf 1.52
+  PIPIPI:
+    fit_ranges:
+      mu: [5.279, 5.250, 5.300]
+      lambda: [-2.7, -10.0, -0.1]
+    signal_mc_fit_ranges:
+      sigma1: [0.014, 0.008, 0.025]
+      sigma2: [0.018, 0.006, 0.040]
+      sigma3: [0.050, 0.020, 0.080]
+    levels:
+      L2: {range_mev: [5160, 5450], options: {free_tails: true, peak_stretch: true, peak_scale: true}}   # 1.49
+      L3: {range_mev: [5160, 5450], options: {free_tails: true, peak_stretch: true, peak_scale: true}}   # 1.56

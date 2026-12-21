@@ -1,0 +1,37 @@
+data:
+  n_raw: 213470650
+  n_final: 213470650
+  cuts:
+  - label: FINITE_MASS
+    cut: std::isfinite(B_M_KpiK)
+    n_before: 213470650
+    n_after: 213470650
+    eff_marginal: 1.0
+    eff_cumulative: 1.0
+mc:
+  n_raw: 716501
+  n_final: 332206
+  cuts:
+  - label: MC_TRUTH
+    cut: (B_BKGCAT == 0)
+    n_before: 716501
+    n_after: 332206
+    eff_marginal: 0.4636504345423105
+    eff_cumulative: 0.4636504345423105
+  - label: FINITE_MASS
+    cut: std::isfinite(B_M_KpiK)
+    n_before: 332206
+    n_after: 332206
+    eff_marginal: 1.0
+    eff_cumulative: 0.4636504345423105
+mc_truth:
+  require_b_trueid: false
+  check_charge_sign: false
+  require_bkgcat_zero: true
+  require_track_trueid: false
+  mode: ordered
+applied_cuts:
+  HLT1: ((VETO_HLT1_TOS_AND == 1)) && ((VETO_HLT1_OR == 1))
+  loose_sel: ((p1_TRGHOSTPROB < 0.5)) && ((p2_TRGHOSTPROB < 0.5)) && ((p3_TRGHOSTPROB
+    < 0.5)) && ((p1_PROBNN_MU < 0.5)) && ((p2_PROBNN_MU < 0.5)) && ((p3_PROBNN_MU
+    < 0.5)) && ((p1_PROBNN_E < 0.9)) && ((p2_PROBNN_E < 0.9)) && ((p3_PROBNN_E < 0.9))

@@ -1,0 +1,154 @@
+channel: KKK
+features:
+- B_DELTAR_05_CC_CONE_ASYM_PT
+- B_SUM_IPCHI2_OWNPV
+- B_IPCHI2_OWNPV
+- B_VCHI2DOF
+- B_MAXDOCA
+- LOG_FDCHI2
+- B_ETA
+- B_PT
+- LOG_MIN_IPCHI2
+- MAX_GHOST
+- LOG_1M_DIRA
+kfold: 5
+fold_branch: EVENTNUMBER
+classifier: ugb
+models:
+- fold0.pkl
+- fold1.pkl
+- fold2.pkl
+- fold3.pkl
+- fold4.pkl
+n_trees:
+- 1600
+- 1600
+- 1600
+- 1600
+- 1600
+n_trees_max:
+- 1600
+- 1600
+- 1600
+- 1600
+- 1600
+plateau:
+- false
+- false
+- false
+- false
+- false
+early_stopping: &id001
+  rounds: 100
+  tol: 0.0
+auc_test_per_fold:
+- 0.9486156970280877
+- 0.9486331538678399
+- 0.9490166422051656
+- 0.9501101532220834
+- 0.949695593618436
+auc_test: 0.9492104054974089
+n_signal: 279284
+n_background: 159669
+signal_weights: splot
+mc_weights_files:
+- /courses/analises/Jorge_data/KKK/SPLOT/mc_weights_KKK__magdown_w21.root
+- /courses/analises/Jorge_data/KKK/SPLOT/mc_weights_KKK__magup_w22_25.root
+- /courses/analises/Jorge_data/KKK/SPLOT/mc_weights_KKK__magdown_w28_36.root
+- /courses/analises/Jorge_data/KKK/SPLOT/mc_weights_KKK__magup_w37_43.root
+- /courses/analises/Jorge_data/KKK/SPLOT/mc_weights_KKK__magdown_w43_45.root
+train_weight_cap: 0.8
+signal_n_eff: 56146.04170643301
+ugb:
+  n_estimators: 800
+  max_estimators: 1600
+  early_stopping: *id001
+  max_depth: 3
+  learning_rate: 0.05
+  subsample: 0.5
+  min_samples_leaf: 3000
+  flatness: 10.0
+  flatness_bins: 8
+  max_per_class: 100000
+xgboost: null
+background:
+  min_mev: 5500
+  reflection_veto_mev: 60
+overtraining_ks:
+  signal:
+    statistic: 0.00431517446549376
+    p_value: 0.5141066240501915
+  sideband:
+    statistic: 0.0026618194264385053
+    p_value: 0.35722440852229087
+roc:
+  auc_test: 0.9492104054974089
+  auc_train: 0.9510921205179
+importance_gain:
+  B_PT: 0.15522690325457505
+  LOG_FDCHI2: 0.14607138618434007
+  B_SUM_IPCHI2_OWNPV: 0.11157437600460537
+  B_ETA: 0.10289853291740628
+  B_DELTAR_05_CC_CONE_ASYM_PT: 0.08898378820541873
+  LOG_MIN_IPCHI2: 0.08883560489262267
+  MAX_GHOST: 0.0736380408220524
+  B_VCHI2DOF: 0.07332989342532406
+  B_MAXDOCA: 0.06650537764287734
+  LOG_1M_DIRA: 0.04754625808941455
+  B_IPCHI2_OWNPV: 0.04538983856136355
+shap_mean_abs:
+  LOG_FDCHI2: 0.6378249915763132
+  B_ETA: 0.5224896771293085
+  B_DELTAR_05_CC_CONE_ASYM_PT: 0.41153607711393164
+  B_PT: 0.2783303592384913
+  B_SUM_IPCHI2_OWNPV: 0.2717520117158522
+  LOG_MIN_IPCHI2: 0.26742508646257873
+  MAX_GHOST: 0.25547400119424657
+  B_MAXDOCA: 0.20195572657716765
+  B_IPCHI2_OWNPV: 0.1894126710546139
+  B_VCHI2DOF: 0.07316584067924467
+  LOG_1M_DIRA: 0.06190476448404433
+mass_correlation:
+  B_DELTAR_05_CC_CONE_ASYM_PT:
+    signal: 0.0075558481104282624
+    sideband: -0.09663117059004318
+  B_SUM_IPCHI2_OWNPV:
+    signal: 0.0031156162274678482
+    sideband: 0.2504883006057281
+  B_IPCHI2_OWNPV:
+    signal: 0.00817749507138065
+    sideband: -0.0757521430809332
+  B_VCHI2DOF:
+    signal: 0.006757120591676307
+    sideband: -0.04255983025063278
+  B_MAXDOCA:
+    signal: 0.003315000791119945
+    sideband: -0.033381770671035704
+  LOG_FDCHI2:
+    signal: 0.002395095055284344
+    sideband: 0.32714257482111697
+  B_ETA:
+    signal: 0.013073344742315984
+    sideband: 0.13104559006995817
+  B_PT:
+    signal: 0.009209970978789768
+    sideband: -0.10259310412596051
+  LOG_MIN_IPCHI2:
+    signal: 0.010273103300005585
+    sideband: 0.2180129627782625
+  MAX_GHOST:
+    signal: -0.02033641060843316
+    sideband: 0.015900627401639576
+  LOG_1M_DIRA:
+    signal: -0.0050958917261021705
+    sideband: -0.24079097621356502
+inputs:
+  data:
+  - /courses/analises/Jorge_data/KKK/VETO/l4_data_KKK__2025r1_magdown.root
+  - /courses/analises/Jorge_data/KKK/VETO/l4_data_KKK__2025r1_magup.root
+  mc:
+  - /courses/analises/Jorge_data/KKK/VETO/l4_mc_KKK__magdown_w21.root
+  - /courses/analises/Jorge_data/KKK/VETO/l4_mc_KKK__magup_w22_25.root
+  - /courses/analises/Jorge_data/KKK/VETO/l4_mc_KKK__magdown_w28_36.root
+  - /courses/analises/Jorge_data/KKK/VETO/l4_mc_KKK__magup_w37_43.root
+  - /courses/analises/Jorge_data/KKK/VETO/l4_mc_KKK__magdown_w43_45.root

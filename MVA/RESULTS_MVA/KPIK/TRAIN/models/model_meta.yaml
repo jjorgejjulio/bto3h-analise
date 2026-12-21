@@ -1,0 +1,154 @@
+channel: KPIK
+features:
+- B_DELTAR_05_CC_CONE_ASYM_PT
+- B_SUM_IPCHI2_OWNPV
+- B_IPCHI2_OWNPV
+- B_VCHI2DOF
+- B_MAXDOCA
+- LOG_FDCHI2
+- B_ETA
+- B_PT
+- LOG_MIN_IPCHI2
+- MAX_GHOST
+- LOG_1M_DIRA
+kfold: 5
+fold_branch: EVENTNUMBER
+classifier: ugb
+models:
+- fold0.pkl
+- fold1.pkl
+- fold2.pkl
+- fold3.pkl
+- fold4.pkl
+n_trees:
+- 1600
+- 1600
+- 1600
+- 1600
+- 1600
+n_trees_max:
+- 1600
+- 1600
+- 1600
+- 1600
+- 1600
+plateau:
+- false
+- false
+- false
+- false
+- false
+early_stopping: &id001
+  rounds: 100
+  tol: 0.0
+auc_test_per_fold:
+- 0.9561862381467043
+- 0.952852038927109
+- 0.9566091524505179
+- 0.9554587404850029
+- 0.9581269418881775
+auc_test: 0.9558403291633306
+n_signal: 198745
+n_background: 155344
+signal_weights: splot
+mc_weights_files:
+- /courses/analises/Jorge_data/KPIK/SPLOT/mc_weights_KPIK__magdown_w21.root
+- /courses/analises/Jorge_data/KPIK/SPLOT/mc_weights_KPIK__magup_w22_25.root
+- /courses/analises/Jorge_data/KPIK/SPLOT/mc_weights_KPIK__magdown_w28_36.root
+- /courses/analises/Jorge_data/KPIK/SPLOT/mc_weights_KPIK__magup_w37_43.root
+- /courses/analises/Jorge_data/KPIK/SPLOT/mc_weights_KPIK__magdown_w43_45.root
+train_weight_cap: 0.8
+signal_n_eff: 52149.027892746984
+ugb:
+  n_estimators: 800
+  max_estimators: 1600
+  early_stopping: *id001
+  max_depth: 3
+  learning_rate: 0.05
+  subsample: 0.5
+  min_samples_leaf: 3000
+  flatness: 10.0
+  flatness_bins: 8
+  max_per_class: 100000
+xgboost: null
+background:
+  min_mev: 5500
+  reflection_veto_mev: 60
+overtraining_ks:
+  signal:
+    statistic: 0.0038856072212561377
+    p_value: 0.624748267159744
+  sideband:
+    statistic: 0.002541048825799641
+    p_value: 0.4286189124295814
+roc:
+  auc_test: 0.9558403291633306
+  auc_train: 0.9578727959286283
+importance_gain:
+  LOG_FDCHI2: 0.18944708378901795
+  B_SUM_IPCHI2_OWNPV: 0.14730774776884442
+  B_PT: 0.10426995617893506
+  LOG_MIN_IPCHI2: 0.10201643760833341
+  B_DELTAR_05_CC_CONE_ASYM_PT: 0.08782706646687129
+  B_ETA: 0.06708344763172466
+  B_MAXDOCA: 0.06559325789322204
+  B_VCHI2DOF: 0.06539787096098242
+  MAX_GHOST: 0.060252902911649676
+  LOG_1M_DIRA: 0.056809796767646116
+  B_IPCHI2_OWNPV: 0.053994432022772966
+shap_mean_abs:
+  LOG_FDCHI2: 0.4978985567009854
+  B_DELTAR_05_CC_CONE_ASYM_PT: 0.4153022240873345
+  LOG_MIN_IPCHI2: 0.41504807153809575
+  B_SUM_IPCHI2_OWNPV: 0.3597884834080002
+  B_ETA: 0.24891211784907372
+  MAX_GHOST: 0.20356566274083535
+  B_VCHI2DOF: 0.18633215431911718
+  B_IPCHI2_OWNPV: 0.18475873899586603
+  B_MAXDOCA: 0.13369533332056893
+  B_PT: 0.1273951958609611
+  LOG_1M_DIRA: 0.11738928022693063
+mass_correlation:
+  B_DELTAR_05_CC_CONE_ASYM_PT:
+    signal: 0.004469933887075857
+    sideband: -0.03414543157574363
+  B_SUM_IPCHI2_OWNPV:
+    signal: -0.009582724849321073
+    sideband: 0.19485379799427313
+  B_IPCHI2_OWNPV:
+    signal: 0.012302452923425102
+    sideband: -0.11798056807666199
+  B_VCHI2DOF:
+    signal: 0.0023004731282963266
+    sideband: -0.05686254834100833
+  B_MAXDOCA:
+    signal: 0.0013649368518824166
+    sideband: -0.06034772535986502
+  LOG_FDCHI2:
+    signal: -0.010304007147333726
+    sideband: 0.2802798752439453
+  B_ETA:
+    signal: 0.013787179156132914
+    sideband: 0.07812625395956682
+  B_PT:
+    signal: 0.006542114668693089
+    sideband: -0.049203449505538115
+  LOG_MIN_IPCHI2:
+    signal: -0.004946535687586929
+    sideband: 0.1976562071866332
+  MAX_GHOST:
+    signal: -0.02218562825550842
+    sideband: 0.008231402505496171
+  LOG_1M_DIRA:
+    signal: 0.0047500120837333
+    sideband: -0.25227822297446295
+inputs:
+  data:
+  - /courses/analises/Jorge_data/KPIK/VETO/l4_data_KPIK__2025r1_magdown.root
+  - /courses/analises/Jorge_data/KPIK/VETO/l4_data_KPIK__2025r1_magup.root
+  mc:
+  - /courses/analises/Jorge_data/KPIK/VETO/l4_mc_KPIK__magdown_w21.root
+  - /courses/analises/Jorge_data/KPIK/VETO/l4_mc_KPIK__magup_w22_25.root
+  - /courses/analises/Jorge_data/KPIK/VETO/l4_mc_KPIK__magdown_w28_36.root
+  - /courses/analises/Jorge_data/KPIK/VETO/l4_mc_KPIK__magup_w37_43.root
+  - /courses/analises/Jorge_data/KPIK/VETO/l4_mc_KPIK__magdown_w43_45.root

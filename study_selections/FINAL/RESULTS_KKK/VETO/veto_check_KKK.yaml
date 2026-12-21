@@ -1,0 +1,128 @@
+channel: KKK
+source: media dos fits do D0 de todos os canais
+level: L3 (todas as amostras)
+sideband: m > 5500 MeV
+b_mass_window_mev: 40.0
+efficiency:
+  applied:
+    mc: 0.903379
+    sideband: 0.829051
+    data: 0.800281
+  no_strip:
+    mc: 0.913744
+    sideband: 0.837491
+    data: 0.810418
+  run2:
+    mc: 0.880186
+    sideband: 0.806589
+    data: 0.784561
+counts:
+  mc:
+    total: 309580
+    applied: 279668
+    no_strip: 282877
+    run2: 272488
+  sideband:
+    total: 280083
+    applied: 232203
+    no_strip: 234567
+    run2: 225912
+  data:
+    total: 5128937
+    applied: 4104590
+    no_strip: 4156581
+    run2: 4023964
+strip:
+- variable: B_M13_KK
+  side: up
+  strip_mev:
+  - 1885.85
+  - 1940.82
+  control_mev:
+  - 1772.26
+  - 1827.23
+  edge_mev: 1924.0232
+  strip: 15733
+  control: 19579
+  strip_mc: 1572
+  control_mc: 4130
+  strip_over_control: 0.804
+- variable: B_M23_KK
+  side: up
+  strip_mev:
+  - 1885.85
+  - 1940.82
+  control_mev:
+  - 1772.26
+  - 1827.23
+  edge_mev: 1924.0232
+  strip: 15507
+  control: 18891
+  strip_mc: 1562
+  control_mc: 3936
+  strip_over_control: 0.821
+windows_mev:
+  applied:
+    B_M13_KK:
+    - 1827.23
+    - 1940.82
+    B_M23_KK:
+    - 1827.23
+    - 1940.82
+    B_M13_piK:
+    - 1821.79
+    - 1888.99
+    B_M23_piK:
+    - 1821.79
+    - 1888.99
+    B_M13_Kpi:
+    - 1821.79
+    - 1888.99
+    B_M23_Kpi:
+    - 1821.79
+    - 1888.99
+  no_strip:
+    B_M13_KK:
+    - 1827.23
+    - 1885.85
+    B_M23_KK:
+    - 1827.23
+    - 1885.85
+    B_M13_piK:
+    - 1821.79
+    - 1888.99
+    B_M23_piK:
+    - 1821.79
+    - 1888.99
+    B_M13_Kpi:
+    - 1821.79
+    - 1888.99
+    B_M23_Kpi:
+    - 1821.79
+    - 1888.99
+  run2:
+    B_M13_KK:
+    - 1834.84
+    - 1894.84
+    B_M23_KK:
+    - 1834.84
+    - 1894.84
+    B_M13_piK:
+    - 1804.84
+    - 1924.84
+    B_M23_piK:
+    - 1804.84
+    - 1924.84
+    B_M13_Kpi:
+    - 1804.84
+    - 1924.84
+    B_M23_Kpi:
+    - 1804.84
+    - 1924.84
+l4_check:
+  l4_report: ./RESULTS_KKK/SELECTION/apply_L4_KKK.yaml
+  l4_data_in: 5128937
+  l4_data_out: 4104590
+  here_data_in: 5128937
+  here_data_out: 4104590
+  ok: true

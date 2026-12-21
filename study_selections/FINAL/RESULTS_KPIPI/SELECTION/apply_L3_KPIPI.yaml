@@ -1,0 +1,90 @@
+channel: KPIPI
+level: L3
+input_level: L2
+stages:
+- stage: pid_tight
+  record: ./RESULTS_KPIPI/SELECTION/effective_pid_tight_KPIPI.yaml
+samples:
+  data:
+    2025r1_magdown:
+      input: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_data_KPIPI__2025r1_magdown.root
+      output: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_data_KPIPI__2025r1_magdown.root
+      n_input: 20839229
+      n_output: 17427537
+      stages:
+      - stage: pid_tight
+        expression: P1_PID_KPI > 0.033 && P2_PID_PIK > 0.011 && P3_PID_PIK > 0.011
+        source: steps/step_pid_tight.py
+        n_before: 20839229
+        n_after: 17427537
+        efficiency: 0.8362851140030181
+    2025r1_magup:
+      input: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_data_KPIPI__2025r1_magup.root
+      output: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_data_KPIPI__2025r1_magup.root
+      n_input: 21622920
+      n_output: 18049528
+      stages:
+      - stage: pid_tight
+        expression: P1_PID_KPI > 0.033 && P2_PID_PIK > 0.011 && P3_PID_PIK > 0.011
+        source: steps/step_pid_tight.py
+        n_before: 21622920
+        n_after: 18049528
+        efficiency: 0.834740543830343
+    TOTAL:
+      n_input: 42462149
+      n_output: 35477065
+      efficiency: 0.8354985754489251
+  mc:
+    magdown_w21:
+      input: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_mc_KPIPI__magdown_w21.root
+      output: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_mc_KPIPI__magdown_w21.root
+      n_input: 13750
+      n_output: 13281
+      stages:
+      - stage: pid_tight
+        expression: P1_PID_KPI > 0.033 && P2_PID_PIK > 0.011 && P3_PID_PIK > 0.011
+        source: steps/step_pid_tight.py
+        n_before: 13750
+        n_after: 13281
+        efficiency: 0.9658909090909091
+    magup_w22_25:
+      input: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_mc_KPIPI__magup_w22_25.root
+      output: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_mc_KPIPI__magup_w22_25.root
+      n_input: 45022
+      n_output: 43497
+      stages:
+      - stage: pid_tight
+        expression: P1_PID_KPI > 0.033 && P2_PID_PIK > 0.011 && P3_PID_PIK > 0.011
+        source: steps/step_pid_tight.py
+        n_before: 45022
+        n_after: 43497
+        efficiency: 0.9661276709164408
+    magdown_w28_36:
+      input: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_mc_KPIPI__magdown_w28_36.root
+      output: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_mc_KPIPI__magdown_w28_36.root
+      n_input: 96654
+      n_output: 93451
+      stages:
+      - stage: pid_tight
+        expression: P1_PID_KPI > 0.033 && P2_PID_PIK > 0.011 && P3_PID_PIK > 0.011
+        source: steps/step_pid_tight.py
+        n_before: 96654
+        n_after: 93451
+        efficiency: 0.9668611749125747
+    magdown_w43_45:
+      input: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_mc_KPIPI__magdown_w43_45.root
+      output: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_mc_KPIPI__magdown_w43_45.root
+      n_input: 25403
+      n_output: 24552
+      stages:
+      - stage: pid_tight
+        expression: P1_PID_KPI > 0.033 && P2_PID_PIK > 0.011 && P3_PID_PIK > 0.011
+        source: steps/step_pid_tight.py
+        n_before: 25403
+        n_after: 24552
+        efficiency: 0.9665000196827146
+    TOTAL:
+      n_input: 180829
+      n_output: 174781
+      efficiency: 0.9665540372396021
+written: '2026-12-20T23:40:24'

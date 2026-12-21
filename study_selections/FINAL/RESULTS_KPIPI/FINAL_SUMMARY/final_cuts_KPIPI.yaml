@@ -1,0 +1,128 @@
+base_sel:
+  data_FINITE_MASS:
+    cut: std::isfinite(B_M_Kpipi)
+  mc_MC_TRUTH:
+    cut: (B_BKGCAT == 0)
+  mc_FINITE_MASS:
+    cut: std::isfinite(B_M_Kpipi)
+jpsi_veto:
+  JPSI_M23_PIPI:
+    cut: (B_M23_pipi) < 3050.0 || (B_M23_pipi) > 3140.0
+    variables:
+    - B_M23_pipi
+HLT1:
+  VETO_HLT1_TOS_AND:
+    cut: B_Hlt1TrackMVADecision_TOS == 1 || B_Hlt1TwoTrackMVADecision_TOS == 1
+    variables:
+    - B_Hlt1TrackMVADecision_TOS
+    - B_Hlt1TwoTrackMVADecision_TOS
+  VETO_HLT1_OR:
+    cut: Hlt1TrackMVADecision == 1 || Hlt1TwoTrackMVADecision == 1
+    variables:
+    - Hlt1TrackMVADecision
+    - Hlt1TwoTrackMVADecision
+loose_sel:
+  p1_TRGHOSTPROB:
+    cut: p1_TRGHOSTPROB < 0.5
+  p2_TRGHOSTPROB:
+    cut: p2_TRGHOSTPROB < 0.5
+  p3_TRGHOSTPROB:
+    cut: p3_TRGHOSTPROB < 0.5
+  p1_PROBNN_MU:
+    cut: p1_PROBNN_MU < 0.5
+  p2_PROBNN_MU:
+    cut: p2_PROBNN_MU < 0.5
+  p3_PROBNN_MU:
+    cut: p3_PROBNN_MU < 0.5
+  p1_PROBNN_E:
+    cut: p1_PROBNN_E < 0.9
+  p2_PROBNN_E:
+    cut: p2_PROBNN_E < 0.9
+  p3_PROBNN_E:
+    cut: p3_PROBNN_E < 0.9
+V_K:
+  B_ENDVERTEX_CHI2:
+    cut: B_ENDVERTEX_CHI2 < 4
+  B_MAXDOCA:
+    cut: B_MAXDOCA < 0.15
+  B_IPCHI2_OWNPV:
+    cut: B_IPCHI2_OWNPV < 10
+  B_FDCHI2_OWNPV:
+    cut: B_FDCHI2_OWNPV > 500
+  B_DIRA_OWNPV:
+    cut: B_DIRA_OWNPV > 0.99996
+  B_SUMIPCHI2_OWNPV:
+    cut: B_SUMIPCHI2_OWNPV > 500
+  p1_IPCHI2_OWNPV:
+    cut: p1_IPCHI2_OWNPV > 9
+  p1_TRCHI2DOF:
+    cut: p1_TRCHI2DOF < 3
+  p2_IPCHI2_OWNPV:
+    cut: p2_IPCHI2_OWNPV > 9
+  p2_TRCHI2DOF:
+    cut: p2_TRCHI2DOF < 3
+  p3_IPCHI2_OWNPV:
+    cut: p3_IPCHI2_OWNPV > 9
+  p3_TRCHI2DOF:
+    cut: p3_TRCHI2DOF < 3
+  B_PT:
+    cut: B_PT > 900
+  B_SUMPT:
+    cut: B_SUMPT > 4000
+  B_SUMP:
+    cut: B_SUMP > 20000
+  B_MCORR_OWNPV:
+    cut: B_MCORR_OWNPV > 4500 && B_MCORR_OWNPV < 6500
+  p1_PT:
+    cut: p1_PT > 500
+  p1_P:
+    cut: p1_P > 1500
+  p1_ETA:
+    cut: p1_ETA > 1.8 && p1_ETA < 4.8
+  p2_PT:
+    cut: p2_PT > 500
+  p2_P:
+    cut: p2_P > 1500
+  p2_ETA:
+    cut: p2_ETA > 1.8 && p2_ETA < 4.8
+  p3_PT:
+    cut: p3_PT > 500
+  p3_P:
+    cut: p3_P > 1500
+  p3_ETA:
+    cut: p3_ETA > 1.8 && p3_ETA < 4.8
+PID_LOOSE:
+  p1_PID_K:
+    cut: p1_PID_K > -5.0
+  p2_PID_K:
+    cut: p2_PID_K < 15.0
+  p3_PID_K:
+    cut: p3_PID_K < 15.0
+PID_TIGHT:
+  P1_PID_KPI:
+    cut: P1_PID_KPI > 0.033
+  P2_PID_PIK:
+    cut: P2_PID_PIK > 0.011
+  P3_PID_PIK:
+    cut: P3_PID_PIK > 0.011
+VETO:
+  B_M23_pipi:
+    cut: B_M23_pipi < 1812.5752 || B_M23_pipi > 1900.5049
+    window_mev:
+    - 1812.5752
+    - 1900.5049
+  B_M13_Kpi:
+    cut: B_M13_Kpi < 1812.5752 || B_M13_Kpi > 1900.5049
+    window_mev:
+    - 1812.5752
+    - 1900.5049
+  B_M23_Kpi:
+    cut: B_M23_Kpi < 1804.9933 || B_M23_Kpi > 1905.7853
+    window_mev:
+    - 1804.9933
+    - 1905.7853
+  B_M13_KK:
+    cut: B_M13_KK < 1804.9933 || B_M13_KK > 1905.7853
+    window_mev:
+    - 1804.9933
+    - 1905.7853

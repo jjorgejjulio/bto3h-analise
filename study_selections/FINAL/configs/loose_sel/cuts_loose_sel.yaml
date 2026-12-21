@@ -1,0 +1,67 @@
+folder_prefix: "base_sel"
+
+# Cortes de traco nos tres tracos: ghost < 0.5, ProbNN(mu) < 0.5 (no lugar do IsMuon == 0) e ProbNN(e) < 0.9
+# (notebooks 02, 07 e 09).
+
+p1_TRGHOSTPROB:
+  cuts:
+    - ["< 0.5", true, "RUN3"]
+  range: [0, 1]
+  log_y: true
+  xlabel: '$p_1$ ghost probability'
+
+p2_TRGHOSTPROB:
+  cuts:
+    - ["< 0.5", true, "RUN3"]
+  range: [0, 1]
+  log_y: true
+  xlabel: '$p_2$ ghost probability'
+
+p3_TRGHOSTPROB:
+  cuts:
+    - ["< 0.5", true, "RUN3"]
+  range: [0, 1]
+  log_y: true
+  xlabel: '$p_3$ ghost probability'
+
+p1_PROBNN_MU:
+  cuts:
+    - ["< 0.5", true, "RUN3"]
+  range: [0, 1]
+  log_y: true
+  xlabel: '$p_1$ ProbNN($\mu$)'
+
+p2_PROBNN_MU:
+  cuts:
+    - ["< 0.5", true, "RUN3"]
+  range: [0, 1]
+  log_y: true
+  xlabel: '$p_2$ ProbNN($\mu$)'
+
+p3_PROBNN_MU:
+  cuts:
+    - ["< 0.5", true, "RUN3"]
+  range: [0, 1]
+  log_y: true
+  xlabel: '$p_3$ ProbNN($\mu$)'
+
+p1_PROBNN_E:
+  cuts:
+    - ["< 0.9", true, "RUN3"]
+  range: [0, 1]
+  log_y: true
+  xlabel: '$p_1$ ProbNN($e$)'
+
+p2_PROBNN_E:
+  cuts:
+    - ["< 0.9", true, "RUN3"]
+  range: [0, 1]
+  log_y: true
+  xlabel: '$p_2$ ProbNN($e$)'
+
+p3_PROBNN_E:
+  cuts:
+    - ["< 0.9", true, "RUN3"]
+  range: [0, 1]
+  log_y: true
+  xlabel: '$p_3$ ProbNN($e$)'

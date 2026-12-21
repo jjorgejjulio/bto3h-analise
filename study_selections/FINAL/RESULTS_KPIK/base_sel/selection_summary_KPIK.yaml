@@ -1,0 +1,226 @@
+channel: KPIK
+units:
+  mass: MeV/c^2
+stages:
+- mc_truth
+- HLT1
+- loose_sel
+- vertex_kinematics
+- pid_loose
+cumulative_reference: mc_truth
+mass_branch_data: B_M_KpiK
+sideband_selection: B_M_KpiK > 5500.0
+options:
+  schema: run3
+  data_tree: hhh/DecayTree
+  mc_tree: hhh/DecayTree
+  mc_truth:
+    require_b_trueid: false
+    check_charge_sign: false
+    require_bkgcat_zero: true
+    require_track_trueid: false
+    mode: ordered
+  aliases_used:
+    data: 0
+    mc: 0
+  samples:
+    data:
+      2025r1_magdown:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/data/btohhh_collision25_sprucing25r1_magdown_data_spruce.root
+        output: /courses/analises/Jorge_data/KPIK/PID_LOOSE/l2_data_KPIK__2025r1_magdown.root
+        n_L2: 9453886
+        sample_id: 0
+      2025r1_magup:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/data/btohhh_collision25_sprucing25r1_magup_data_spruce.root
+        output: /courses/analises/Jorge_data/KPIK/PID_LOOSE/l2_data_KPIK__2025r1_magup.root
+        n_L2: 9882608
+        sample_id: 1
+    mc:
+      magdown_w21:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/mc/mc_btokpik_25r1_magdown_w21_spruce_part1.root
+        output: /courses/analises/Jorge_data/KPIK/PID_LOOSE/l2_mc_KPIK__magdown_w21.root
+        n_L2: 13905
+        sample_id: 0
+      magup_w22_25:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/mc/mc_btokpik_25r1_magup_w22_25_spruce_part1.root
+        output: /courses/analises/Jorge_data/KPIK/PID_LOOSE/l2_mc_KPIK__magup_w22_25.root
+        n_L2: 47014
+        sample_id: 1
+      magdown_w28_36:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/mc/mc_btokpik_25r1_magdown_w28_36_spruce_part1.root
+        output: /courses/analises/Jorge_data/KPIK/PID_LOOSE/l2_mc_KPIK__magdown_w28_36.root
+        n_L2: 105679
+        sample_id: 2
+      magup_w37_43:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/mc/mc_btokpik_25r1_magup_w37_43_spruce_part1.root
+        output: /courses/analises/Jorge_data/KPIK/PID_LOOSE/l2_mc_KPIK__magup_w37_43.root
+        n_L2: 99349
+        sample_id: 3
+      magdown_w43_45:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/mc/mc_btokpik_25r1_magdown_w43_45_spruce_part1.root
+        output: /courses/analises/Jorge_data/KPIK/PID_LOOSE/l2_mc_KPIK__magdown_w43_45.root
+        n_L2: 25904
+        sample_id: 4
+  stage_datasets: {}
+applied_cuts:
+  HLT1: ((VETO_HLT1_TOS_AND == 1)) && ((VETO_HLT1_OR == 1))
+  loose_sel: ((p1_TRGHOSTPROB < 0.5)) && ((p2_TRGHOSTPROB < 0.5)) && ((p3_TRGHOSTPROB
+    < 0.5)) && ((p1_PROBNN_MU < 0.5)) && ((p2_PROBNN_MU < 0.5)) && ((p3_PROBNN_MU
+    < 0.5)) && ((p1_PROBNN_E < 0.9)) && ((p2_PROBNN_E < 0.9)) && ((p3_PROBNN_E < 0.9))
+  vertex_kinematics: ((B_ENDVERTEX_CHI2 < 4)) && ((B_MAXDOCA < 0.15)) && ((B_IPCHI2_OWNPV
+    < 10)) && ((B_FDCHI2_OWNPV > 500)) && ((B_DIRA_OWNPV > 0.99996)) && ((B_SUMIPCHI2_OWNPV
+    > 500)) && ((p1_IPCHI2_OWNPV > 9)) && ((p1_TRCHI2DOF < 3)) && ((p2_IPCHI2_OWNPV
+    > 9)) && ((p2_TRCHI2DOF < 3)) && ((p3_IPCHI2_OWNPV > 9)) && ((p3_TRCHI2DOF < 3))
+    && ((B_PT > 900)) && ((B_SUMPT > 4000)) && ((B_SUMP > 20000)) && ((B_MCORR_OWNPV
+    > 4500) && (B_MCORR_OWNPV < 6500)) && ((p1_PT > 500)) && ((p1_P > 1500)) && ((p1_ETA
+    > 1.8) && (p1_ETA < 4.8)) && ((p2_PT > 500)) && ((p2_P > 1500)) && ((p2_ETA >
+    1.8) && (p2_ETA < 4.8)) && ((p3_PT > 500)) && ((p3_P > 1500)) && ((p3_ETA > 1.8)
+    && (p3_ETA < 4.8))
+  pid_loose: ((p1_PID_K > -5.0)) && ((p2_PID_K < 15.0)) && ((p3_PID_K > -5.0))
+level_counts:
+  input:
+    mc: 716501
+    data: 213470650
+    data_sideband: 58903852
+  mc_truth:
+    mc: 332206
+    data: 213470650
+    data_sideband: 62122098
+  HLT1:
+    mc: 326959
+    data: 114239007
+    data_sideband: 17136494
+  loose_sel:
+    mc: 307192
+    data: 77217333
+    data_sideband: 11591453
+  vertex_kinematics:
+    mc: 293302
+    data: 61645307
+    data_sideband: 4954961
+  pid_loose:
+    mc: 291851
+    data: 19336494
+    data_sideband: 1721081
+mc:
+- stage: input
+  label: input
+  n_before: null
+  n_after: 716501
+  stage_efficiency: null
+  cumulative_efficiency: null
+- stage: mc_truth
+  label: mc_truth
+  n_before: 716501
+  n_after: 332206
+  stage_efficiency: 0.4636504345423105
+  cumulative_efficiency: 1.0
+- stage: HLT1
+  label: HLT1
+  n_before: 332206
+  n_after: 326959
+  stage_efficiency: 0.9842055832826619
+  cumulative_efficiency: 0.9842055832826619
+- stage: loose_sel
+  label: loose_sel
+  n_before: 326959
+  n_after: 307192
+  stage_efficiency: 0.9395428784648839
+  cumulative_efficiency: 0.9247033467186023
+- stage: vertex_kinematics
+  label: vertex_kinematics
+  n_before: 307192
+  n_after: 293302
+  stage_efficiency: 0.9547839787494466
+  cumulative_efficiency: 0.8828919405429161
+- stage: pid_loose
+  label: pid_loose
+  n_before: 293302
+  n_after: 291851
+  stage_efficiency: 0.9950528806486147
+  cumulative_efficiency: 0.8785241687386742
+data:
+- stage: input
+  label: input
+  n_before: null
+  n_after: 213470650
+  stage_efficiency: null
+  cumulative_efficiency: null
+- stage: mc_truth
+  label: mc_truth
+  n_before: 213470650
+  n_after: 213470650
+  stage_efficiency: 1.0
+  cumulative_efficiency: 1.0
+- stage: HLT1
+  label: HLT1
+  n_before: 213470650
+  n_after: 114239007
+  stage_efficiency: 0.5351508837397553
+  cumulative_efficiency: 0.5351508837397553
+- stage: loose_sel
+  label: loose_sel
+  n_before: 114239007
+  n_after: 77217333
+  stage_efficiency: 0.6759279078817623
+  cumulative_efficiency: 0.361723417247289
+- stage: vertex_kinematics
+  label: vertex_kinematics
+  n_before: 77217333
+  n_after: 61645307
+  stage_efficiency: 0.7983350966032458
+  cumulative_efficiency: 0.2887764992517707
+- stage: pid_loose
+  label: pid_loose
+  n_before: 61645307
+  n_after: 19336494
+  stage_efficiency: 0.31367341556105804
+  cumulative_efficiency: 0.09058151085406822
+data_sideband:
+- stage: input
+  label: input
+  n_before: null
+  n_after: 58903852
+  stage_efficiency: null
+  cumulative_efficiency: null
+- stage: mc_truth
+  label: mc_truth
+  n_before: 58903852
+  n_after: 62122098
+  stage_efficiency: 1.0546355779924206
+  cumulative_efficiency: 1.0
+- stage: HLT1
+  label: HLT1
+  n_before: 62122098
+  n_after: 17136494
+  stage_efficiency: 0.27585182329160873
+  cumulative_efficiency: 0.27585182329160873
+- stage: loose_sel
+  label: loose_sel
+  n_before: 17136494
+  n_after: 11591453
+  stage_efficiency: 0.676419167187874
+  cumulative_efficiency: 0.18659146057816656
+- stage: vertex_kinematics
+  label: vertex_kinematics
+  n_before: 11591453
+  n_after: 4954961
+  stage_efficiency: 0.427466772284717
+  cumulative_efficiency: 0.07976164938923988
+- stage: pid_loose
+  label: pid_loose
+  n_before: 4954961
+  n_after: 1721081
+  stage_efficiency: 0.3473450144209006
+  cumulative_efficiency: 0.027704811257340343
+persisted:
+  level: L2
+  data: /courses/analises/Jorge_data/KPIK/PID_LOOSE/l2_data_KPIK__*.root
+  mc: /courses/analises/Jorge_data/KPIK/PID_LOOSE/l2_mc_KPIK__*.root

@@ -1,0 +1,11 @@
+channel: PIPIPI
+stage: pid_tight
+expression: P1_PID_PIK > 0.445 && P2_PID_PIK > 0.445 && P3_PID_PIK > 0.445
+source: steps/step_pid_tight.py
+units: MeV, MeV/c, MeV/c^2
+written: '2026-12-20T23:39:24'
+details:
+  cuts:
+    PI: 0.445
+  rule: max
+  summary: pid_tight_PIPIPI.yaml

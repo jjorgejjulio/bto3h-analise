@@ -1,0 +1,60 @@
+# Modelo de massa dos fits de dado (PID tight: utils_selections/pid_tight.py, nivel L2).
+# sPlot, threshold do MVA e fit final usam fits/mass_model.yaml (fits/bmass.py).
+stage_level:
+  pid_tight: L2
+
+defaults:
+  fit_ranges:
+    mu: [5.279, 5.22, 5.35]
+    res_scale: [1.0, 0.8, 1.5]
+    lambda: [-2.0, -25.0, 1.0]
+  widen_bounds: [mu, lambda]
+  signal_mc_fit_ranges:
+    sigma1: [0.015, 0.005, 0.05]
+    sigma2: [0.035, 0.005, 0.2]
+    sigma3: [0.020, 0.008, 0.15]
+  option_bounds:
+    alpha1: [null, 0.2, 8.0]
+    alpha2: [null, -8.0, -0.2]
+    n1: [null, 0.5, 60.0]
+    n2: [null, 0.5, 60.0]
+    k1: [1.0, 0.5, 2.0]
+    k2: [1.0, 0.5, 2.0]
+    lambda2: [-8.0, -40.0, -0.5]
+    f_exp: [0.7, 0.0, 1.0]
+    peak_shift: [0.0, -0.03, 0.03]
+    peak_scale: [1.0, 0.6, 1.8]
+    peak_stretch: [1.0, 0.5, 2.0]
+
+channels:
+  KKK:
+    fit_ranges:
+      lambda: [-2.0, -15.0, 0.0]
+    levels:
+      L2: {range_mev: [5180, 5500], peaks: [KPIPI], options: {free_tails: true, peak_shift: true, peak_scale: true}}
+  KPIPI:
+    fit_ranges:
+      lambda: [-2.0, -60.0, 1.0]
+    signal_mc_fit_ranges:
+      sigma1: [0.014, 0.005, 0.05]
+      sigma2: [0.016, 0.005, 0.03]
+      sigma3: [0.023, 0.005, 0.05]
+    levels:
+      L2: {range_mev: [5180, 5500], options: {free_tails: true, comb: exp2}}
+  KPIK:
+    signal_mc_fit_ranges:
+      sigma1: [0.014, 0.005, 0.05]
+      sigma2: [0.016, 0.005, 0.03]
+      sigma3: [0.023, 0.005, 0.05]
+    levels:
+      L2: {range_mev: [5180, 5500], options: {peak_shift: each, peak_scale: true}}
+  PIPIPI:
+    fit_ranges:
+      mu: [5.279, 5.250, 5.300]
+      lambda: [-2.7, -10.0, -0.1]
+    signal_mc_fit_ranges:
+      sigma1: [0.014, 0.008, 0.025]
+      sigma2: [0.018, 0.006, 0.040]
+      sigma3: [0.050, 0.020, 0.080]
+    levels:
+      L2: {range_mev: [5180, 5500], options: {free_tails: true, peak_stretch: true, peak_scale: true}}

@@ -1,0 +1,22 @@
+channel: PIPIPI
+cut: 0.32
+query: XGB_PROB > 0.32
+source: /home/jovyan/WORK_JORGE/btohhh-run-3-analysis/Analysis/MVA/RESULTS_MVA/PIPIPI/THRESHOLD/threshold_PIPIPI.yaml
+efficiency:
+  data:
+    n_before: 5890929
+    n_after: 4288367
+    efficiency: 0.7279610737118033
+    outputs:
+    - /courses/analises/Jorge_data/PIPIPI/MVA/FINAL/l5_data_PIPIPI_mvacut__2025r1_magdown.root
+    - /courses/analises/Jorge_data/PIPIPI/MVA/FINAL/l5_data_PIPIPI_mvacut__2025r1_magup.root
+  mc:
+    n_before: 152986
+    n_after: 148760
+    efficiency: 0.9723765573320434
+    outputs:
+    - /courses/analises/Jorge_data/PIPIPI/MVA/FINAL/l5_mc_PIPIPI_mvacut__magdown_w21.root
+    - /courses/analises/Jorge_data/PIPIPI/MVA/FINAL/l5_mc_PIPIPI_mvacut__magup_w22_25.root
+    - /courses/analises/Jorge_data/PIPIPI/MVA/FINAL/l5_mc_PIPIPI_mvacut__magdown_w28_36.root
+    - /courses/analises/Jorge_data/PIPIPI/MVA/FINAL/l5_mc_PIPIPI_mvacut__magup_w37_43.root
+    - /courses/analises/Jorge_data/PIPIPI/MVA/FINAL/l5_mc_PIPIPI_mvacut__magdown_w43_45.root

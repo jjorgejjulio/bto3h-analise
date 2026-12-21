@@ -1,0 +1,40 @@
+RUN3:
+  p1_PID_K:
+    cut: '> -5.0'
+    expression: p1_PID_K > -5.0
+    eff_mc: 0.9985987139535359
+    eff_sb: 0.8341629732302636
+    acc_mc: 0.9985987139535359
+    acc_sb: 0.8341629732302636
+    n_total_mc: 293302
+    n_pass_mc: 292891
+    n_acc_mc: 292891
+    n_total_sb: 4954961
+    n_pass_sb: 4133245
+    n_acc_sb: 4133245
+  p2_PID_K:
+    cut: < 15.0
+    expression: p2_PID_K < 15.0
+    eff_mc: 0.9985271153964174
+    eff_sb: 0.973399588816138
+    acc_mc: 0.9971258293499533
+    acc_sb: 0.8075625620464015
+    n_total_mc: 293302
+    n_pass_mc: 292870
+    n_acc_mc: 292459
+    n_total_sb: 4954961
+    n_pass_sb: 4823157
+    n_acc_sb: 4001441
+  p3_PID_K:
+    cut: '> -5.0'
+    expression: p3_PID_K > -5.0
+    eff_mc: 0.997910004023157
+    eff_sb: 0.43741534998963666
+    acc_mc: 0.9950528806486147
+    acc_sb: 0.3473450144209006
+    n_total_mc: 293302
+    n_pass_mc: 292689
+    n_acc_mc: 291851
+    n_total_sb: 4954961
+    n_pass_sb: 2167376
+    n_acc_sb: 1721081

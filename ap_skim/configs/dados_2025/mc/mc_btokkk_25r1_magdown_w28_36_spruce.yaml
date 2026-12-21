@@ -1,0 +1,4 @@
+ap_path: /eos/lhcb/grid/prod/lhcb/anaprod/lhcb/MC/2025/MC.ROOT/00441742
+cuts_yaml: cuts/OfflineSel_BToHHH_loose_MC.yaml
+name: mc_btokkk_25r1_magdown_w28_36_spruce
+output_dir: /eos/user/j/jobarrei/dados_2025/mc

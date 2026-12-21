@@ -1,0 +1,119 @@
+channel: KPIK
+source: media dos fits do D0 de todos os canais
+level: L3 (todas as amostras)
+sideband: m > 5500 MeV
+b_mass_window_mev: 40.0
+efficiency:
+  applied:
+    mc: 0.92279
+    sideband: 0.903092
+    data: 0.682962
+  no_strip:
+    mc: 0.928587
+    sideband: 0.909157
+    data: 0.686911
+  run2:
+    mc: 0.918002
+    sideband: 0.898803
+    data: 0.682125
+counts:
+  mc:
+    total: 215787
+    applied: 199126
+    no_strip: 200377
+    run2: 198093
+  sideband:
+    total: 195402
+    applied: 176466
+    no_strip: 177651
+    run2: 175628
+  data:
+    total: 4012536
+    applied: 2740411
+    no_strip: 2756257
+    run2: 2737050
+strip:
+- variable: B_M23_piK
+  side: down
+  strip_mev:
+  - 1786.92
+  - 1819.9
+  control_mev:
+  - 1893.18
+  - 1926.16
+  edge_mev: 1803.7159
+  strip: 1085
+  control: 1671
+  strip_mc: 804
+  control_mc: 1071
+  strip_over_control: 0.649
+- variable: B_M13_KK
+  side: up
+  strip_mev:
+  - 1893.18
+  - 1940.82
+  control_mev:
+  - 1772.26
+  - 1819.9
+  edge_mev: 1924.0232
+  strip: 881
+  control: 3827
+  strip_mc: 416
+  control_mc: 2028
+  strip_over_control: 0.23
+windows_mev:
+  applied:
+    B_M23_piK:
+    - 1786.92
+    - 1893.18
+    B_M13_KK:
+    - 1819.9
+    - 1940.82
+    B_M13_Kpi:
+    - 1813.39
+    - 1897.39
+    B_M13_piK:
+    - 1813.39
+    - 1897.39
+    B_M23_KK:
+    - 1813.39
+    - 1897.39
+  no_strip:
+    B_M23_piK:
+    - 1819.9
+    - 1893.18
+    B_M13_KK:
+    - 1819.9
+    - 1893.18
+    B_M13_Kpi:
+    - 1813.39
+    - 1897.39
+    B_M13_piK:
+    - 1813.39
+    - 1897.39
+    B_M23_KK:
+    - 1813.39
+    - 1897.39
+  run2:
+    B_M23_piK:
+    - 1834.84
+    - 1894.84
+    B_M13_KK:
+    - 1834.84
+    - 1894.84
+    B_M13_Kpi:
+    - 1804.84
+    - 1924.84
+    B_M13_piK:
+    - 1804.84
+    - 1924.84
+    B_M23_KK:
+    - 1804.84
+    - 1924.84
+l4_check:
+  l4_report: ./RESULTS_KPIK/SELECTION/apply_L4_KPIK.yaml
+  l4_data_in: 4012536
+  l4_data_out: 2740411
+  here_data_in: 4012536
+  here_data_out: 2740411
+  ok: true

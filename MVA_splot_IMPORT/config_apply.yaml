@@ -1,0 +1,98 @@
+# Aplicar um modelo pronto: score do BDT -> threshold (FOM, plots) -> .root sem corte e cortados.
+# Sem sPlot e sem treino. Tudo o que nao esta aqui vem do config.yaml (base); aqui so entra o que muda.
+#
+#   python run.py --config config_apply.yaml --channel KKK --step all
+#   snakemake -s Snakefile -j4 --config mvasplot_config=config_apply.yaml      (todos os canais ativos)
+#
+# Na heranca, os blocos se juntam chave a chave (channels.KKK.data troca so o data do KKK); para apagar um bloco que
+# vem da base, escreva null (ex.: crossfeeds: null).
+base: config.yaml
+
+steps: {splot: false, splot_plots: false, train: false, apply: true, threshold: true, apply_threshold: true}
+use_splot: false               # sem sPlot: todo o dado num bloco so, cross-feeds ajustados no proprio threshold
+
+# ------------------------------------------------------------------------------------------------ saidas
+output:
+  dir: "RESULTS_APPLY"                      # pasta de saida (relativa a esta pasta, ou absoluta)
+  threshold_dir: null                       # caminho dos plots do threshold; null = <dir>/<CH>/threshold
+                                            # ex.: "/eos/user/x/fulano/bdt/threshold/{CH}"
+  root_dir: null                            # caminho dos .root; null = <dir>/<CH>/final
+                                            # ex.: "/eos/user/x/fulano/bdt/ntuplas/{CH}"
+  root_uncut: "{kind}/{name}_bdt.root"      # .root com o score, sem corte (null = nao grava)
+  root_cut: "{kind}/{name}_bdtcut.root"     # .root so com score > corte (null = nao grava)
+                                            # {name} = arquivo de entrada sem .root, {kind} = data|mc, {CH} = canal
+
+# ----------------------------------------------------------------------------------------------- o modelo
+mva:
+  model_dir: "models/{CH}"     # a pasta recebida, com model_meta.yaml + fold0..4 (.pkl do uGB ou .json do XGBoost)
+  fold_mode: event             # event = cada candidato com o modelo do fold dele (precisa de branches.event);
+                               # mean = media dos 5 modelos (ntupla sem o numero do evento)
+  features:                    # nome de cada variavel do modelo NA SUA NTUPLA (null = o mesmo nome; as construidas
+                               # Pointing_PT, B_FDRHO e MAX_GHOST usam os nomes do bloco engineered abaixo)
+    Pointing_PT:                 {branch: null}
+    B_DELTAR_05_CC_CONE_ASYM_PT: {branch: null}
+    B_SUM_IPCHI2_OWNPV:          {branch: null}
+    B_IPCHI2_OWNPV:              {branch: null}
+    B_VCHI2DOF:                  {branch: null}
+    B_MAXDOCA:                   {branch: null}
+    B_FDRHO:                     {branch: null}
+    B_ETA:                       {branch: null}
+    MAX_GHOST:                   {branch: null}
+
+# --------------------------------------------------------------------- nomes das branches na sua ntupla
+branches:
+  mass: "B_M_{CH}"             # massa do B (MeV); {CH} = canal. Um canal pode trocar: channels.KKK.branches.mass
+  event: "EVENTNUMBER"         # numero do evento (fold do k-fold)
+  track_momentum: "p{i}_P{c}"  # momentos dos tracos, {i} = 1-3, {c} = X/Y/Z; ou um molde por traco:
+                               # ["K1_P{c}", "K2_P{c}", "Km_P{c}"]. Ordem: 1 e 2 com a carga do B, 3 com a oposta
+                               # (KPIPI: K, pi, pi; KPIK: K, pi, K)
+
+engineered:                    # receitas das variaveis construidas, com os nomes da sua ntupla
+  Pointing_PT: {b_momentum: "B_P{c}", track_momentum: "p{i}_P{c}", end_vertex: "B_END_V{c}", pv: "B_V{c}_OWNPV"}
+  B_FDRHO: {end_vertex: "B_END_V{c}", pv: "B_V{c}_OWNPV"}
+  MAX_GHOST: {branches: [p1_TRGHOSTPROB, p2_TRGHOSTPROB, p3_TRGHOSTPROB]}
+
+threshold:
+  mc_weight: null              # MC sem peso na eficiencia do sinal; ou o nome de uma branch de peso do seu MC
+
+# -------------------------------------------------------------------------------------------------- canais
+# data/mc: arquivo, lista ou glob. fit_range_mev: intervalo do fit de massa; sideband_mev: sideband do fundo na FOM;
+# threshold_value: null = corte da FOM maxima, um numero = esse corte. crossfeeds: null = sem cross-feeds no fit; ou
+# {ORIGEM: {file, range_mev, mass_guess_mev}} com o MC de outro canal reconstruido nesta hipotese.
+channels:
+  KKK:
+    active: true
+    tree: DecayTree
+    data: "/caminho/das/ntuplas/KKK/data_*.root"
+    mc: "/caminho/das/ntuplas/KKK/mc_*.root"
+    crossfeeds: null
+    fit_range_mev: [5160, 5450]
+    sideband_mev: [5525, 5700]
+    threshold_value: null
+  KPIPI:
+    active: true
+    tree: DecayTree
+    data: "/caminho/das/ntuplas/KPIPI/data_*.root"
+    mc: "/caminho/das/ntuplas/KPIPI/mc_*.root"
+    crossfeeds: null
+    fit_range_mev: [5160, 5450]
+    sideband_mev: [5450, 5650]
+    threshold_value: null
+  KPIK:
+    active: true
+    tree: DecayTree
+    data: "/caminho/das/ntuplas/KPIK/data_*.root"
+    mc: "/caminho/das/ntuplas/KPIK/mc_*.root"
+    crossfeeds: null
+    fit_range_mev: [5165, 5450]
+    sideband_mev: [5450, 5650]
+    threshold_value: null
+  PIPIPI:
+    active: true
+    tree: DecayTree
+    data: "/caminho/das/ntuplas/PIPIPI/data_*.root"
+    mc: "/caminho/das/ntuplas/PIPIPI/mc_*.root"
+    crossfeeds: null
+    fit_range_mev: [5200, 5450]
+    sideband_mev: [5450, 5650]
+    threshold_value: null

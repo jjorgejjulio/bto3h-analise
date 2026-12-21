@@ -1,0 +1,21 @@
+channel: KPIPI
+cut: 0.22
+query: XGB_PROB > 0.22
+source: /home/jovyan/WORK_JORGE/btohhh-run-3-analysis/Analysis/MVA/RESULTS_MVA/KPIPI/THRESHOLD/threshold_KPIPI.yaml
+efficiency:
+  data:
+    n_before: 22240962
+    n_after: 19671360
+    efficiency: 0.8844653392240858
+    outputs:
+    - /courses/analises/Jorge_data/KPIPI/MVA/FINAL/l5_data_KPIPI_mvacut__2025r1_magdown.root
+    - /courses/analises/Jorge_data/KPIPI/MVA/FINAL/l5_data_KPIPI_mvacut__2025r1_magup.root
+  mc:
+    n_before: 162427
+    n_after: 160811
+    efficiency: 0.9900509151803579
+    outputs:
+    - /courses/analises/Jorge_data/KPIPI/MVA/FINAL/l5_mc_KPIPI_mvacut__magdown_w21.root
+    - /courses/analises/Jorge_data/KPIPI/MVA/FINAL/l5_mc_KPIPI_mvacut__magup_w22_25.root
+    - /courses/analises/Jorge_data/KPIPI/MVA/FINAL/l5_mc_KPIPI_mvacut__magdown_w28_36.root
+    - /courses/analises/Jorge_data/KPIPI/MVA/FINAL/l5_mc_KPIPI_mvacut__magdown_w43_45.root

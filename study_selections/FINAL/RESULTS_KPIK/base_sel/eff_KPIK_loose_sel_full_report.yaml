@@ -1,0 +1,118 @@
+RUN3:
+  p1_TRGHOSTPROB:
+    cut: < 0.5
+    expression: p1_TRGHOSTPROB < 0.5
+    eff_mc: 0.9989020030034347
+    eff_sb: 0.9888244935049141
+    acc_mc: 0.9989020030034347
+    acc_sb: 0.9888244935049141
+    n_total_mc: 326959
+    n_pass_mc: 326600
+    n_acc_mc: 326600
+    n_total_sb: 17136494
+    n_pass_sb: 16944985
+    n_acc_sb: 16944985
+  p2_TRGHOSTPROB:
+    cut: < 0.5
+    expression: p2_TRGHOSTPROB < 0.5
+    eff_mc: 0.9985930957704177
+    eff_sb: 0.9955022888579192
+    acc_mc: 0.9974950987738523
+    acc_sb: 0.9844617574633411
+    n_total_mc: 326959
+    n_pass_mc: 326499
+    n_acc_mc: 326140
+    n_total_sb: 17136494
+    n_pass_sb: 17059419
+    n_acc_sb: 16870223
+  p3_TRGHOSTPROB:
+    cut: < 0.5
+    expression: p3_TRGHOSTPROB < 0.5
+    eff_mc: 0.9989937576271031
+    eff_sb: 0.9926088732035853
+    acc_mc: 0.996491914888411
+    acc_sb: 0.9772400352137374
+    n_total_mc: 326959
+    n_pass_mc: 326630
+    n_acc_mc: 325812
+    n_total_sb: 17136494
+    n_pass_sb: 17009836
+    n_acc_sb: 16746468
+  p1_PROBNN_MU:
+    cut: < 0.5
+    expression: p1_PROBNN_MU < 0.5
+    eff_mc: 0.9941766398845115
+    eff_sb: 0.9505807897461406
+    acc_mc: 0.9906899641851119
+    acc_sb: 0.9282594210927859
+    n_total_mc: 326959
+    n_pass_mc: 325055
+    n_acc_mc: 323915
+    n_total_sb: 17136494
+    n_pass_sb: 16289622
+    n_acc_sb: 15907112
+  p2_PROBNN_MU:
+    cut: < 0.5
+    expression: p2_PROBNN_MU < 0.5
+    eff_mc: 0.9641606439951187
+    eff_sb: 0.8670775363968849
+    acc_mc: 0.9552818549114721
+    acc_sb: 0.8037770736534556
+    n_total_mc: 326959
+    n_pass_mc: 315241
+    n_acc_mc: 312338
+    n_total_sb: 17136494
+    n_pass_sb: 14858669
+    n_acc_sb: 13773921
+  p3_PROBNN_MU:
+    cut: < 0.5
+    expression: p3_PROBNN_MU < 0.5
+    eff_mc: 0.993356965246407
+    eff_sb: 0.8818611321545703
+    acc_mc: 0.949011955627464
+    acc_sb: 0.7539919192338876
+    n_total_mc: 326959
+    n_pass_mc: 324787
+    n_acc_mc: 310288
+    n_total_sb: 17136494
+    n_pass_sb: 15112008
+    n_acc_sb: 12920778
+  p1_PROBNN_E:
+    cut: < 0.9
+    expression: p1_PROBNN_E < 0.9
+    eff_mc: 0.9994158288959778
+    eff_sb: 0.9697798744597349
+    acc_mc: 0.9484583693979979
+    acc_sb: 0.7298537262056054
+    n_total_mc: 326959
+    n_pass_mc: 326768
+    n_acc_mc: 310107
+    n_total_sb: 17136494
+    n_pass_sb: 16618627
+    n_acc_sb: 12507134
+  p2_PROBNN_E:
+    cut: < 0.9
+    expression: p2_PROBNN_E < 0.9
+    eff_mc: 0.9911732052030988
+    eff_sb: 0.9613831744112885
+    acc_mc: 0.9399924761208592
+    acc_sb: 0.698711883539305
+    n_total_mc: 326959
+    n_pass_mc: 324073
+    n_acc_mc: 307339
+    n_total_sb: 17136494
+    n_pass_sb: 16474737
+    n_acc_sb: 11973472
+  p3_PROBNN_E:
+    cut: < 0.9
+    expression: p3_PROBNN_E < 0.9
+    eff_mc: 0.9995351099067468
+    eff_sb: 0.9652559619254674
+    acc_mc: 0.9395428784648839
+    acc_sb: 0.676419167187874
+    n_total_mc: 326959
+    n_pass_mc: 326807
+    n_acc_mc: 307192
+    n_total_sb: 17136494
+    n_pass_sb: 16541103
+    n_acc_sb: 11591453

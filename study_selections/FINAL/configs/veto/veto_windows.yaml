@@ -1,0 +1,33 @@
+# Veto do D0 (steps/step5_charm_veto_study.py --fits-only -> steps/step_veto_windows.py -> L4), metodo do
+# notebook/04_veto_D0_largura_eff.ipynb:
+#   1. fits do D0 no L3 de cada canal (RESULTS_<CH>/VETO/fit_results_<CH>.yaml)
+#   2. por classe (D0 verdadeiro / misID), mu medio e sigma_eff medio dos fits bons de TODOS os canais vetados
+#      (fit_quality decide quem entra na media)
+#   3. janela = [mu - (n_sigma + low_tail_sigma) sigma, mu + n_sigma sigma] com o mu e o sigma medios
+#      (n_sigma_channel: outro n_sigma so naquele canal; KPIK: 4 e KPIPI: 5, o D0 vazava com 3 (e com 4 no m(Kpi)
+#      do KPIPI ainda sobrava uma linha no Dalitz); low_tail_sigma: a cauda
+#      radiativa do D0 fica do lado de baixo e sobrava logo abaixo da janela simetrica no KPIPI, KKK e KPIK)
+#   4. strip: a janela verdadeira vai ate a borda cinematica da reflexao do misID +- strip_pad_sigma_mis x sigma medio
+#      do misID (sqrt(mD0^2 + mK^2 - mpi^2) = 1924.0 MeV se pi -> K, sqrt(mD0^2 - mK^2 + mpi^2) = 1803.7 MeV se K -> pi),
+#      do lado da reflexao; os canais de no_strip ficam sem ela
+#   5. override: <CANAL>: {<variavel>: [lo_mev, hi_mev]} vale no lugar da janela calculada
+
+n_sigma: 3.0
+n_sigma_channel: {KPIK: 4.0, KPIPI: 5.0}
+low_tail_sigma: 2.0
+strip_pad_sigma_mis: 2.0
+no_strip: [KPIPI]
+
+fit_quality:
+  sigma_eff_mev: [2.0, 15.0]
+  max_mu_offset_mev: 5.0
+  chi2_ndf_max: null
+  reject_at_limit: true
+
+override: {}
+
+check:                       # so diagnostico (RESULTS_<CH>/VETO/veto_check_<CH>.yaml e D0_veto_dalitz_<CH>_m13/m23.pdf)
+  run2_windows_mev: {"true": 30.0, "mis": 60.0}
+  b_mass_window_mev: 40.0
+  dalitz_bins: 400
+  zoom_gev2: [2.9, 4.1]

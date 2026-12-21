@@ -1,0 +1,92 @@
+channel: PIPIPI
+base: HLT1
+definition: cumulative_efficiency = N_after / N_base
+signal_region_mev:
+- 5200.0
+- 5333.0
+total:
+- stage: HLT1
+  label: HLT1
+  n_before: null
+  n_after: 33977054
+  stage_efficiency: null
+  cumulative_efficiency: 1.0
+- stage: loose_sel
+  label: Loose selection
+  n_before: 33977054
+  n_after: 20741254
+  stage_efficiency: 0.6104488635183026
+  cumulative_efficiency: 0.6104488635183026
+- stage: vertex_kine
+  label: Vertex + Kine
+  n_before: 20741254
+  n_after: 17255038
+  stage_efficiency: 0.8319187451250537
+  cumulative_efficiency: 0.5078438525011615
+- stage: pid_loose
+  label: PID (loose)
+  n_before: 17255038
+  n_after: 5778625
+  stage_efficiency: 0.33489494488508226
+  cumulative_efficiency: 0.17007433899360433
+- stage: pid_tight
+  label: PID (tight)
+  n_before: 5778625
+  n_after: 1966429
+  stage_efficiency: 0.34029358195072357
+  cumulative_efficiency: 0.05787520601403524
+- stage: pid_veto
+  label: Veto
+  n_before: 1966429
+  n_after: 1599432
+  stage_efficiency: 0.8133688020264144
+  cumulative_efficiency: 0.047073886982667776
+- stage: mva
+  label: MVA
+  n_before: 1599432
+  n_after: 1085244
+  stage_efficiency: 0.678518374022778
+  cumulative_efficiency: 0.031940497254411754
+signal_region:
+- stage: HLT1
+  label: HLT1
+  n_before: null
+  n_after: 11645311
+  stage_efficiency: null
+  cumulative_efficiency: 1.0
+- stage: loose_sel
+  label: Loose selection
+  n_before: 11645311
+  n_after: 5631562
+  stage_efficiency: 0.4835905198238158
+  cumulative_efficiency: 0.4835905198238158
+- stage: vertex_kine
+  label: Vertex + Kine
+  n_before: 5631562
+  n_after: 4767906
+  stage_efficiency: 0.8466400618514011
+  cumulative_efficiency: 0.4094271076143866
+- stage: pid_loose
+  label: PID (loose)
+  n_before: 4767906
+  n_after: 2146102
+  stage_efficiency: 0.45011415912981506
+  cumulative_efficiency: 0.1842889382688019
+- stage: pid_tight
+  label: PID (tight)
+  n_before: 2146102
+  n_after: 718954
+  stage_efficiency: 0.33500458039739023
+  cumulative_efficiency: 0.06173763843662054
+- stage: pid_veto
+  label: Veto
+  n_before: 718954
+  n_after: 588170
+  stage_efficiency: 0.8180912826133522
+  cumulative_efficiency: 0.05050702381413429
+- stage: mva
+  label: MVA
+  n_before: 588170
+  n_after: 456969
+  stage_efficiency: 0.7769335396228981
+  cumulative_efficiency: 0.039240600787733365

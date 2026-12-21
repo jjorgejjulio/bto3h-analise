@@ -1,0 +1,137 @@
+channel_order: [KKK, KPIPI, KPIK, PIPIPI, PPK, PPPI]
+
+input:
+  data:
+    dir: "${BTOHHH_INPUT_DIR:-/focus/data1000/JorgeJulio/dados2026/data}"
+    # todos os dados: magdown + magup, 100% dos eventos (fraction < 1 = so essa fracao, pelo EVENTNUMBER)
+    fraction: 1.0
+    samples:
+      2025r1_magdown: "*collision25_sprucing25r1_magdown*.root"
+      2025r1_magup:   "*collision25_sprucing25r1_magup*.root"
+
+  mc_samples:
+    magdown_w21:    "mc_{tag}_25r1_magdown_w21_spruce*.root"
+    magup_w22_25:   "mc_{tag}_25r1_magup_w22_25_spruce*.root"
+    magdown_w28_36: "mc_{tag}_25r1_magdown_w28_36_spruce*.root"
+    magup_w37_43:   "mc_{tag}_25r1_magup_w37_43_spruce*.root"
+    magdown_w43_45: "mc_{tag}_25r1_magdown_w43_45_spruce*.root"
+
+  groups:
+    hhh:
+      data_tree: "hhh/DecayTree"
+      mc_tree: "hhh/DecayTree"
+      mcgen_tree: "hhh_MCGen/MCDecayTree"
+      schema: run3
+    pph:
+      data_tree: "pph/DecayTree"
+      mc_tree: "hhh/DecayTree"
+      mcgen_tree: "hhh_MCGen/MCDecayTree"
+      schema: run3
+
+  channels:
+    KKK:
+      group: hhh
+      mc_dir: "${BTOHHH_MC_DIR_KKK:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btokkk
+    KPIPI:
+      group: hhh
+      mc_dir: "${BTOHHH_MC_DIR_KPIPI:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btokpipi
+      mc_samples_exclude: [magup_w37_43]
+    KPIK:
+      group: hhh
+      mc_dir: "${BTOHHH_MC_DIR_KPIK:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btokpik
+    PIPIPI:
+      group: hhh
+      mc_dir: "${BTOHHH_MC_DIR_PIPIPI:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btopipipi
+    PPK:
+      group: pph
+      mc_dir: "${BTOHHH_MC_DIR_PPK:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btoppk
+    PPPI:
+      group: pph
+      mc_dir: "${BTOHHH_MC_DIR_PPPI:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btopppi
+
+output:
+  results_root: "."
+  data_root: "${BTOHHH_OUTPUT_DIR:-/courses/analises/Jorge_data}"   # /focus e so leitura no servidor
+  final_mass_plots_dir: "final_mass"
+
+selection:
+  save_stage_datasets: false
+  output_columns:               # so o que vem depois do PID loose usa: PID tight, veto (massas), sPlot, MVA, fit final
+    keep:                       # (+ PIPELINE_COLUMNS de reconstruction.py: todas as massas B_M*, P<i>_PID_*, KAON_IN_P2, sample_id)
+      - '^(RUNNUMBER|EVENTNUMBER|nLongTracks|nTracks)$'
+      - '^B_(M|P|PT|PX|PY|PZ|ETA|PHI|CHARGE|ID|MAXDOCA|MAXPT|SUMPT|VCHI2DOF|ENDVERTEX_CHI2|END_V[XYZ])$'
+      - '^B_(IPCHI2|FDCHI2|DIRA|SUM_IPCHI2|VX|VY|VZ)_OWNPV$'
+      - '^B_DELTAR_05_CC_CONE_ASYM_PT$'
+      - '^p[123]_(P|PT|PX|PY|PZ|ETA|PHI|TRGHOSTPROB|IPCHI2_OWNPV|IP_OWNPV)$'
+      - '^p[123]_(PROBNN_(K|PI)|PID_K)$'
+  stages:                       # na ordem; channels: [..] = etapa so desses canais (sem = todos)
+    - {name: jpsi_veto,         cuts: "configs/jpsi/cuts_jpsi.yaml",          folder: base_sel,  apply: true,  save: false, channels: [KPIPI]}
+    - {name: HLT1,              cuts: "configs/hlt1/cuts_hlt1.yaml",          folder: base_sel,  apply: true,  save: false}
+    - {name: loose_sel,         cuts: "configs/loose_sel/cuts_loose_sel.yaml", folder: base_sel,  apply: true,  save: false}
+    - {name: vertex_kinematics, cuts: "configs/vk/cuts_vk.yaml",              folder: V_K,       apply: true,  save: false}
+    - {name: pid_loose,         cuts: "configs/pid_loose/cuts_{CH}.yaml",     folder: PID_LOOSE, apply: true,  save: true}
+  channel_config: "configs/base_sel/base_sel_{CH}.yaml"
+  final_mass_config: "configs/final_mass/final_mass_{CH}.yaml"
+  mc_truth:
+    require_track_trueid: false
+    require_b_trueid: false
+    check_charge_sign: false
+    require_bkgcat_zero: true
+  post_pid_loose:               # etapas depois do PID loose: pid_tight -> L3, veto -> L4
+    KKK:    [pid_tight, veto]
+    KPIPI:  [pid_tight, veto]
+    KPIK:   [pid_tight, veto]
+    PIPIPI: [pid_tight, veto]
+    PPK:    [pid_tight]
+    PPPI:   [pid_tight]
+
+resources:
+  n_threads: 16
+
+# Massas: nomes das branches NATIVAS da tupla, B_M_<s1><s2><s3> (3 corpos, usadas como vem) e B_M<ij>_<si><sj>
+# (2 corpos, refeitas dos momentos com o mesmo nome: reconstruction.recompute_two_body), em MeV/c^2 (utils_selections/masses.py). Cada canal usa a massa da propria hipotese:
+#   KKK -> B_M_KKK | KPIPI -> B_M_Kpipi | KPIK -> B_M_KpiK | PIPIPI -> B_M_pipipi
+# Nos assimetricos (KPIPI, KPIK) a PRIMEIRA coisa da selecao e a escolha do kaon (reconstruction.assign_kaon): o traco
+# de mesmo sinal com maior PID_K e o kaon; se ele esta em p2, p1 <-> p2 e cada massa nativa <-> a parceira trocada.
+# Dai em diante p1 e sempre o kaon e todas as massas sao as da atribuicao escolhida (KAON_IN_P2 = 1 marca a troca).
+
+# Janelas padrao, iguais em todos os canais (como no notebook 09):
+#   fit_mev        todos os ajustes de massa do B (PID tight, sPlot, MVA, fit final): 5180-5500 MeV
+#   sideband_mev   ajustes exponenciais na sideband (PID tight): 5500-5650 MeV; as eficiencias (tabelas, cut-flow,
+#                  veto) usam m > 5500 MeV sem teto
+#   mva_background_min_mev   fundo do treino do MVA: m > 5500 MeV sem teto
+mass_windows:
+  fit_mev: [5180, 5500]
+  sideband_mev: [5500, 5650]
+  sideband_plot_mev: [5050, 5650]
+  mva_background_min_mev: 5500
+  reflection_veto_mev: 60
+  background_estimate: sideband
+
+# O que roda: SO as etapas true (Snakefile). Etapa false nao tem regra: o que ela produziria tem que estar no disco.
+#   selection   L2 (J/psi, HLT1, ghost + ProbNN mu/e, vertice + cinematica, PID loose) e as tabelas de eficiencia
+#   crossfeed   amostras de misID (MC de cada origem na hipotese do canal) ate o PID loose: entram no PID tight
+#   pid_tight   estudo da FOM com P<i>_PID_KPI / P<i>_PID_PIK (configs/pid_tight/pid_tight.yaml) -> L3
+#   veto        fits do D0 de todos os canais -> larguras medias -> janelas + strip (configs/veto/veto_windows.yaml) -> L4
+#   crossfeed_final  amostras de misID ate o L4 (fit final)
+#   splot / mva / final_fit / final_mass   etapas depois do L4
+active_channels:
+  KKK:    {selection: true, crossfeed: true, pid_tight: true, veto: true, crossfeed_final: true, splot: true, mva: true, final_fit: true, final_mass: true}
+  KPIPI:  {selection: true, crossfeed: true, pid_tight: true, veto: true, crossfeed_final: true, splot: true, mva: true, final_fit: true, final_mass: true}
+  KPIK:   {selection: true, crossfeed: true, pid_tight: true, veto: true, crossfeed_final: true, splot: true, mva: true, final_fit: true, final_mass: true}
+  PIPIPI: {selection: true, crossfeed: true, pid_tight: true, veto: true, crossfeed_final: true, splot: true, mva: true, final_fit: true, final_mass: true}
+  PPK:    {selection: false, crossfeed: false, pid_tight: false, crossfeed_final: false, splot: false, mva: false, final_fit: false, final_mass: false}
+  PPPI:   {selection: false, crossfeed: false, pid_tight: false, crossfeed_final: false, splot: false, mva: false, final_fit: false, final_mass: false}
+
+mva_pipeline_dir: "../../MVA"
+final_fit_dir: "../../FINAL_FIT"
+
+# luminosidade das amostras de dado em input.data.samples (os plots usam isto x input.data.fraction)
+integrated_luminosity_pb: 11300
+center_of_mass_energy_tev: 13.6

@@ -1,0 +1,14 @@
+RUN3:
+  JPSI_M23_PIPI:
+    cut: JPSI_M23_PIPI < 3050.0 || JPSI_M23_PIPI > 3140.0
+    expression: (B_M23_pipi) < 3050.0 || (B_M23_pipi) > 3140.0
+    eff_mc: 0.9836403152309898
+    eff_sb: 0.9768734452365089
+    acc_mc: 0.9836403152309898
+    acc_sb: 0.9768734452365089
+    n_total_mc: 219014
+    n_pass_mc: 215431
+    n_acc_mc: 215431
+    n_total_sb: 48162470
+    n_pass_sb: 47048638
+    n_acc_sb: 47048638

@@ -1,0 +1,41 @@
+VETO_HLT1_TOS_AND:
+  label: RUN3
+  cut: == 1
+  expression: B_Hlt1TrackMVADecision_TOS == 1 || B_Hlt1TwoTrackMVADecision_TOS ==
+    1
+  eff_mc: 0.9834007176311673
+  eff_sb: 0.2450362750139547
+  acc_mc: 0.9834007176311673
+  acc_sb: 0.2450362750139547
+  n_total_mc: 215431
+  n_pass_mc: 211855
+  n_acc_mc: 211855
+  n_total_sb: 47048638
+  n_pass_sb: 11528623
+  n_acc_sb: 11528623
+  n_total_dt: 197009767
+  n_acc_dt: 100895889
+  range: null
+  log_y: false
+  xlabel: null
+  title: null
+VETO_HLT1_OR:
+  label: RUN3
+  cut: == 1
+  expression: Hlt1TrackMVADecision == 1 || Hlt1TwoTrackMVADecision == 1
+  eff_mc: 0.9902892341399334
+  eff_sb: 0.8149434208913763
+  acc_mc: 0.9834007176311673
+  acc_sb: 0.2450362750139547
+  n_total_mc: 215431
+  n_pass_mc: 213339
+  n_acc_mc: 211855
+  n_total_sb: 47048638
+  n_pass_sb: 38341978
+  n_acc_sb: 11528623
+  n_total_dt: 197009767
+  n_acc_dt: 100895889
+  range: null
+  log_y: false
+  xlabel: null
+  title: null

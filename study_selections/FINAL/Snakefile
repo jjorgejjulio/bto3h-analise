@@ -1,0 +1,505 @@
+"""Pipeline B -> hhh (Run 3): configs/paths.yaml (active_channels) liga as etapas de cada canal.
+
+SO EXISTE A REGRA DO QUE ESTA true. Uma etapa false nao tem regra nenhuma: o que ela produziria e so arquivo de
+entrada (tem que estar no disco -- se nao estiver, o Snakemake para com MissingInputException e diz qual arquivo
+falta; ele NUNCA refaz uma etapa false por conta propria). Rodar: ./run_pipeline.sh (= snakemake --forceall, ou
+seja, roda TODAS as etapas true, na ordem certa, mesmo as que ja estao em dia)."""
+
+import glob
+import os
+import sys
+
+configfile: "configs/paths.yaml"
+
+sys.path.insert(0, workflow.basedir)
+from utils_selections import channels as chreg
+from utils_selections import crossfeed as xf
+from utils_selections import datasets, effective_selection
+from fits import bmass
+
+MASS_MODEL_CHANNELS = set(bmass.load_config().get("channels") or {})
+
+PATHS = os.environ.get("BTOHHH_PATHS_CONFIG") or "configs/paths.yaml"
+PC = f"--paths-config {PATHS}"
+ORDER = datasets.channel_order(PATHS)
+ACTIVE = config.get("active_channels") or {}
+KNOWN_FLAGS = {"selection", "crossfeed", "pid_tight", "veto", "crossfeed_final", "splot",
+               "mva", "final_fit", "final_mass"}
+
+for ch, flags in ACTIVE.items():
+    chreg.get(ch)
+    unknown = set(flags) - KNOWN_FLAGS
+    if unknown:
+        raise ValueError(f"configs/paths.yaml: active_channels.{ch}: flags desconhecidas {sorted(unknown)}")
+    if "veto" in flags and not chreg.get(ch).veto_allowed:
+        raise ValueError(f"configs/paths.yaml: active_channels.{ch}.veto -- veto PROIBIDO para {ch} (tire a chave)")
+
+
+def on(ch, flag):
+    return bool((ACTIVE.get(ch) or {}).get(flag))
+
+
+def chans(flag):
+    return [c for c in ORDER if on(c, flag)]
+
+
+RR = os.path.normpath(datasets.results_root(PATHS))
+N = os.path.normpath
+XF = xf.load_config()
+XF_PAIRS = xf.pairs(XF)
+
+
+def ds(ch, level, kind):
+    """Arquivos CONCRETOS do nivel (um por amostra de entrada -- periodo/polaridade, semana do MC)."""
+    return [N(f) for f in datasets.dataset_files(ch, level, kind, RR, PATHS)]
+
+
+def ds_all(ch, level):
+    return ds(ch, level, "data") + ds(ch, level, "mc")
+
+
+def stages_all(ch, level):
+    """Arquivos das etapas intermediarias da SELECAO, gravadas no mesmo job do L2 (save_stage_datasets)."""
+    return [N(f) for st, _, lvl in datasets.stage_datasets(ch, PATHS) if lvl == level
+            for kind in ("data", "mc") for f in datasets.stage_files(ch, st, kind, RR, PATHS)]
+
+
+def pt_all(ch, point):
+    """Arquivos de um ponto depois do PID loose (L2, pid_tight, L3, L4), todas as amostras."""
+    return [N(f) for kind in ("data", "mc") for f in datasets.point_files(ch, point, kind, RR, PATHS)]
+
+
+def rec(ch, stage):
+    return N(effective_selection.path(ch, stage, RR, PATHS))
+
+
+def xf_sample(src, dst, kind):
+    return N(datasets.crossfeed_sample_path(src, dst, kind, PATHS))
+
+
+def xf_fit(src, dst, kind):
+    return N(datasets.crossfeed_fit_path(src, dst, kind, RR, PATHS))
+
+
+def splot_summary(ch):
+    return N(os.path.join(RR, f"RESULTS_{ch}", "SPLOT", f"splot_summary_{ch}.yaml"))
+
+
+def raw_files(ch, kind):
+    """Todas as ntuplas do canal (todas as amostras) -- erro explicito se alguma amostra nao casa nada."""
+    return datasets.all_input_files(ch, kind, PATHS)
+
+
+FIT_MODELS = "fits/fit_models.yaml"
+
+
+def pid_tight_crossfeeds(ch):
+    """Cross-feeds (study) dos peakings que o ajuste do PID tight usa (utils_selections/pid_tight.peak_sources)."""
+    from utils_selections import pid_tight
+    return [xf_sample(s, ch, "study") for s in pid_tight.peak_sources(ch)]
+
+
+def lazy(fn, *args):
+    """Input avaliado so quando a regra e necessaria (amostras ausentes de canais nao pedidos nao quebram a DAG)."""
+    return lambda wc: fn(*args)
+
+
+CH_RE = "|".join(ORDER)
+PID_TIGHT_CONFIG = "configs/pid_tight/pid_tight.yaml"
+PID_TIGHT_CODE = ["steps/step_pid_tight.py", "utils_selections/pid_tight.py", "utils_selections/plot_pid_tight.py"]
+VETO_CHANNELS = [c for c in ORDER if chreg.get(c).veto_allowed]
+
+
+MVA_DIR = os.path.normpath(os.path.join(workflow.basedir, config.get("mva_pipeline_dir", "../../MVA")))
+FF_DIR = os.path.normpath(os.path.join(workflow.basedir, config.get("final_fit_dir", "../../FINAL_FIT")))
+ENV = f"BTOHHH_PATHS_CONFIG={os.path.abspath(PATHS)}"
+
+
+MASS_MODEL = "fits/mass_model.yaml"
+
+
+def _mva_io(ch):
+    """{"inputs", "outputs"} do MVA do canal (MVA/mva.yaml): treino, score, threshold e corte numa regra so."""
+    if MVA_DIR not in sys.path:
+        sys.path.insert(0, MVA_DIR)
+    from mva import config as mvacfg
+    io = mvacfg.io(mvacfg.load(ch))
+    return {"inputs": sorted({N(f) for f in io["inputs"]}), "outputs": [N(f) for f in io["outputs"]]}
+
+
+def _ff_io(ch):
+    """{"inputs", "outputs"} do fit final do canal (FINAL_FIT/final_fit.yaml)."""
+    if FF_DIR not in sys.path:
+        sys.path.insert(0, FF_DIR)
+    from final_fit import config as ffcfg
+    cfg = ffcfg.load(ch)
+    ins = [N(f) for f in cfg["peak_files"]] + [N(cfg["mass_model"]), N(cfg["config_path"])]
+    if on(ch, "mva"):
+        ins += [f for f in MVA_IO[ch]["outputs"] if "_mvacut" in os.path.basename(f)]
+    return {"inputs": ins, "outputs": [N(f) for f in ffcfg.output_files(cfg)]}
+
+
+MVA_IO = {ch: _mva_io(ch) for ch in chans("mva")}
+FF_IO = {ch: _ff_io(ch) for ch in chans("final_fit")}
+
+
+def _fm_io(ch):
+    """final_mass do canal: inputs = os niveis do configs/final_mass_<CH>.yaml que esta rodada produz (flag
+    ligada) ou que ja estao no disco -- nivel sem nenhum dos dois fica de fora do plot (aviso), sem travar a DAG."""
+    import yaml as _yaml
+    cfg_path = datasets.final_mass_config_path(ch, PATHS)
+    if not cfg_path or not os.path.exists(cfg_path):
+        raise ValueError(f"active_channels.{ch}.final_mass: {cfg_path} nao existe")
+    with open(cfg_path) as f:
+        fm = (_yaml.safe_load(f) or {}).get("final_mass") or {}
+    if "mass_range_mev" not in fm:
+        raise ValueError(f"{cfg_path}: formato antigo (GeV) -- use mass_range_mev (ver configs/final_mass/final_mass_KKK.yaml)")
+
+    def made(files, flags):
+        return files if any(on(ch, fl) for fl in flags) or all(os.path.exists(f) for f in files) else []
+
+    ins = [cfg_path, "configs/dalitz/dalitz.yaml"]
+    for lv in fm.get("levels") or []:
+        if lv.get("stage"):
+            ins += made([N(datasets.selection_summary_path(ch, RR, PATHS))], ["selection"])
+        elif lv.get("point"):
+            flags = {"L2": ["selection"], "L4": ["veto"]}.get(lv["point"], ["pid_tight"])
+            ins += made(pt_all(ch, lv["point"]), flags)
+        elif on(ch, "mva"):
+            ins += [f for f in MVA_IO[ch]["outputs"] if "_mvacut" in os.path.basename(f)]
+    root = N(os.path.join(RR, config.get("output", {}).get("final_mass_plots_dir") or "final_mass"))
+    outs = [os.path.join(root, "mass", f"MASS_LEVELS_{ch}.pdf"), os.path.join(root, "cutflow", f"CUTFLOW_{ch}.pdf"),
+            os.path.join(root, "dalitz", f"DALITZ_LEVELS_{ch}_ALL.pdf")]
+    return {"inputs": sorted(set(ins)), "outputs": outs, "config": cfg_path}
+
+
+FM_IO = {ch: _fm_io(ch) for ch in chans("final_mass")}
+FM_ROOT = N(os.path.join(RR, config.get("output", {}).get("final_mass_plots_dir") or "final_mass"))
+
+
+def d0_plots(ch):
+    """PDFs exploratorios do D0 (utils_selections/plot_d0_veto.py): m13/m23 em todas as hipoteses de massa
+    (corretas e trocadas), antes/depois do veto, com a janela -- saem depois do veto. E a checagem do veto
+    (utils_selections/veto_check.py): eficiencias e o Dalitz em volta do D0."""
+    d = os.path.join(RR, f"RESULTS_{ch}", "VETO")
+    return [N(os.path.join(d, f"D0_veto_distributions_{ch}_before_after.pdf")),
+            N(os.path.join(d, f"D0_mass_all_hypotheses_{ch}.pdf")),
+            N(os.path.join(d, f"veto_check_{ch}.yaml")),
+            N(os.path.join(d, f"D0_veto_dalitz_{ch}_m13.pdf")),
+            N(os.path.join(d, f"D0_veto_dalitz_{ch}_m23.pdf"))]
+
+
+VETO_ON = [c for c in VETO_CHANNELS if on(c, "veto")]
+
+
+def veto_fits(ch):
+    return N(os.path.join(RR, f"RESULTS_{ch}", "VETO", f"fit_results_{ch}.yaml"))
+
+
+def veto_effective(ch):
+    return N(os.path.join(RR, f"RESULTS_{ch}", "VETO", f"veto_effective_{ch}.yaml"))
+
+
+
+def summary_level(ch):
+    """Ultimo nivel que esta rodada produz no canal (None = nenhuma etapa de selecao/PID/veto ligada)."""
+    if on(ch, "veto") and ch in VETO_CHANNELS:
+        return "L4"
+    if on(ch, "pid_tight"):
+        return "L3"
+    if on(ch, "selection"):
+        return "L2"
+    return None
+
+
+def summary_out(ch):
+    return N(os.path.join(RR, f"RESULTS_{ch}", "FINAL_SUMMARY", f"final_efficiencies_{ch}.yaml"))
+
+
+SUMMARY_CHANNELS = [c for c in ORDER if summary_level(c)]
+EFF_TABLE = N(os.path.join(FM_ROOT, "efficiency", "EFFICIENCY_TABLE_ALL_CHANNELS.pdf"))
+
+
+XF_FLAG = {"study": "crossfeed", "final": "crossfeed_final"}
+
+
+def xf_dsts(src, kind):
+    """Destinos de `src` cujo cross-feed `kind` esta ligado (flag crossfeed / crossfeed_final do DESTINO)."""
+    return [d for s, d in XF_PAIRS if s == src and on(d, XF_FLAG[kind])]
+
+
+def xf_table(kind):
+    return N(xf.efficiency_table_files(kind, PATHS)["pdf"])
+
+
+def _targets():
+    t = []
+    for ch in ORDER:
+        if on(ch, "selection") and not on(ch, "pid_tight"):
+            t += ds_all(ch, "L2")
+        if on(ch, "crossfeed"):
+            t += [xf_sample(s, ch, "study") for s, d in XF_PAIRS if d == ch]
+        if on(ch, "pid_tight"):
+            t.append(rec(ch, "pid_tight"))
+            t += [f for p in datasets.post_points(ch, PATHS)[1:] if p["name"] != "L4" for f in pt_all(ch, p["name"])]
+        if on(ch, "veto") and ch in VETO_CHANNELS:
+            t += ds_all(ch, "L4") + d0_plots(ch)
+        if on(ch, "crossfeed_final"):
+            t += [xf_sample(s, ch, "final") for s, d in XF_PAIRS if d == ch]
+        if on(ch, "splot"):
+            t.append(splot_summary(ch))
+        if on(ch, "mva"):
+            t += MVA_IO[ch]["outputs"]
+        if on(ch, "final_fit"):
+            t += FF_IO[ch]["outputs"]
+        if on(ch, "final_mass"):
+            t += FM_IO[ch]["outputs"]
+    for kind, flag in XF_FLAG.items():
+        if chans(flag):
+            t.append(xf_table(kind))
+    if SUMMARY_CHANNELS:
+        t.append(EFF_TABLE)
+    return t
+
+
+rule all:
+    input: _targets()
+
+
+rule selection_all:
+    input: [f for c in chans("selection") for f in ds_all(c, "L2")]
+
+
+rule preflight:
+    output: N(os.path.join(RR, "RESULTS_PREFLIGHT", "inspect_inputs.yaml"))
+    shell: f"python tools/inspect_inputs.py {PC}"
+
+
+def _paths_signature():
+    """Conteudo do paths.yaml SEM active_channels (as flags de cada etapa) e SEM mass_windows: entra como params da
+    selecao e do cross-feed. Assim ligar uma flag (ex.: pid_tight: true) ou mudar a janela de um fit nao refaz a
+    selecao de todos os canais -- o paths.yaml nao e input (o mtime dele mudaria a cada edicao); qualquer outra
+    mudanca nele muda os params e refaz a selecao. (A sideband das tabelas de eficiencia da selecao so acompanha
+    uma janela nova quando a selecao roda de novo.)"""
+    import json
+    import yaml as _yaml
+    with open(PATHS) as f:
+        d = _yaml.safe_load(f) or {}
+    d.pop("active_channels", None)
+    d.pop("mass_windows", None)
+    for key in ("integrated_luminosity_pb", "center_of_mass_energy_tev", "mva_pipeline_dir", "final_fit_dir",
+                "resources"):
+        d.pop(key, None)
+    return json.dumps(d, sort_keys=True, default=str)
+
+
+PATHS_SIG = _paths_signature()
+
+
+def sel_configs(ch):
+    """YAMLs de corte que a selecao do canal le, SEM o paths.yaml (que entra por PATHS_SIG nos params)."""
+    return [f for f in datasets.selection_config_files(ch, PATHS)
+            if os.path.normpath(f) != os.path.normpath(os.path.join("configs", "paths.yaml"))]
+
+
+# ----------------------------------------------------------------------------------------------------------- regras
+# Cada regra so e definida se a flag dela estiver true em active_channels (ver o docstring no topo).
+
+for _ch in ORDER:
+    if on(_ch, "selection"):
+        rule:
+            name: f"selection_{_ch}"
+            input:
+                data=lazy(raw_files, _ch, "data"),
+                mc=lazy(raw_files, _ch, "mc"),
+                configs=sel_configs(_ch),
+            output:
+                # com o PID tight ligado o L2 e temporario: o snakemake apaga depois que o PID tight e o L3 usaram
+                files=[temp(f) for f in ds_all(_ch, "L2")] if on(_ch, "pid_tight") else ds_all(_ch, "L2"),
+                stages=stages_all(_ch, "L2"),
+                summary=N(datasets.selection_summary_path(_ch, RR, PATHS)),
+            threads: 10000              # > -j: o snakemake reduz para todos os nucleos -> uma selecao por vez (RAM)
+            params: ch=_ch, paths_sig=lambda wc: PATHS_SIG
+            shell: "python steps/step_selection.py --channel {params.ch} " + PC
+
+    if on(_ch, "pid_tight"):
+        rule:
+            name: f"pid_tight_{_ch}"
+            input:
+                l2=ds_all(_ch, "L2"),
+                peaking=lazy(pid_tight_crossfeeds, _ch),
+                config=PID_TIGHT_CONFIG,
+                model=[FIT_MODELS, "configs/crossfeed/crossfeed.yaml"],
+                code=PID_TIGHT_CODE,
+            output:
+                record=rec(_ch, "pid_tight"),
+                summary=N(os.path.join(RR, f"RESULTS_{_ch}", "PID_TIGHT", f"pid_tight_{_ch}.yaml")),
+            threads: 16
+            params: ch=_ch
+            shell: "python steps/step_pid_tight.py --channel {params.ch} --config " + PID_TIGHT_CONFIG + " " + PC
+
+    if on(_ch, "pid_tight"):
+        _pts = datasets.post_points(_ch, PATHS)
+        for _i, _pt in enumerate(_pts[1:], start=1):
+            if _pt["name"] == "L4":
+                continue
+            rule:
+                name: f"apply_{_pt['name']}_{_ch}"
+                input:
+                    prev=pt_all(_ch, _pts[_i - 1]["name"]),
+                    records=[rec(_ch, st) for st in _pt["stages"]],
+                output: pt_all(_ch, _pt["name"])
+                params: ch=_ch, level=_pt["name"]
+                shell: "python steps/step_apply_selection.py --channel {params.ch} --level {params.level} " + PC
+
+    if _ch in VETO_ON:
+        # veto do D0: fits do canal -> (veto_windows: janelas com os fits de todos os canais) -> L4
+        rule:
+            name: f"veto_fit_{_ch}"
+            input:
+                l3=ds_all(_ch, "L3"),
+                config=f"configs/veto/veto_{_ch}.yaml",
+                code="utils_selections/fits_veto.py",
+            output: veto_fits(_ch)
+            params: config=f"configs/veto/veto_{_ch}.yaml"
+            shell: "python steps/step5_charm_veto_study.py --config {params.config} " + PC
+
+        rule:
+            name: f"veto_apply_{_ch}"
+            input:
+                l3=ds_all(_ch, "L3"),
+                record=rec(_ch, "veto"),
+            output: ds_all(_ch, "L4")
+            params: ch=_ch
+            shell: "python steps/step_apply_selection.py --channel {params.ch} --level L4 " + PC
+
+        rule:
+            name: f"d0_veto_plots_{_ch}"
+            input:
+                l3=ds_all(_ch, "L3"),
+                l4=ds_all(_ch, "L4"),
+                record=rec(_ch, "veto"),
+                effective=veto_effective(_ch),
+                plot_config=["configs/veto/d0_veto_plots.yaml", "configs/veto/veto_windows.yaml"],
+                code=["utils_selections/plot_d0_veto.py", "utils_selections/veto_check.py"],
+            output: d0_plots(_ch)
+            params: ch=_ch, config=f"configs/veto/veto_{_ch}.yaml"
+            shell: "python steps/step_d0_veto_plots.py --channel {params.ch} --veto-config {params.config} " + PC
+
+    if on(_ch, "splot"):
+        if _ch not in MASS_MODEL_CHANNELS:
+            raise ValueError(f"active_channels.{_ch}.splot: {_ch} nao esta em fits/mass_model.yaml (channels)")
+        rule:
+            name: f"splot_{_ch}"
+            input:
+                level=ds_all(_ch, datasets.premva_level(_ch)),
+                peaks=[N(f) for f in bmass.peak_files(_ch, "final", PATHS).values()],
+                config=["configs/splot/splot.yaml", "configs/dalitz/dalitz.yaml", os.path.join(MVA_DIR, "mva.yaml")],
+                model=MASS_MODEL,
+                code=["utils_selections/splot.py", "utils_selections/mcreweight.py", "utils_selections/mccorr.py",
+                      "utils_selections/runblocks.py",
+                      "utils_selections/dalitz.py", "fits/bmass.py"],
+            output:
+                summary=splot_summary(_ch),
+                sweights=[N(datasets.splot_weights_path(_ch, PATHS, s)) for s in datasets.input_samples(_ch, "data", PATHS)],
+                mc_weights=[N(datasets.splot_weights_path(_ch, PATHS, s, "mc_weights"))
+                            for s in datasets.input_samples(_ch, "mc", PATHS)],
+            threads: 16
+            params: ch=_ch
+            shell: "python steps/step_splot.py --channel {params.ch} " + PC
+
+
+if VETO_ON:
+    rule veto_windows:
+        input:
+            fits=[veto_fits(c) for c in VETO_ON],
+            settings="configs/veto/veto_windows.yaml",
+            configs=[f"configs/veto/veto_{c}.yaml" for c in VETO_ON],
+            code=["steps/step_veto_windows.py", "utils_selections/veto_config.py", "utils_selections/veto_uniform.py"],
+        output:
+            records=[rec(c, "veto") for c in VETO_ON],
+            effective=[veto_effective(c) for c in VETO_ON],
+            summary=N(os.path.join(RR, "RESULTS_D0_VETO", "veto_windows_summary.yaml")),
+        params: chs=" ".join(VETO_ON)
+        shell: "python steps/step_veto_windows.py --channels {params.chs} " + PC
+
+
+MVA_CODE = ["fits/bmass.py", "utils_selections/runblocks.py", "utils_selections/dalitz.py", "configs/dalitz/dalitz.yaml"]
+
+for _ch, _io in MVA_IO.items():
+    rule:
+        name: f"mva_{_ch}"
+        input: _io["inputs"] + MVA_CODE
+        output: _io["outputs"]
+        params: ch=_ch, d=MVA_DIR
+        shell: "cd {params.d} && " + ENV + " python mva_pipeline.py --channel {params.ch} --step all"
+
+for _ch, _io in FF_IO.items():
+    rule:
+        name: f"final_fit_{_ch}"
+        input: _io["inputs"] + ["fits/bmass.py", "utils_selections/runblocks.py", "configs/dalitz/dalitz.yaml"]
+        output: _io["outputs"]
+        params: ch=_ch, d=FF_DIR
+        shell: "cd {params.d} && " + ENV + " python run_final_fit.py --channel {params.ch}"
+
+for _ch in SUMMARY_CHANNELS:
+    _lv = summary_level(_ch)
+    rule:
+        name: f"summary_{_ch}"
+        input:
+            level=ds_all(_ch, _lv),
+            selection=N(datasets.selection_summary_path(_ch, RR, PATHS)),
+            records=[rec(_ch, st) for st in {"L3": ["pid_tight"], "L4": ["pid_tight", "veto"]}.get(_lv, [])],
+        output: summary_out(_ch)
+        params: ch=_ch, level=_lv
+        shell: "python steps/step6_final_summary.py --channel {params.ch} --level {params.level} " + PC
+
+if SUMMARY_CHANNELS:
+    rule summary_all:
+        input: [summary_out(c) for c in SUMMARY_CHANNELS]
+        output: EFF_TABLE
+        shell: "python steps/step7_final_mass_plots.py --eff-table " + PC
+
+
+for _ch, _io in FM_IO.items():
+    rule:
+        name: f"final_mass_{_ch}"
+        input: _io["inputs"]
+        output: _io["outputs"]
+        params: config=_io["config"]
+        shell: "python steps/step7_final_mass_plots.py --config {params.config} " + PC
+
+
+# cross-feed: a regra de uma ORIGEM produz so os destinos com a flag ligada (crossfeed = study, crossfeed_final = final)
+for _kind in ("study", "final"):
+    for _src in chreg.ordered({s for s, _ in XF_PAIRS}):
+        _dsts = xf_dsts(_src, _kind)
+        if not _dsts:
+            continue
+        _recs = ([rec(d, st) for d in _dsts for st in datasets.post_pid_loose(d, PATHS)] if _kind == "final" else [])
+        rule:
+            name: f"crossfeed_{_kind}_{_src}"
+            input:
+                mc=lazy(raw_files, _src, "mc"),
+                configs=["configs/crossfeed/crossfeed.yaml"] + sorted({f for d in _dsts for f in sel_configs(d)}),
+                records=_recs,
+            output: [xf_sample(_src, d, _kind) for d in _dsts]
+            params: src=_src, kind=_kind, dsts=" ".join(_dsts), paths_sig=lambda wc: PATHS_SIG
+            shell: "python steps/step_crossfeed.py produce --src {params.src} --dst {params.dsts} --kind {params.kind} " + PC
+
+    if chans(XF_FLAG[_kind]):
+        _tdsts = chans(XF_FLAG[_kind])
+        rule:
+            name: f"crossfeed_table_{_kind}"
+            input: [xf_sample(s, d, _kind) for s, d in XF_PAIRS if d in _tdsts]
+            output: xf_table(_kind)
+            params: kind=_kind, dsts=" ".join(_tdsts)
+            shell: "python steps/step_crossfeed.py table --kind {params.kind} --dst {params.dsts} " + PC
+
+rule crossfeed_fit:
+    input:
+        sample=lambda wc: xf_sample(wc.src, wc.dst, wc.kind),
+        config="configs/crossfeed/crossfeed.yaml",
+    output: N(os.path.join(RR, "RESULTS_{dst}", "CROSSFEED", "fit_{src}_{dst}_{kind}.yaml"))
+    wildcard_constraints: src=CH_RE, dst=CH_RE, kind="study|final"
+    shell: "python steps/step_crossfeed.py fit --src {wildcards.src} --dst {wildcards.dst} --kind {wildcards.kind} " + PC

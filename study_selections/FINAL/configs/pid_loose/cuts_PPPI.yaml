@@ -1,0 +1,37 @@
+folder_prefix: PID_LOOSE
+pid_FINAL:
+  p1_PROBNN_P:
+    cuts:
+    - ['> 0.05', true, RUN3]
+    - ['> 0.2', false, RUN2]
+    range: [0, 1]
+    log_y: true
+    xlabel: '$p_1$ ProbNN(p)'
+  p2_PROBNN_P:
+    cuts:
+    - ['> 0.05', true, RUN3]
+    - ['> 0.2', false, RUN2]
+    range: [0, 1]
+    log_y: true
+    xlabel: '$p_2$ ProbNN(p)'
+  p3_PROBNN_PI:
+    cuts:
+    - ['> 0.05', true, RUN3]
+    - ['> 0.3', false, RUN2]
+    range: [0, 1]
+    log_y: true
+    xlabel: '$p_3$ ProbNN($\pi$)'
+  p3_PROBNN_K:
+    cuts:
+    - ['< 0.5', true, RUN3]
+    - ['< 0.1', false, RUN2]
+    range: [0, 1]
+    log_y: true
+    xlabel: '$p_3$ ProbNN(K)'
+  p3_PROBNN_E:
+    cuts:
+    - ['< 0.4', false, RUN2]
+    - ['< 0.9', true, RUN3]
+    range: [0, 1]
+    log_y: true
+    xlabel: '$p_3$ ProbNN(e)'

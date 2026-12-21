@@ -1,0 +1,177 @@
+kind: study
+definition: eff = N(passa ate a etapa do destino) / N(MC verdadeiro da origem)
+stages:
+- HLT1
+- loose_sel
+- vertex_kinematics
+- pid_loose
+- jpsi_veto
+pairs:
+- src: KPIPI
+  dst: KKK
+  n_input: 483878
+  n_truth: 219014
+  n_final: 7154
+  counts:
+    HLT1: 215366
+    loose_sel: 193718
+    vertex_kinematics: 184704
+    pid_loose: 7154
+  efficiency:
+    HLT1: 0.9833435305505585
+    loose_sel: 0.8845005342124248
+    vertex_kinematics: 0.843343347913832
+    pid_loose: 0.032664578520094606
+  efficiency_total: 0.032664578520094606
+  sample: /courses/analises/Jorge_data/CROSSFEED/study/KPIPI_KKK.root
+  written: '2026-12-20T23:38:27'
+- src: KPIK
+  dst: KKK
+  n_input: 716501
+  n_truth: 332206
+  n_final: 44863
+  counts:
+    HLT1: 326959
+    loose_sel: 307192
+    vertex_kinematics: 293302
+    pid_loose: 44863
+  efficiency:
+    HLT1: 0.9842055832826619
+    loose_sel: 0.9247033467186023
+    vertex_kinematics: 0.8828919405429161
+    pid_loose: 0.13504572464073497
+  efficiency_total: 0.13504572464073497
+  sample: /courses/analises/Jorge_data/CROSSFEED/study/KPIK_KKK.root
+  written: '2026-12-20T23:38:27'
+- src: KKK
+  dst: KPIPI
+  n_input: 370383
+  n_truth: 347391
+  n_final: 32508
+  counts:
+    jpsi_veto: 338724
+    HLT1: 333703
+    loose_sel: 326082
+    vertex_kinematics: 312014
+    pid_loose: 32508
+  efficiency:
+    jpsi_veto: 0.9750511671286821
+    HLT1: 0.9605977126638283
+    loose_sel: 0.9386598961976562
+    vertex_kinematics: 0.8981637405689842
+    pid_loose: 0.0935775538226379
+  efficiency_total: 0.0935775538226379
+  sample: /courses/analises/Jorge_data/CROSSFEED/study/KKK_KPIPI.root
+  written: '2026-12-20T23:38:29'
+- src: KPIK
+  dst: KPIPI
+  n_input: 716501
+  n_truth: 332206
+  n_final: 67646
+  counts:
+    jpsi_veto: 326648
+    HLT1: 321488
+    loose_sel: 302042
+    vertex_kinematics: 288393
+    pid_loose: 67646
+  efficiency:
+    jpsi_veto: 0.9832694171688651
+    HLT1: 0.9677368861489558
+    loose_sel: 0.9092009175029951
+    vertex_kinematics: 0.8681149648109908
+    pid_loose: 0.20362666538232302
+  efficiency_total: 0.20362666538232302
+  sample: /courses/analises/Jorge_data/CROSSFEED/study/KPIK_KPIPI.root
+  written: '2026-12-20T23:38:27'
+- src: PIPIPI
+  dst: KPIPI
+  n_input: 343567
+  n_truth: 302283
+  n_final: 66931
+  counts:
+    jpsi_veto: 295742
+    HLT1: 290802
+    loose_sel: 251350
+    vertex_kinematics: 238568
+    pid_loose: 66931
+  efficiency:
+    jpsi_veto: 0.9783613368929116
+    HLT1: 0.962019035142565
+    loose_sel: 0.8315055759007288
+    vertex_kinematics: 0.7892206971612694
+    pid_loose: 0.22141833976770112
+  efficiency_total: 0.22141833976770112
+  sample: /courses/analises/Jorge_data/CROSSFEED/study/PIPIPI_KPIPI.root
+  written: '2026-12-20T23:38:29'
+- src: KKK
+  dst: KPIK
+  n_input: 370383
+  n_truth: 347391
+  n_final: 116591
+  counts:
+    HLT1: 342218
+    loose_sel: 334390
+    vertex_kinematics: 319914
+    pid_loose: 116591
+  efficiency:
+    HLT1: 0.9851089982181461
+    loose_sel: 0.9625753113926383
+    vertex_kinematics: 0.9209046866499132
+    pid_loose: 0.3356189423445052
+  efficiency_total: 0.3356189423445052
+  sample: /courses/analises/Jorge_data/CROSSFEED/study/KKK_KPIK.root
+  written: '2026-12-20T23:38:29'
+- src: KPIPI
+  dst: KPIK
+  n_input: 483878
+  n_truth: 219014
+  n_final: 28717
+  counts:
+    HLT1: 215366
+    loose_sel: 193718
+    vertex_kinematics: 184704
+    pid_loose: 28717
+  efficiency:
+    HLT1: 0.9833435305505585
+    loose_sel: 0.8845005342124248
+    vertex_kinematics: 0.843343347913832
+    pid_loose: 0.1311194718145872
+  efficiency_total: 0.1311194718145872
+  sample: /courses/analises/Jorge_data/CROSSFEED/study/KPIPI_KPIK.root
+  written: '2026-12-20T23:38:27'
+- src: PIPIPI
+  dst: KPIK
+  n_input: 343567
+  n_truth: 302283
+  n_final: 14896
+  counts:
+    HLT1: 297242
+    loose_sel: 256844
+    vertex_kinematics: 243767
+    pid_loose: 14896
+  efficiency:
+    HLT1: 0.9833235742664986
+    loose_sel: 0.8496805973210535
+    vertex_kinematics: 0.806419811898122
+    pid_loose: 0.049278325277967994
+  efficiency_total: 0.049278325277967994
+  sample: /courses/analises/Jorge_data/CROSSFEED/study/PIPIPI_KPIK.root
+  written: '2026-12-20T23:38:29'
+- src: KPIPI
+  dst: PIPIPI
+  n_input: 483878
+  n_truth: 219014
+  n_final: 42521
+  counts:
+    HLT1: 215366
+    loose_sel: 193718
+    vertex_kinematics: 184704
+    pid_loose: 42521
+  efficiency:
+    HLT1: 0.9833435305505585
+    loose_sel: 0.8845005342124248
+    vertex_kinematics: 0.843343347913832
+    pid_loose: 0.19414740610189302
+  efficiency_total: 0.19414740610189302
+  sample: /courses/analises/Jorge_data/CROSSFEED/study/KPIPI_PIPIPI.root
+  written: '2026-12-20T23:38:27'

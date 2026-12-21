@@ -1,0 +1,36 @@
+channel: "KKK"
+results_root: "."
+
+existing_l0_data: "RESULTS_KKK/base_sel/l0_data_KKK.root"
+existing_l0_mc: "RESULTS_KKK/base_sel/l0_mc_KKK.root"
+
+step5_charm_veto_study:
+  input_data: "RESULTS_KKK/PID_TIGHT/l3_data_KKK.root"
+  input_mc: "RESULTS_KKK/PID_TIGHT/l3_mc_KKK.root"
+  folder_prefix: "VETO"
+  # janelas: centro +- n_sigma x sigma_eff do fit de cada variavel; n_sigma e override em configs/veto/veto_windows.yaml
+  plot_range_gev: [1.5, 2.3]
+  veto_studies:
+    - name: "D0_veto_dados_reais"
+      resonance_name: "D0"
+      path_pattern: "RESULTS_KKK/PID_TIGHT/l3_data_KKK.root"
+      tree_name: "DecayTree"
+      mass_range: [1815.0, 1910.0]
+      mass_guess: 1864.84
+      symmetrize: true
+
+      signal_model_by_var:
+        B_M13_KK_SYM: "gauss_double_cb"
+        B_M13_piK_SYM: "gauss"     # pico pequeno (DCS) em cima de muito fundo: gaussiana simples (como antes)
+        B_M23_piK_SYM: "gauss"
+      fit_ranges_by_var:                 # sigma da gaussiana preso (antes o duplo escapava para 19 MeV)
+        B_M13_piK_SYM: {sigma: [9.0, 4.0, 14.0]}
+        B_M23_piK_SYM: {sigma: [9.0, 4.0, 14.0]}
+      # symmetrize: o par do D0 verdadeiro (m13, m23) vira UM fit com as duas massas juntas (chave <m13>_SYM);
+      # os pares de misID sao fitados cada um sozinho
+      variable_pairs:
+        - ["B_M13_KK", "B_M23_KK"]
+        - ["B_M13_piK", "B_M23_piK"]
+        - ["B_M13_Kpi", "B_M23_Kpi"]
+
+d0_veto_plots: {}

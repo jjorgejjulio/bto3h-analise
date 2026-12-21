@@ -1,0 +1,66 @@
+p1_PID_K:
+  label: RUN3
+  cut: '> -5.0'
+  expression: p1_PID_K > -5.0
+  eff_mc: 0.9981088667579412
+  eff_sb: 0.5899736726086844
+  acc_mc: 0.9981088667579412
+  acc_sb: 0.5899736726086844
+  n_total_mc: 319914
+  n_pass_mc: 319309
+  n_acc_mc: 319309
+  n_total_sb: 8412911
+  n_pass_sb: 4963396
+  n_acc_sb: 4963396
+  n_total_dt: 61645307
+  n_acc_dt: 36313911
+  range:
+  - -60
+  - 60
+  log_y: true
+  xlabel: $p_1$ ($K$) DLL$(K-\pi)$
+  title: null
+p2_PID_K:
+  label: RUN3
+  cut: '> -5.0'
+  expression: p2_PID_K > -5.0
+  eff_mc: 0.9981526285189145
+  eff_sb: 0.5397430211730517
+  acc_mc: 0.9962677469569947
+  acc_sb: 0.292711761719576
+  n_total_mc: 319914
+  n_pass_mc: 319323
+  n_acc_mc: 318720
+  n_total_sb: 8412911
+  n_pass_sb: 4540810
+  n_acc_sb: 2462558
+  n_total_dt: 61645307
+  n_acc_dt: 17390377
+  range:
+  - -60
+  - 60
+  log_y: true
+  xlabel: $p_2$ ($K$) DLL$(K-\pi)$
+  title: null
+p3_PID_K:
+  label: RUN3
+  cut: '> -5.0'
+  expression: p3_PID_K > -5.0
+  eff_mc: 0.9979494489143957
+  eff_sb: 0.4263414886951734
+  acc_mc: 0.9942296992316685
+  acc_sb: 0.1247822543231469
+  n_total_mc: 319914
+  n_pass_mc: 319258
+  n_acc_mc: 318068
+  n_total_sb: 8412911
+  n_pass_sb: 3586773
+  n_acc_sb: 1049782
+  n_total_dt: 61645307
+  n_acc_dt: 8597732
+  range:
+  - -60
+  - 60
+  log_y: true
+  xlabel: $p_3$ ($K$) DLL$(K-\pi)$
+  title: null

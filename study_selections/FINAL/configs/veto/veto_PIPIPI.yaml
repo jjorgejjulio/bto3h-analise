@@ -1,0 +1,51 @@
+channel: "PIPIPI"
+results_root: "."
+
+existing_l0_data: "RESULTS_PIPIPI/base_sel/l0_data_PIPIPI.root"
+existing_l0_mc: "RESULTS_PIPIPI/base_sel/l0_mc_PIPIPI.root"
+
+step5_charm_veto_study:
+  input_data: "RESULTS_PIPIPI/PID_TIGHT/l3_data_PIPIPI.root"
+  input_mc: "RESULTS_PIPIPI/PID_TIGHT/l3_mc_PIPIPI.root"
+  folder_prefix: "VETO"
+  # janelas: centro +- n_sigma x sigma_eff do fit de cada variavel; n_sigma e override em configs/veto/veto_windows.yaml
+  plot_range_gev: [1.55, 2.3]
+  veto_studies:
+    - name: "D0_veto_dados_reais"
+      resonance_name: "D0"
+      path_pattern: "RESULTS_PIPIPI/PID_TIGHT/l3_data_PIPIPI.root"
+      tree_name: "DecayTree"
+      mass_range: [1815.0, 1910.0]
+      mass_guess: 1864.84
+      symmetrize: true
+      signal_model_by_var:
+        B_M13_pipi_SYM: "gauss_double_cb"
+        B_M13_Kpi_SYM: "gauss_double_cb"
+        B_M23_Kpi_SYM: "gauss_double_cb"
+      fit_ranges_by_var:
+        B_M13_pipi_SYM: {sigma_gauss: [8.0, 3.0, 15.0], sigma_cb: [6.0, 3.0, 15.0]}
+        B_M13_Kpi_SYM: {sigma_gauss: [8.0, 3.0, 15.0], sigma_cb: [6.0, 3.0, 15.0]}
+        B_M23_Kpi_SYM: {sigma_gauss: [8.0, 3.0, 15.0], sigma_cb: [6.0, 3.0, 15.0]}
+      mass_range_by_var:
+        B_M13_pipi_SYM: [1828.0, 1910.0]
+      variable_pairs:
+        - ["B_M13_pipi", "B_M23_pipi"]
+        - ["B_M13_Kpi", "B_M13_Kpi"]
+        - ["B_M23_Kpi", "B_M23_Kpi"]
+
+    - name: "D0_veto_PIPIK"
+      resonance_name: "D0"
+      path_pattern: "RESULTS_PIPIPI/PID_TIGHT/l3_data_PIPIPI.root"
+      tree_name: "DecayTree"
+      mass_range: [1825.0, 1895.0]
+      mass_guess: 1864.84
+      symmetrize: true
+      chi2_max: 2.0
+      signal_model: "gauss"
+      fit_ranges_by_var:
+        B_M13_piK_SYM: {sigma: [7.0, 3.0, 12.0]}
+        B_M23_piK_SYM: {sigma: [7.0, 3.0, 12.0]}
+      variable_pairs:
+        - ["B_M13_piK", "B_M23_piK"]
+
+d0_veto_plots: {}

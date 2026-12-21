@@ -1,0 +1,35 @@
+units: MeV
+
+bins_norm: [300, 300]
+bins_norm_folded: [300, 300]   # dado (Dalitz normal) com 300 x 300 em todos os canais
+bins_sq: [100, 100]
+bins_sq_folded: [100, 50]   # dobrado: theta' com a metade dos bins
+bins_sq_splot: [50, 50]     # SDP dado/MC do sPlot (dobrado: theta' com a metade)
+tick_gev2: 5.0
+
+# Dalitz do DADO (final mass, razao do MVA, Dalitz dos niveis nao gravados): momentos com m(hhh) = m_b_mev, cada traco
+# com a direcao fixa e o momento escalado, p_i -> a_i p_i, minimo de sum (a_i - 1)^2 / sigma_i^2 com
+# sigma_i = res_a + res_b_per_gev * p_i[GeV]. O MC fica com os momentos sem vinculo.
+data_mass_constraint: {enabled: true, res_a: 0.005, res_b_per_gev: 2.5e-5, iterations: 20}
+m_b_mev: 5279.34
+mass_window_mev: 40.0
+tree_name: "DecayTree"
+
+particle_mass_mev: {K: 493.677, PI: 139.57039, P: 938.272088}
+
+# colunas = branches NATIVAS da tupla na hipotese do canal (utils_selections/masses.py): {M12} {M13} {M23} {M}
+# (KPIPI: B_M12_Kpi B_M13_Kpi B_M23_pipi B_M_Kpipi; KKK: B_M12_KK B_M13_KK B_M23_KK B_M_KKK)
+columns:
+  data: {m12: "{M12}", m13: "{M13}", m23: "{M23}", bmass: "{M}"}
+  mc:   {m12: "{M12}", m13: "{M13}", m23: "{M23}", bmass: "{M}"}
+
+# pair: par do Dalitz normal (eixos e fold). sq_pair: par do square Dalitz (m' do par (a, b); theta' = angulo entre o
+# terceiro traco e o a no repouso de (a, b)); sem ele, vale o pair. Nos nao simetricos e o par em que o MC foi gerado
+# plano no SDP: m23 (KPIPI: pi+ pi-, KPIK: pi+ K-).
+channels:
+  KKK:    {pair: [1, 2], sym: true,  fold: true}
+  KPIPI:  {pair: [2, 3], sq_pair: [2, 3], sym: false, fold: false}
+  KPIK:   {pair: [1, 3], sq_pair: [2, 3], sym: false, fold: false}
+  PIPIPI: {pair: [1, 2], sym: true,  fold: true}
+  PPK:    {pair: [1, 2], sym: false, fold: false}
+  PPPI:   {pair: [1, 2], sym: false, fold: false}

@@ -1,0 +1,3955 @@
+definition:
+  eff: that cut alone, on the input of its stage
+  cum: cumulative since the start = input of the selection (N_after / N_start)
+  n: '{data, sb, mc}: [N before, N after] the cut'
+  bkg: data sideband, m > 5500 MeV
+missing_channels:
+- PPK
+- PPPI
+channels:
+  KKK:
+  - stage: Start
+    stage_key: start
+    cut: input of the selection (reference = 1)
+    eff_mc: null
+    eff_bkg: null
+    cum_mc: 1.0
+    cum_bkg: 1.0
+    n:
+      data:
+      - null
+      - 213470650
+      sb:
+      - null
+      - 78405788
+      mc:
+      - null
+      - 347391
+    kind: total
+  - stage: HLT1
+    stage_key: HLT1
+    cut: B_Hlt1TrackMVADecision_TOS == 1 || B_Hlt1TwoTrackMVADecision_TOS == 1
+    eff_mc: 0.9851089982181461
+    eff_bkg: 0.3099428322817188
+    cum_mc: 0.9851089982181461
+    cum_bkg: 0.3099428322817188
+    n:
+      data:
+      - 213470650
+      - 114239007
+      sb:
+      - 78405788
+      - 24301312
+      mc:
+      - 347391
+      - 342218
+    kind: cut
+  - stage: HLT1
+    stage_key: HLT1
+    cut: Hlt1TrackMVADecision == 1 || Hlt1TwoTrackMVADecision == 1
+    eff_mc: 0.9913555618884773
+    eff_bkg: 0.8304761378075812
+    cum_mc: 0.9851089982181461
+    cum_bkg: 0.3099428322817188
+    n:
+      data:
+      - 114239007
+      - 114239007
+      sb:
+      - 24301312
+      - 24301312
+      mc:
+      - 342218
+      - 342218
+    kind: cut
+  - stage: HLT1
+    stage_key: HLT1
+    cut: stage total
+    eff_mc: 0.9851089982181461
+    eff_bkg: 0.3099428322817188
+    cum_mc: 0.9851089982181461
+    cum_bkg: 0.3099428322817188
+    n:
+      data:
+      - 213470650
+      - 114239007
+      sb:
+      - 78405788
+      - 24301312
+      mc:
+      - 347391
+      - 342218
+    kind: total
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_TRGHOSTPROB < 0.5
+    eff_mc: 0.9997253212864314
+    eff_bkg: 0.9981054932342748
+    cum_mc: 0.9848384097457907
+    cum_bkg: 0.30935564348897304
+    n:
+      data:
+      - 114239007
+      - 114121412
+      sb:
+      - 24301312
+      - 24255273
+      mc:
+      - 342218
+      - 342124
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_TRGHOSTPROB < 0.5
+    eff_mc: 0.9981736787661666
+    eff_bkg: 0.9883627682324312
+    cum_mc: 0.9830392842647047
+    cum_bkg: 0.30578826654991337
+    n:
+      data:
+      - 114121412
+      - 113395373
+      sb:
+      - 24255273
+      - 23975570
+      mc:
+      - 342124
+      - 341499
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_TRGHOSTPROB < 0.5
+    eff_mc: 0.9987990111566312
+    eff_bkg: 0.9939135796454117
+    cum_mc: 0.9818648151506516
+    cum_bkg: 0.30394263750018047
+    n:
+      data:
+      - 113395373
+      - 113003326
+      sb:
+      - 23975570
+      - 23830862
+      mc:
+      - 341499
+      - 341091
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_PROBNN_MU < 0.5
+    eff_mc: 0.9955087108217568
+    eff_bkg: 0.895441447770392
+    cum_mc: 0.9774576773721829
+    cum_bkg: 0.2720058116117652
+    n:
+      data:
+      - 113003326
+      - 101311763
+      sb:
+      - 23830862
+      - 21326830
+      mc:
+      - 341091
+      - 339560
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_PROBNN_MU < 0.5
+    eff_mc: 0.992577830505701
+    eff_bkg: 0.8886892608925806
+    cum_mc: 0.9703532906724699
+    cum_bkg: 0.2395949645962362
+    n:
+      data:
+      - 101311763
+      - 90202788
+      sb:
+      - 21326830
+      - 18785632
+      mc:
+      - 339560
+      - 337092
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_PROBNN_MU < 0.5
+    eff_mc: 0.9937349876394579
+    eff_bkg: 0.8324447256181066
+    cum_mc: 0.9643370150637178
+    cum_bkg: 0.22325850484405566
+    n:
+      data:
+      - 90202788
+      - 83783372
+      sb:
+      - 18785632
+      - 17504759
+      mc:
+      - 337092
+      - 335002
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_PROBNN_E < 0.9
+    eff_mc: 0.9993571349256907
+    eff_bkg: 0.9711576477846134
+    cum_mc: 0.9637238730997637
+    cum_bkg: 0.21575107439772176
+    n:
+      data:
+      - 83783372
+      - 81547542
+      sb:
+      - 17504759
+      - 16916133
+      mc:
+      - 335002
+      - 334789
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_PROBNN_E < 0.9
+    eff_mc: 0.9993775897235095
+    eff_bkg: 0.9698768527394734
+    cum_mc: 0.9631395171435069
+    cum_bkg: 0.20856560997767154
+    n:
+      data:
+      - 81547542
+      - 79374375
+      sb:
+      - 16916133
+      - 16352751
+      mc:
+      - 334789
+      - 334586
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_PROBNN_E < 0.9
+    eff_mc: 0.9994068108632509
+    eff_bkg: 0.9686763002754748
+    cum_mc: 0.9625753113926383
+    cum_bkg: 0.20228704289025193
+    n:
+      data:
+      - 79374375
+      - 77217333
+      sb:
+      - 16352751
+      - 15860475
+      mc:
+      - 334586
+      - 334390
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: stage total
+    eff_mc: 0.9771256918104834
+    eff_bkg: 0.6526592062189893
+    cum_mc: 0.9625753113926383
+    cum_bkg: 0.20228704289025193
+    n:
+      data:
+      - 114239007
+      - 77217333
+      sb:
+      - 24301312
+      - 15860475
+      mc:
+      - 342218
+      - 334390
+    kind: total
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_ENDVERTEX_CHI2 < 4
+    eff_mc: 1.0
+    eff_bkg: 0.9802577791648737
+    cum_mc: 0.9625753113926383
+    cum_bkg: 0.1982934474174279
+    n:
+      data:
+      - 77217333
+      - 76142082
+      sb:
+      - 15860475
+      - 15547354
+      mc:
+      - 334390
+      - 334390
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_MAXDOCA < 0.15
+    eff_mc: 0.9991118155447233
+    eff_bkg: 0.9814206699357996
+    cum_mc: 0.9617203669640261
+    cum_bkg: 0.19492861930040165
+    n:
+      data:
+      - 76142082
+      - 75569650
+      sb:
+      - 15547354
+      - 15283532
+      mc:
+      - 334390
+      - 334093
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_IPCHI2_OWNPV < 10
+    eff_mc: 0.9997936541164508
+    eff_bkg: 0.9687443156651991
+    cum_mc: 0.9615217435109142
+    cum_bkg: 0.18897252840568352
+    n:
+      data:
+      - 75569650
+      - 73873743
+      sb:
+      - 15283532
+      - 14816540
+      mc:
+      - 334093
+      - 334024
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_FDCHI2_OWNPV > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9997616086529565
+    cum_mc: 0.9615217435109142
+    cum_bkg: 0.1889356433736754
+    n:
+      data:
+      - 73873743
+      - 73868381
+      sb:
+      - 14816540
+      - 14813648
+      mc:
+      - 334024
+      - 334024
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_DIRA_OWNPV > 0.99996
+    eff_mc: 0.9925147283112533
+    eff_bkg: 0.9314112597510478
+    cum_mc: 0.9543396345904183
+    cum_bkg: 0.1764873149415959
+    n:
+      data:
+      - 73868381
+      - 71183188
+      sb:
+      - 14813648
+      - 13837627
+      mc:
+      - 334024
+      - 331529
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMIPCHI2_OWNPV > 500
+    eff_mc: 0.9999760758395885
+    eff_bkg: 0.9981613413217448
+    cum_mc: 0.9543166057842604
+    cum_bkg: 0.17622221971673827
+    n:
+      data:
+      - 71183188
+      - 71122558
+      sb:
+      - 13837627
+      - 13816842
+      mc:
+      - 331529
+      - 331521
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.9979844235434311
+    cum_mc: 0.9543166057842604
+    cum_bkg: 0.17593016219669905
+    n:
+      data:
+      - 71122558
+      - 71077424
+      sb:
+      - 13816842
+      - 13793943
+      mc:
+      - 331521
+      - 331521
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_TRCHI2DOF < 3
+    eff_mc: 0.995565058763719
+    eff_bkg: 0.981604270994406
+    cum_mc: 0.9500965770558247
+    cum_bkg: 0.17278874870819486
+    n:
+      data:
+      - 71077424
+      - 70270141
+      sb:
+      - 13793943
+      - 13547638
+      mc:
+      - 331521
+      - 330055
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.9896061750987912
+    cum_mc: 0.9500965770558247
+    cum_bkg: 0.17143027757083443
+    n:
+      data:
+      - 70270141
+      - 70091075
+      sb:
+      - 13547638
+      - 13441126
+      mc:
+      - 330055
+      - 330055
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_TRCHI2DOF < 3
+    eff_mc: 0.9909955441251234
+    eff_bkg: 0.9596147656359598
+    cum_mc: 0.9416363693935652
+    cum_bkg: 0.16496868828102335
+    n:
+      data:
+      - 70091075
+      - 68481266
+      sb:
+      - 13441126
+      - 12934500
+      mc:
+      - 330055
+      - 327116
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.9946657335294182
+    cum_mc: 0.9416363693935652
+    cum_bkg: 0.16427970853376284
+    n:
+      data:
+      - 68481266
+      - 68386435
+      sb:
+      - 12934500
+      - 12880480
+      mc:
+      - 327116
+      - 327116
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_TRCHI2DOF < 3
+    eff_mc: 0.9938634528544514
+    eff_bkg: 0.9727559861857857
+    cum_mc: 0.9358503818463921
+    cum_bkg: 0.16005823447626086
+    n:
+      data:
+      - 68386435
+      - 67230214
+      sb:
+      - 12880480
+      - 12549492
+      mc:
+      - 327116
+      - 325106
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_PT > 900
+    eff_mc: 0.9988875265408654
+    eff_bkg: 0.969943460079222
+    cum_mc: 0.9348515073792931
+    cum_bkg: 0.1555742670426321
+    n:
+      data:
+      - 67230214
+      - 66691042
+      sb:
+      - 12549492
+      - 12197923
+      mc:
+      - 325106
+      - 324759
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMPT > 4000
+    eff_mc: 0.9990908819043631
+    eff_bkg: 0.9821971283962176
+    cum_mc: 0.9340023201522204
+    cum_bkg: 0.15359298474240193
+    n:
+      data:
+      - 66691042
+      - 66175809
+      sb:
+      - 12197923
+      - 12042579
+      mc:
+      - 324759
+      - 324464
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMP > 20000
+    eff_mc: 0.9999581327192799
+    eff_bkg: 0.999995334313758
+    cum_mc: 0.9339648983422139
+    cum_bkg: 0.15359275516751392
+    n:
+      data:
+      - 66175809
+      - 66174556
+      sb:
+      - 12042579
+      - 12042561
+      mc:
+      - 324464
+      - 324451
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 4500 < B_MCORR_OWNPV < 6500
+    eff_mc: 0.9999342085588684
+    eff_bkg: 0.6695708672029054
+    cum_mc: 0.9339389909352862
+    cum_bkg: 0.11123173712634582
+    n:
+      data:
+      - 66174556
+      - 62845652
+      sb:
+      - 12042561
+      - 8721212
+      mc:
+      - 324451
+      - 324442
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_PT > 500
+    eff_mc: 0.9999970094799485
+    eff_bkg: 0.9999346803926112
+    cum_mc: 0.9339361123345165
+    cum_bkg: 0.11122629109983564
+    n:
+      data:
+      - 62845652
+      - 62843527
+      sb:
+      - 8721212
+      - 8720785
+      mc:
+      - 324442
+      - 324441
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 1.0
+    cum_mc: 0.9339361123345165
+    cum_bkg: 0.11122629109983564
+    n:
+      data:
+      - 62843527
+      - 62843527
+      sb:
+      - 8720785
+      - 8720785
+      mc:
+      - 324441
+      - 324441
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p1_ETA < 4.8
+    eff_mc: 0.998720057417985
+    eff_bkg: 0.9937629232415801
+    cum_mc: 0.9328048222320094
+    cum_bkg: 0.11088965778903975
+    n:
+      data:
+      - 62843527
+      - 62747915
+      sb:
+      - 8720785
+      - 8694391
+      mc:
+      - 324441
+      - 324048
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_PT > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9998262347123904
+    cum_mc: 0.9328048222320094
+    cum_bkg: 0.11087950547732522
+    n:
+      data:
+      - 62747915
+      - 62744321
+      sb:
+      - 8694391
+      - 8693595
+      mc:
+      - 324048
+      - 324048
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 0.999999936950186
+    cum_mc: 0.9328048222320094
+    cum_bkg: 0.11087949272316477
+    n:
+      data:
+      - 62744321
+      - 62744320
+      sb:
+      - 8693595
+      - 8693594
+      mc:
+      - 324048
+      - 324048
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p2_ETA < 4.8
+    eff_mc: 0.9911181554472323
+    eff_bkg: 0.9490415009638741
+    cum_mc: 0.9251535013860462
+    cum_bkg: 0.10845199336559183
+    n:
+      data:
+      - 62744320
+      - 62001151
+      sb:
+      - 8693594
+      - 8503264
+      mc:
+      - 324048
+      - 321390
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_PT > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9998648211986085
+    cum_mc: 0.9251535013860462
+    cum_bkg: 0.108440858983523
+    n:
+      data:
+      - 62001151
+      - 61997328
+      sb:
+      - 8503264
+      - 8502391
+      mc:
+      - 321390
+      - 321390
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 1.0
+    cum_mc: 0.9251535013860462
+    cum_bkg: 0.108440858983523
+    n:
+      data:
+      - 61997328
+      - 61997328
+      sb:
+      - 8502391
+      - 8502391
+      mc:
+      - 321390
+      - 321390
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p3_ETA < 4.8
+    eff_mc: 0.9952061963575466
+    eff_bkg: 0.9764090293638746
+    cum_mc: 0.9209046866499132
+    cum_bkg: 0.10729961670686863
+    n:
+      data:
+      - 61997328
+      - 61645307
+      sb:
+      - 8502391
+      - 8412911
+      mc:
+      - 321390
+      - 319914
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: stage total
+    eff_mc: 0.9567092317353988
+    eff_bkg: 0.530432474437241
+    cum_mc: 0.9209046866499132
+    cum_bkg: 0.10729961670686863
+    n:
+      data:
+      - 77217333
+      - 61645307
+      sb:
+      - 15860475
+      - 8412911
+      mc:
+      - 334390
+      - 319914
+    kind: total
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p1_PID_K > -5.0
+    eff_mc: 0.9981088667579412
+    eff_bkg: 0.5899736726086844
+    cum_mc: 0.9191631331842218
+    cum_bkg: 0.06330394893805544
+    n:
+      data:
+      - 61645307
+      - 36313911
+      sb:
+      - 8412911
+      - 4963396
+      mc:
+      - 319914
+      - 319309
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p2_PID_K > -5.0
+    eff_mc: 0.9981526285189145
+    eff_bkg: 0.5397430211730517
+    cum_mc: 0.9174676373308462
+    cum_bkg: 0.03140785983810277
+    n:
+      data:
+      - 36313911
+      - 17390377
+      sb:
+      - 4963396
+      - 2462558
+      mc:
+      - 319309
+      - 318720
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p3_PID_K > -5.0
+    eff_mc: 0.9979494489143957
+    eff_bkg: 0.4263414886951734
+    cum_mc: 0.9155907896289771
+    cum_bkg: 0.013389088060692661
+    n:
+      data:
+      - 17390377
+      - 8597732
+      sb:
+      - 2462558
+      - 1049782
+      mc:
+      - 318720
+      - 318068
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: stage total
+    eff_mc: 0.9942296992316685
+    eff_bkg: 0.1247822543231469
+    cum_mc: 0.9155907896289771
+    cum_bkg: 0.013389088060692661
+    n:
+      data:
+      - 61645307
+      - 8597732
+      sb:
+      - 8412911
+      - 1049782
+      mc:
+      - 319914
+      - 318068
+    kind: total
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P1_PID_KPI > 0.035
+    eff_mc: 0.9938252197643271
+    eff_bkg: 0.7892362414291729
+    cum_mc: 0.909937217717212
+    cum_bkg: 0.01056715353718529
+    n:
+      data:
+      - 8597732
+      - 7650224
+      sb:
+      - 1049782
+      - 828526
+      mc:
+      - 318068
+      - 316104
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P2_PID_KPI > 0.035
+    eff_mc: 0.989389061458556
+    eff_bkg: 0.6816958187509407
+    cum_mc: 0.9003831417624522
+    cum_bkg: 0.00720593484756508
+    n:
+      data:
+      - 7650224
+      - 6576704
+      sb:
+      - 828526
+      - 564987
+      mc:
+      - 316104
+      - 312785
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P3_PID_KPI > 0.035
+    eff_mc: 0.9897506193644127
+    eff_bkg: 0.593812810659737
+    cum_mc: 0.8911572262954424
+    cum_bkg: 0.003572223520028904
+    n:
+      data:
+      - 6576704
+      - 5128937
+      sb:
+      - 564987
+      - 280083
+      mc:
+      - 312785
+      - 309580
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: stage total
+    eff_mc: 0.9733138825659922
+    eff_bkg: 0.26680110727751094
+    cum_mc: 0.8911572262954424
+    cum_bkg: 0.003572223520028904
+    n:
+      data:
+      - 8597732
+      - 5128937
+      sb:
+      - 1049782
+      - 280083
+      mc:
+      - 318068
+      - 309580
+    kind: total
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M13_KK outside [1827.23, 1940.82]
+    eff_mc: 0.9694715420892822
+    eff_bkg: 0.9654995126444661
+    cum_mc: 0.86395157042065
+    cum_bkg: 0.003448980067645006
+    n:
+      data:
+      - 5128937
+      - 4807695
+      sb:
+      - 280083
+      - 270420
+      mc:
+      - 309580
+      - 300129
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M23_KK outside [1827.23, 1940.82]
+    eff_mc: 0.971622843852962
+    eff_bkg: 0.9706801198216243
+    cum_mc: 0.8397108733386875
+    cum_bkg: 0.003347520721301851
+    n:
+      data:
+      - 4807695
+      - 4483794
+      sb:
+      - 270420
+      - 262465
+      mc:
+      - 300129
+      - 291708
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M13_piK outside [1821.79, 1888.99]
+    eff_mc: 0.9829769364946056
+    eff_bkg: 0.9778886972790208
+    cum_mc: 0.8304417788601317
+    cum_bkg: 0.0032902417867415605
+    n:
+      data:
+      - 4483794
+      - 4412090
+      sb:
+      - 262465
+      - 257974
+      mc:
+      - 291708
+      - 288488
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M23_piK outside [1821.79, 1888.99]
+    eff_mc: 0.9838264745784612
+    eff_bkg: 0.9787491565000375
+    cum_mc: 0.820818616486898
+    cum_bkg: 0.003232643998170135
+    n:
+      data:
+      - 4412090
+      - 4340258
+      sb:
+      - 257974
+      - 253458
+      mc:
+      - 288488
+      - 285145
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M13_Kpi outside [1821.79, 1888.99]
+    eff_mc: 0.9853866528845533
+    eff_bkg: 0.9484759874751413
+    cum_mc: 0.812539760673132
+    cum_bkg: 0.003096761172784846
+    n:
+      data:
+      - 4340258
+      - 4220078
+      sb:
+      - 253458
+      - 242804
+      mc:
+      - 285145
+      - 282269
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M23_Kpi outside [1821.79, 1888.99]
+    eff_mc: 0.9857258220815298
+    eff_bkg: 0.9482046393390531
+    cum_mc: 0.8050525200710439
+    cum_bkg: 0.002961554317903163
+    n:
+      data:
+      - 4220078
+      - 4104590
+      sb:
+      - 242804
+      - 232203
+      mc:
+      - 282269
+      - 279668
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: stage total
+    eff_mc: 0.9033787712384521
+    eff_bkg: 0.8290506742644145
+    cum_mc: 0.8050525200710439
+    cum_bkg: 0.002961554317903163
+    n:
+      data:
+      - 5128937
+      - 4104590
+      sb:
+      - 280083
+      - 232203
+      mc:
+      - 309580
+      - 279668
+    kind: total
+  KPIPI:
+  - stage: Start
+    stage_key: start
+    cut: input of the selection (reference = 1)
+    eff_mc: null
+    eff_bkg: null
+    cum_mc: 1.0
+    cum_bkg: 1.0
+    n:
+      data:
+      - null
+      - 213470649
+      sb:
+      - null
+      - 48162470
+      mc:
+      - null
+      - 219014
+    kind: total
+  - stage: J/psi veto
+    stage_key: jpsi_veto
+    cut: (B_M23_pipi) < 3050.0 || (B_M23_pipi) > 3140.0
+    eff_mc: 0.9836403152309898
+    eff_bkg: 0.9768734452365089
+    cum_mc: 0.9836403152309898
+    cum_bkg: 0.9768734452365089
+    n:
+      data:
+      - 213470649
+      - 197009767
+      sb:
+      - 48162470
+      - 47048638
+      mc:
+      - 219014
+      - 215431
+    kind: cut
+  - stage: J/psi veto
+    stage_key: jpsi_veto
+    cut: stage total
+    eff_mc: 0.9836403152309898
+    eff_bkg: 0.9768734452365089
+    cum_mc: 0.9836403152309898
+    cum_bkg: 0.9768734452365089
+    n:
+      data:
+      - 213470649
+      - 197009767
+      sb:
+      - 48162470
+      - 47048638
+      mc:
+      - 219014
+      - 215431
+    kind: total
+  - stage: HLT1
+    stage_key: HLT1
+    cut: B_Hlt1TrackMVADecision_TOS == 1 || B_Hlt1TwoTrackMVADecision_TOS == 1
+    eff_mc: 0.9834007176311673
+    eff_bkg: 0.2450362750139547
+    cum_mc: 0.967312591889103
+    cum_bkg: 0.23936943018080262
+    n:
+      data:
+      - 197009767
+      - 100895889
+      sb:
+      - 47048638
+      - 11528623
+      mc:
+      - 215431
+      - 211855
+    kind: cut
+  - stage: HLT1
+    stage_key: HLT1
+    cut: Hlt1TrackMVADecision == 1 || Hlt1TwoTrackMVADecision == 1
+    eff_mc: 0.9902892341399334
+    eff_bkg: 0.8149434208913763
+    cum_mc: 0.967312591889103
+    cum_bkg: 0.23936943018080262
+    n:
+      data:
+      - 100895889
+      - 100895889
+      sb:
+      - 11528623
+      - 11528623
+      mc:
+      - 211855
+      - 211855
+    kind: cut
+  - stage: HLT1
+    stage_key: HLT1
+    cut: stage total
+    eff_mc: 0.9834007176311673
+    eff_bkg: 0.2450362750139547
+    cum_mc: 0.967312591889103
+    cum_bkg: 0.23936943018080262
+    n:
+      data:
+      - 197009767
+      - 100895889
+      sb:
+      - 47048638
+      - 11528623
+      mc:
+      - 215431
+      - 211855
+    kind: total
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_TRGHOSTPROB < 0.5
+    eff_mc: 0.9989662741025701
+    eff_bkg: 0.9862208175252153
+    cum_mc: 0.9663126558119572
+    cum_bkg: 0.23607111512345608
+    n:
+      data:
+      - 100895889
+      - 100345732
+      sb:
+      - 11528623
+      - 11369768
+      mc:
+      - 211855
+      - 211636
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_TRGHOSTPROB < 0.5
+    eff_mc: 0.9986972221566638
+    eff_bkg: 0.9943286375137776
+    cum_mc: 0.9650524623996639
+    cum_bkg: 0.23475832946275388
+    n:
+      data:
+      - 100345732
+      - 100094223
+      sb:
+      - 11369768
+      - 11306541
+      mc:
+      - 211636
+      - 211360
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_TRGHOSTPROB < 0.5
+    eff_mc: 0.9986641806896226
+    eff_bkg: 0.99268472913027
+    cum_mc: 0.9637603075602473
+    cum_bkg: 0.2330538280117278
+    n:
+      data:
+      - 100094223
+      - 99716988
+      sb:
+      - 11306541
+      - 11224448
+      mc:
+      - 211360
+      - 211077
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_PROBNN_MU < 0.5
+    eff_mc: 0.9943168676689245
+    eff_bkg: 0.9498031985259645
+    cum_mc: 0.9582766398495073
+    cum_bkg: 0.2211472958093719
+    n:
+      data:
+      - 99716988
+      - 95948352
+      sb:
+      - 11224448
+      - 10651000
+      mc:
+      - 211077
+      - 209876
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_PROBNN_MU < 0.5
+    eff_mc: 0.9619456703877652
+    eff_bkg: 0.9114787602994737
+    cum_mc: 0.9217903878290885
+    cum_bkg: 0.20172509840130706
+    n:
+      data:
+      - 95948352
+      - 87274802
+      sb:
+      - 10651000
+      - 9715579
+      mc:
+      - 209876
+      - 201885
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_PROBNN_MU < 0.5
+    eff_mc: 0.9623374477826816
+    eff_bkg: 0.9168251923928816
+    cum_mc: 0.8872857442903194
+    cum_bkg: 0.18766846883060606
+    n:
+      data:
+      - 87274802
+      - 81644971
+      sb:
+      - 9715579
+      - 9038577
+      mc:
+      - 201885
+      - 194328
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_PROBNN_E < 0.9
+    eff_mc: 0.9993580514974865
+    eff_bkg: 0.9642073472261171
+    cum_mc: 0.886705872683938
+    cum_bkg: 0.18076442092774728
+    n:
+      data:
+      - 81644971
+      - 80214906
+      sb:
+      - 9038577
+      - 8706061
+      mc:
+      - 194328
+      - 194201
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_PROBNN_E < 0.9
+    eff_mc: 0.9906917467135541
+    eff_bkg: 0.9575009088249308
+    cum_mc: 0.8782452263325632
+    cum_bkg: 0.17273675955572876
+    n:
+      data:
+      - 80214906
+      - 77395173
+      sb:
+      - 8706061
+      - 8319429
+      mc:
+      - 194201
+      - 192348
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_PROBNN_E < 0.9
+    eff_mc: 0.9908003115338321
+    eff_bkg: 0.9603071416248063
+    cum_mc: 0.8700904964979408
+    cum_bkg: 0.16649845823937187
+    n:
+      data:
+      - 77395173
+      - 75298921
+      sb:
+      - 8319429
+      - 8018977
+      mc:
+      - 192348
+      - 190562
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: stage total
+    eff_mc: 0.8994925774704396
+    eff_bkg: 0.6955711015964352
+    cum_mc: 0.8700904964979408
+    cum_bkg: 0.16649845823937187
+    n:
+      data:
+      - 100895889
+      - 75298921
+      sb:
+      - 11528623
+      - 8018977
+      mc:
+      - 211855
+      - 190562
+    kind: total
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_ENDVERTEX_CHI2 < 4
+    eff_mc: 1.0
+    eff_bkg: 0.9766939099588389
+    cum_mc: 0.8700904964979408
+    cum_bkg: 0.16261803017993057
+    n:
+      data:
+      - 75298921
+      - 74248800
+      sb:
+      - 8018977
+      - 7832086
+      mc:
+      - 190562
+      - 190562
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_MAXDOCA < 0.15
+    eff_mc: 0.9988665106369581
+    eff_bkg: 0.9741813700176469
+    cum_mc: 0.8691042581752765
+    cum_bkg: 0.1587901326489277
+    n:
+      data:
+      - 74248800
+      - 73688418
+      sb:
+      - 7832086
+      - 7647725
+      mc:
+      - 190562
+      - 190346
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_IPCHI2_OWNPV < 10
+    eff_mc: 0.999407017138779
+    eff_bkg: 0.9655933668346972
+    cum_mc: 0.8685928753413024
+    cum_bkg: 0.1534354446522365
+    n:
+      data:
+      - 73688418
+      - 72028619
+      sb:
+      - 7647725
+      - 7389830
+      mc:
+      - 190346
+      - 190234
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_FDCHI2_OWNPV > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9996248898082636
+    cum_mc: 0.8685928753413024
+    cum_bkg: 0.15338744046972674
+    n:
+      data:
+      - 72028619
+      - 72023346
+      sb:
+      - 7389830
+      - 7387518
+      mc:
+      - 190234
+      - 190234
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_DIRA_OWNPV > 0.99996
+    eff_mc: 0.9916877446710257
+    eff_bkg: 0.8933127006100654
+    cum_mc: 0.8614152519930233
+    cum_bkg: 0.13744045934521215
+    n:
+      data:
+      - 72023346
+      - 69398558
+      sb:
+      - 7387518
+      - 6619472
+      mc:
+      - 190234
+      - 188662
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMIPCHI2_OWNPV > 500
+    eff_mc: 0.99997900945624
+    eff_bkg: 0.997271472408513
+    cum_mc: 0.8614015542385418
+    cum_bkg: 0.1371222032424832
+    n:
+      data:
+      - 69398558
+      - 69339058
+      sb:
+      - 6619472
+      - 6604144
+      mc:
+      - 188662
+      - 188659
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.9900367590529315
+    cum_mc: 0.8614015542385418
+    cum_bkg: 0.13601476419294942
+    n:
+      data:
+      - 69339058
+      - 69213487
+      sb:
+      - 6604144
+      - 6550807
+      mc:
+      - 188659
+      - 188659
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_TRCHI2DOF < 3
+    eff_mc: 0.9939862092127496
+    eff_bkg: 0.9563161236152691
+    cum_mc: 0.8562329348808752
+    cum_bkg: 0.13016018489084966
+    n:
+      data:
+      - 69213487
+      - 67862204
+      sb:
+      - 6550807
+      - 6268836
+      mc:
+      - 188659
+      - 187527
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.9913111111305095
+    cum_mc: 0.8562329348808752
+    cum_bkg: 0.12924065148652053
+    n:
+      data:
+      - 67862204
+      - 67768798
+      sb:
+      - 6268836
+      - 6224549
+      mc:
+      - 187527
+      - 187527
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_TRCHI2DOF < 3
+    eff_mc: 0.9922649846244267
+    eff_bkg: 0.9698952871419884
+    cum_mc: 0.8496488808934589
+    cum_bkg: 0.1255172544099171
+    n:
+      data:
+      - 67768798
+      - 66762745
+      sb:
+      - 6224549
+      - 6045221
+      mc:
+      - 187527
+      - 186085
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.9914920569045154
+    cum_mc: 0.8496488808934589
+    cum_bkg: 0.12462093410076353
+    n:
+      data:
+      - 66762745
+      - 66670580
+      sb:
+      - 6045221
+      - 6002052
+      mc:
+      - 186085
+      - 186085
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_TRCHI2DOF < 3
+    eff_mc: 0.9919763646477262
+    eff_bkg: 0.9690795970608221
+    cum_mc: 0.8428502287524998
+    cum_bkg: 0.1209385232941749
+    n:
+      data:
+      - 66670580
+      - 65542772
+      sb:
+      - 6002052
+      - 5824698
+      mc:
+      - 186085
+      - 184596
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_PT > 900
+    eff_mc: 0.9985254143008575
+    eff_bkg: 0.9489936185126856
+    cum_mc: 0.8416539581944533
+    cum_bkg: 0.11467077996622682
+    n:
+      data:
+      - 65542772
+      - 65015218
+      sb:
+      - 5824698
+      - 5522828
+      mc:
+      - 184596
+      - 184334
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMPT > 4000
+    eff_mc: 0.9995277127653992
+    eff_bkg: 0.9803743046026944
+    cum_mc: 0.8412658551508123
+    cum_bkg: 0.11303564788101607
+    n:
+      data:
+      - 65015218
+      - 64513908
+      sb:
+      - 5522828
+      - 5444076
+      mc:
+      - 184334
+      - 184249
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMP > 20000
+    eff_mc: 0.9999580189124799
+    eff_bkg: 0.9999962588744176
+    cum_mc: 0.8412338937236888
+    cum_bkg: 0.11303552330268776
+    n:
+      data:
+      - 64513908
+      - 64512698
+      sb:
+      - 5444076
+      - 5444070
+      mc:
+      - 184249
+      - 184242
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 4500 < B_MCORR_OWNPV < 6500
+    eff_mc: 0.9999055425530798
+    eff_bkg: 0.40376833603588086
+    cum_mc: 0.8411791027057631
+    cum_bkg: 0.050170184378002206
+    n:
+      data:
+      - 64512698
+      - 61240519
+      sb:
+      - 5444070
+      - 2416320
+      mc:
+      - 184242
+      - 184230
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_PT > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9998231694641349
+    cum_mc: 0.8411791027057631
+    cum_bkg: 0.05016333256994502
+    n:
+      data:
+      - 61240519
+      - 61237199
+      sb:
+      - 2416320
+      - 2415990
+      mc:
+      - 184230
+      - 184230
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 1.0
+    cum_mc: 0.8411791027057631
+    cum_bkg: 0.05016333256994502
+    n:
+      data:
+      - 61237199
+      - 61237199
+      sb:
+      - 2415990
+      - 2415990
+      mc:
+      - 184230
+      - 184230
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p1_ETA < 4.8
+    eff_mc: 0.994731373516231
+    eff_bkg: 0.9548474824157744
+    cum_mc: 0.8369327988165141
+    cum_bkg: 0.04898750001816767
+    n:
+      data:
+      - 61237199
+      - 60807573
+      sb:
+      - 2415990
+      - 2359359
+      mc:
+      - 184230
+      - 183300
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_PT > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9998560913692607
+    cum_mc: 0.8369327988165141
+    cum_bkg: 0.04898320206584089
+    n:
+      data:
+      - 60807573
+      - 60805265
+      sb:
+      - 2359359
+      - 2359152
+      mc:
+      - 183300
+      - 183300
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 1.0
+    cum_mc: 0.8369327988165141
+    cum_bkg: 0.04898320206584089
+    n:
+      data:
+      - 60805265
+      - 60805264
+      sb:
+      - 2359152
+      - 2359152
+      mc:
+      - 183300
+      - 183300
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p2_ETA < 4.8
+    eff_mc: 0.9952351465664718
+    eff_bkg: 0.9614838650865316
+    cum_mc: 0.8332252732702019
+    cum_bkg: 0.0479774396952648
+    n:
+      data:
+      - 60805264
+      - 60419776
+      sb:
+      - 2359152
+      - 2310712
+      mc:
+      - 183300
+      - 182488
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_PT > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9998573384111216
+    cum_mc: 0.8332252732702019
+    cum_bkg: 0.04797339089959464
+    n:
+      data:
+      - 60419776
+      - 60416018
+      sb:
+      - 2310712
+      - 2310517
+      mc:
+      - 182488
+      - 182488
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 1.0
+    cum_mc: 0.8332252732702019
+    cum_bkg: 0.04797339089959464
+    n:
+      data:
+      - 60416018
+      - 60416018
+      sb:
+      - 2310517
+      - 2310517
+      mc:
+      - 182488
+      - 182488
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p3_ETA < 4.8
+    eff_mc: 0.9955762429025724
+    eff_bkg: 0.9642478086668661
+    cum_mc: 0.8297597413863954
+    cum_bkg: 0.04702379259203276
+    n:
+      data:
+      - 60416018
+      - 60075760
+      sb:
+      - 2310517
+      - 2264782
+      mc:
+      - 182488
+      - 181729
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: stage total
+    eff_mc: 0.9536476317419003
+    eff_bkg: 0.28242779596449774
+    cum_mc: 0.8297597413863954
+    cum_bkg: 0.04702379259203276
+    n:
+      data:
+      - 75298921
+      - 60075760
+      sb:
+      - 8018977
+      - 2264782
+      mc:
+      - 190562
+      - 181729
+    kind: total
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p1_PID_K > -5.0
+    eff_mc: 0.9984922604537526
+    eff_bkg: 0.7698436317491043
+    cum_mc: 0.8285086798104231
+    cum_bkg: 0.036200967267667125
+    n:
+      data:
+      - 60075760
+      - 52434522
+      sb:
+      - 2264782
+      - 1743528
+      mc:
+      - 181729
+      - 181455
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p2_PID_K < 15.0
+    eff_mc: 0.9985472874444915
+    eff_bkg: 0.9585386143125475
+    cum_mc: 0.8273032774160556
+    cum_bkg: 0.03425129566652209
+    n:
+      data:
+      - 52434522
+      - 49135922
+      sb:
+      - 1743528
+      - 1649627
+      mc:
+      - 181455
+      - 181191
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p3_PID_K < 15.0
+    eff_mc: 0.9979805094398803
+    eff_bkg: 0.8062833420611785
+    cum_mc: 0.8256504150419608
+    cum_bkg: 0.0276110838999744
+    n:
+      data:
+      - 49135922
+      - 42462149
+      sb:
+      - 1649627
+      - 1329818
+      mc:
+      - 181191
+      - 180829
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: stage total
+    eff_mc: 0.9950475708334938
+    eff_bkg: 0.58717262853555
+    cum_mc: 0.8256504150419608
+    cum_bkg: 0.0276110838999744
+    n:
+      data:
+      - 60075760
+      - 42462149
+      sb:
+      - 2264782
+      - 1329818
+      mc:
+      - 181729
+      - 180829
+    kind: total
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P1_PID_KPI > 0.033
+    eff_mc: 0.988718623672088
+    eff_bkg: 0.6722724463046823
+    cum_mc: 0.8163359419945757
+    cum_bkg: 0.018562170918559617
+    n:
+      data:
+      - 42462149
+      - 38377282
+      sb:
+      - 1329818
+      - 894000
+      mc:
+      - 180829
+      - 178789
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P2_PID_PIK > 0.011
+    eff_mc: 0.9887960448821815
+    eff_bkg: 0.9573783780938444
+    cum_mc: 0.8073913083181897
+    cum_bkg: 0.017620151125970075
+    n:
+      data:
+      - 38377282
+      - 37090757
+      sb:
+      - 894000
+      - 848630
+      mc:
+      - 178789
+      - 176830
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P3_PID_PIK > 0.011
+    eff_mc: 0.9883978786588434
+    eff_bkg: 0.9330013580805795
+    cum_mc: 0.7980357420073603
+    cum_bkg: 0.016479138216956065
+    n:
+      data:
+      - 37090757
+      - 35477065
+      sb:
+      - 848630
+      - 793676
+      mc:
+      - 176830
+      - 174781
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: stage total
+    eff_mc: 0.9665540372396021
+    eff_bkg: 0.5968305437285403
+    cum_mc: 0.7980357420073603
+    cum_bkg: 0.016479138216956065
+    n:
+      data:
+      - 42462149
+      - 35477065
+      sb:
+      - 1329818
+      - 793676
+      mc:
+      - 180829
+      - 174781
+    kind: total
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M23_pipi outside [1812.58, 1900.5]
+    eff_mc: 0.9868692821302086
+    eff_bkg: 0.9818716957549428
+    cum_mc: 0.787556959829052
+    cum_bkg: 0.016180399385662736
+    n:
+      data:
+      - 35477065
+      - 34744731
+      sb:
+      - 793676
+      - 779288
+      mc:
+      - 174781
+      - 172486
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M13_Kpi outside [1812.58, 1900.5]
+    eff_mc: 0.9795687174235186
+    eff_bkg: 0.9766491616226268
+    cum_mc: 0.7713525162774982
+    cum_bkg: 0.015801826608975826
+    n:
+      data:
+      - 34744731
+      - 24367743
+      sb:
+      - 779288
+      - 761055
+      mc:
+      - 172486
+      - 168937
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M23_Kpi outside [1804.99, 1905.79]
+    eff_mc: 0.9834879077245239
+    eff_bkg: 0.9751951678014706
+    cum_mc: 0.759001707653392
+    cum_bkg: 0.015416838048380824
+    n:
+      data:
+      - 24367743
+      - 23720557
+      sb:
+      - 761055
+      - 742513
+      mc:
+      - 168937
+      - 166232
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M13_KK outside [1804.99, 1905.79]
+    eff_mc: 0.9758841063960041
+    eff_bkg: 0.9794109939068335
+    cum_mc: 0.7416283890527546
+    cum_bkg: 0.015107987609439466
+    n:
+      data:
+      - 23720557
+      - 22240962
+      sb:
+      - 742513
+      - 727638
+      mc:
+      - 166232
+      - 162427
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: stage total
+    eff_mc: 0.9293172598852278
+    eff_bkg: 0.9167947625983399
+    cum_mc: 0.7416283890527546
+    cum_bkg: 0.015107987609439466
+    n:
+      data:
+      - 35477065
+      - 22240962
+      sb:
+      - 793676
+      - 727638
+      mc:
+      - 174781
+      - 162427
+    kind: total
+  KPIK:
+  - stage: Start
+    stage_key: start
+    cut: input of the selection (reference = 1)
+    eff_mc: null
+    eff_bkg: null
+    cum_mc: 1.0
+    cum_bkg: 1.0
+    n:
+      data:
+      - null
+      - 213470650
+      sb:
+      - null
+      - 62122098
+      mc:
+      - null
+      - 332206
+    kind: total
+  - stage: HLT1
+    stage_key: HLT1
+    cut: B_Hlt1TrackMVADecision_TOS == 1 || B_Hlt1TwoTrackMVADecision_TOS == 1
+    eff_mc: 0.9842055832826619
+    eff_bkg: 0.27585182329160873
+    cum_mc: 0.9842055832826619
+    cum_bkg: 0.27585182329160873
+    n:
+      data:
+      - 213470650
+      - 114239007
+      sb:
+      - 62122098
+      - 17136494
+      mc:
+      - 332206
+      - 326959
+    kind: cut
+  - stage: HLT1
+    stage_key: HLT1
+    cut: Hlt1TrackMVADecision == 1 || Hlt1TwoTrackMVADecision == 1
+    eff_mc: 0.9907647664401005
+    eff_bkg: 0.8219394328890824
+    cum_mc: 0.9842055832826619
+    cum_bkg: 0.27585182329160873
+    n:
+      data:
+      - 114239007
+      - 114239007
+      sb:
+      - 17136494
+      - 17136494
+      mc:
+      - 326959
+      - 326959
+    kind: cut
+  - stage: HLT1
+    stage_key: HLT1
+    cut: stage total
+    eff_mc: 0.9842055832826619
+    eff_bkg: 0.27585182329160873
+    cum_mc: 0.9842055832826619
+    cum_bkg: 0.27585182329160873
+    n:
+      data:
+      - 213470650
+      - 114239007
+      sb:
+      - 62122098
+      - 17136494
+      mc:
+      - 332206
+      - 326959
+    kind: total
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_TRGHOSTPROB < 0.5
+    eff_mc: 0.9989020030034347
+    eff_bkg: 0.9888244935049141
+    cum_mc: 0.9831249285082148
+    cum_bkg: 0.2727690394487321
+    n:
+      data:
+      - 114239007
+      - 113659015
+      sb:
+      - 17136494
+      - 16944985
+      mc:
+      - 326959
+      - 326600
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_TRGHOSTPROB < 0.5
+    eff_mc: 0.9985930957704177
+    eff_bkg: 0.9955022888579192
+    cum_mc: 0.9817402455103159
+    cum_bkg: 0.2715655707571241
+    n:
+      data:
+      - 113659015
+      - 113395373
+      sb:
+      - 16944985
+      - 16870223
+      mc:
+      - 326600
+      - 326140
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_TRGHOSTPROB < 0.5
+    eff_mc: 0.9989937576271031
+    eff_bkg: 0.9926088732035853
+    cum_mc: 0.9807529063292054
+    cum_bkg: 0.26957344550726536
+    n:
+      data:
+      - 113395373
+      - 113003326
+      sb:
+      - 16870223
+      - 16746468
+      mc:
+      - 326140
+      - 325812
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_PROBNN_MU < 0.5
+    eff_mc: 0.9941766398845115
+    eff_bkg: 0.9505807897461406
+    cum_mc: 0.9750425940530876
+    cum_bkg: 0.25606205379605823
+    n:
+      data:
+      - 113003326
+      - 109008966
+      sb:
+      - 16746468
+      - 15907112
+      mc:
+      - 325812
+      - 323915
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_PROBNN_MU < 0.5
+    eff_mc: 0.9641606439951187
+    eff_bkg: 0.8670775363968849
+    cum_mc: 0.9401937352124886
+    cum_bkg: 0.2217233712872994
+    n:
+      data:
+      - 109008966
+      - 90202788
+      sb:
+      - 15907112
+      - 13773921
+      mc:
+      - 323915
+      - 312338
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_PROBNN_MU < 0.5
+    eff_mc: 0.993356965246407
+    eff_bkg: 0.8818611321545703
+    cum_mc: 0.9340228653305479
+    cum_bkg: 0.2079900456678073
+    n:
+      data:
+      - 90202788
+      - 83783372
+      sb:
+      - 13773921
+      - 12920778
+      mc:
+      - 312338
+      - 310288
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_PROBNN_E < 0.9
+    eff_mc: 0.9994158288959778
+    eff_bkg: 0.9697798744597349
+    cum_mc: 0.933478022672679
+    cum_bkg: 0.20133148110999086
+    n:
+      data:
+      - 83783372
+      - 82325147
+      sb:
+      - 12920778
+      - 12507134
+      mc:
+      - 310288
+      - 310107
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_PROBNN_E < 0.9
+    eff_mc: 0.9911732052030988
+    eff_bkg: 0.9613831744112885
+    cum_mc: 0.9251458432418439
+    cum_bkg: 0.19274094702983147
+    n:
+      data:
+      - 82325147
+      - 79374375
+      sb:
+      - 12507134
+      - 11973472
+      mc:
+      - 310107
+      - 307339
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_PROBNN_E < 0.9
+    eff_mc: 0.9995351099067468
+    eff_bkg: 0.9652559619254674
+    cum_mc: 0.9247033467186023
+    cum_bkg: 0.18659146057816656
+    n:
+      data:
+      - 79374375
+      - 77217333
+      sb:
+      - 11973472
+      - 11591453
+      mc:
+      - 307339
+      - 307192
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: stage total
+    eff_mc: 0.9395428784648839
+    eff_bkg: 0.676419167187874
+    cum_mc: 0.9247033467186023
+    cum_bkg: 0.18659146057816656
+    n:
+      data:
+      - 114239007
+      - 77217333
+      sb:
+      - 17136494
+      - 11591453
+      mc:
+      - 326959
+      - 307192
+    kind: total
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_ENDVERTEX_CHI2 < 4
+    eff_mc: 1.0
+    eff_bkg: 0.9786466804463599
+    cum_mc: 0.9247033467186023
+    cum_bkg: 0.18260711349446054
+    n:
+      data:
+      - 77217333
+      - 76142082
+      sb:
+      - 11591453
+      - 11343937
+      mc:
+      - 307192
+      - 307192
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_MAXDOCA < 0.15
+    eff_mc: 0.9990754967577281
+    eff_bkg: 0.97830392790274
+    cum_mc: 0.9238484554764212
+    cum_bkg: 0.17899005922176034
+    n:
+      data:
+      - 76142082
+      - 75569650
+      sb:
+      - 11343937
+      - 11119238
+      mc:
+      - 307192
+      - 306908
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_IPCHI2_OWNPV < 10
+    eff_mc: 0.9993391754993619
+    eff_bkg: 0.967582493756391
+    cum_mc: 0.9232403990295178
+    cum_bkg: 0.17331111386482795
+    n:
+      data:
+      - 75569650
+      - 73873743
+      sb:
+      - 11119238
+      - 10766450
+      mc:
+      - 306908
+      - 306706
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_FDCHI2_OWNPV > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9997050412920624
+    cum_mc: 0.9232403990295178
+    cum_bkg: 0.17326897105117087
+    n:
+      data:
+      - 73873743
+      - 73868381
+      sb:
+      - 10766450
+      - 10763832
+      mc:
+      - 306706
+      - 306706
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_DIRA_OWNPV > 0.99996
+    eff_mc: 0.992210083595927
+    eff_bkg: 0.915874308423629
+    cum_mc: 0.9160701492447457
+    cum_bkg: 0.15918407971347007
+    n:
+      data:
+      - 73868381
+      - 71183188
+      sb:
+      - 10763832
+      - 9888849
+      mc:
+      - 306706
+      - 304324
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMIPCHI2_OWNPV > 500
+    eff_mc: 0.9999576811896144
+    eff_bkg: 0.9977951858149277
+    cum_mc: 0.9160400474404435
+    cum_bkg: 0.15889349068667963
+    n:
+      data:
+      - 71183188
+      - 71122558
+      sb:
+      - 9888849
+      - 9870797
+      mc:
+      - 304324
+      - 304314
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.9918409711017246
+    cum_mc: 0.9160400474404435
+    cum_bkg: 0.15787678323420434
+    n:
+      data:
+      - 71122558
+      - 70993981
+      sb:
+      - 9870797
+      - 9807637
+      mc:
+      - 304314
+      - 304314
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_TRCHI2DOF < 3
+    eff_mc: 0.9932973514935285
+    eff_bkg: 0.9622222511707549
+    cum_mc: 0.909941421888828
+    cum_bkg: 0.1521265427964136
+    n:
+      data:
+      - 70993981
+      - 69609493
+      sb:
+      - 9807637
+      - 9450420
+      mc:
+      - 304314
+      - 302288
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.9928429162418206
+    cum_mc: 0.909941421888828
+    cum_bkg: 0.15127121109142194
+    n:
+      data:
+      - 69609493
+      - 69513470
+      sb:
+      - 9450420
+      - 9397285
+      mc:
+      - 302288
+      - 302288
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_TRCHI2DOF < 3
+    eff_mc: 0.992050574233704
+    eff_bkg: 0.9737009674283285
+    cum_mc: 0.9027079583150214
+    cum_bkg: 0.1475439544878217
+    n:
+      data:
+      - 69513470
+      - 68481266
+      sb:
+      - 9397285
+      - 9165740
+      mc:
+      - 302288
+      - 299885
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.9936988054905628
+    cum_mc: 0.9027079583150214
+    cum_bkg: 0.14679822951246752
+    n:
+      data:
+      - 68481266
+      - 68386435
+      sb:
+      - 9165740
+      - 9119414
+      mc:
+      - 299885
+      - 299885
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_TRCHI2DOF < 3
+    eff_mc: 0.9935642855282689
+    eff_bkg: 0.9699321560463559
+    cum_mc: 0.896919381347718
+    cum_bkg: 0.14258211305097906
+    n:
+      data:
+      - 68386435
+      - 67230214
+      sb:
+      - 9119414
+      - 8857500
+      mc:
+      - 299885
+      - 297962
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_PT > 900
+    eff_mc: 0.9988085627229876
+    eff_bkg: 0.9614432289032272
+    cum_mc: 0.8958748487384334
+    cum_bkg: 0.13727714089759172
+    n:
+      data:
+      - 67230214
+      - 66691042
+      sb:
+      - 8857500
+      - 8527944
+      mc:
+      - 297962
+      - 297615
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMPT > 4000
+    eff_mc: 0.9992643037579103
+    eff_bkg: 0.9813886145248573
+    cum_mc: 0.8952427108480883
+    cum_bkg: 0.1354475504030788
+    n:
+      data:
+      - 66691042
+      - 66175809
+      sb:
+      - 8527944
+      - 8414286
+      mc:
+      - 297615
+      - 297405
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMP > 20000
+    eff_mc: 0.9999804682413604
+    eff_bkg: 0.9999962903701546
+    cum_mc: 0.895224649765507
+    cum_bkg: 0.13544743772175885
+    n:
+      data:
+      - 66175809
+      - 66174556
+      sb:
+      - 8414286
+      - 8414279
+      mc:
+      - 297405
+      - 297399
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 4500 < B_MCORR_OWNPV < 6500
+    eff_mc: 0.9999251282585484
+    eff_bkg: 0.5604387991738395
+    cum_mc: 0.8951794970590538
+    cum_bkg: 0.08343262972219644
+    n:
+      data:
+      - 66174556
+      - 62845652
+      sb:
+      - 8414279
+      - 5183010
+      mc:
+      - 297399
+      - 297384
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_PT > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9998554969769536
+    cum_mc: 0.8951794970590538
+    cum_bkg: 0.0834251927550805
+    n:
+      data:
+      - 62845652
+      - 62842279
+      sb:
+      - 5183010
+      - 5182548
+      mc:
+      - 297384
+      - 297384
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 1.0
+    cum_mc: 0.8951794970590538
+    cum_bkg: 0.0834251927550805
+    n:
+      data:
+      - 62842279
+      - 62842279
+      sb:
+      - 5182548
+      - 5182548
+      mc:
+      - 297384
+      - 297384
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p1_ETA < 4.8
+    eff_mc: 0.9947687439777078
+    eff_bkg: 0.9624624281356272
+    cum_mc: 0.8906973383984637
+    cum_bkg: 0.08200065941108428
+    n:
+      data:
+      - 62842279
+      - 62401301
+      sb:
+      - 5182548
+      - 5094053
+      mc:
+      - 297384
+      - 295895
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_PT > 500
+    eff_mc: 1.0
+    eff_bkg: 0.999882930983717
+    cum_mc: 0.8906973383984637
+    cum_bkg: 0.08199603947696679
+    n:
+      data:
+      - 62401301
+      - 62398963
+      sb:
+      - 5094053
+      - 5093766
+      mc:
+      - 295895
+      - 295895
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 1.0
+    cum_mc: 0.8906973383984637
+    cum_bkg: 0.08199603947696679
+    n:
+      data:
+      - 62398963
+      - 62398962
+      sb:
+      - 5093766
+      - 5093766
+      mc:
+      - 295895
+      - 295895
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p2_ETA < 4.8
+    eff_mc: 0.9951561238573922
+    eff_bkg: 0.9683005228076239
+    cum_mc: 0.8866516559002546
+    cum_bkg: 0.0808147851027182
+    n:
+      data:
+      - 62398962
+      - 62001151
+      sb:
+      - 5093766
+      - 5020384
+      mc:
+      - 295895
+      - 294551
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_PT > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9998429014895717
+    cum_mc: 0.8866516559002546
+    cum_bkg: 0.08080395159867267
+    n:
+      data:
+      - 62001151
+      - 61997328
+      sb:
+      - 5020384
+      - 5019711
+      mc:
+      - 294551
+      - 294551
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 1.0
+    cum_mc: 0.8866516559002546
+    cum_bkg: 0.08080395159867267
+    n:
+      data:
+      - 61997328
+      - 61997328
+      sb:
+      - 5019711
+      - 5019711
+      mc:
+      - 294551
+      - 294551
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p3_ETA < 4.8
+    eff_mc: 0.9955369931508633
+    eff_bkg: 0.9720937487302066
+    cum_mc: 0.8828919405429161
+    cum_bkg: 0.07976164938923988
+    n:
+      data:
+      - 61997328
+      - 61645307
+      sb:
+      - 5019711
+      - 4954961
+      mc:
+      - 294551
+      - 293302
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: stage total
+    eff_mc: 0.9547839787494466
+    eff_bkg: 0.427466772284717
+    cum_mc: 0.8828919405429161
+    cum_bkg: 0.07976164938923988
+    n:
+      data:
+      - 77217333
+      - 61645307
+      sb:
+      - 11591453
+      - 4954961
+      mc:
+      - 307192
+      - 293302
+    kind: total
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p1_PID_K > -5.0
+    eff_mc: 0.9985987139535359
+    eff_bkg: 0.8341629732302636
+    cum_mc: 0.8816547563860978
+    cum_bkg: 0.06653421460427818
+    n:
+      data:
+      - 61645307
+      - 53837404
+      sb:
+      - 4954961
+      - 4133245
+      mc:
+      - 293302
+      - 292891
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p2_PID_K < 15.0
+    eff_mc: 0.9985271153964174
+    eff_bkg: 0.973399588816138
+    cum_mc: 0.8803543584402449
+    cum_bkg: 0.06441252193382135
+    n:
+      data:
+      - 53837404
+      - 50453391
+      sb:
+      - 4133245
+      - 4001441
+      mc:
+      - 292891
+      - 292459
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p3_PID_K > -5.0
+    eff_mc: 0.997910004023157
+    eff_bkg: 0.43741534998963666
+    cum_mc: 0.8785241687386742
+    cum_bkg: 0.027704811257340343
+    n:
+      data:
+      - 50453391
+      - 19336494
+      sb:
+      - 4001441
+      - 1721081
+      mc:
+      - 292459
+      - 291851
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: stage total
+    eff_mc: 0.9950528806486147
+    eff_bkg: 0.3473450144209006
+    cum_mc: 0.8785241687386742
+    cum_bkg: 0.027704811257340343
+    n:
+      data:
+      - 61645307
+      - 19336494
+      sb:
+      - 4954961
+      - 1721081
+      mc:
+      - 293302
+      - 291851
+    kind: total
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P1_PID_KPI > 0.5
+    eff_mc: 0.899016964135809
+    eff_bkg: 0.5347970258227243
+    cum_mc: 0.7898081310993781
+    cum_bkg: 0.014816450661405543
+    n:
+      data:
+      - 19336494
+      - 13428068
+      sb:
+      - 1721081
+      - 920429
+      mc:
+      - 291851
+      - 262379
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P3_PID_KPI > 0.5
+    eff_mc: 0.9057635574317031
+    eff_bkg: 0.3113211987117399
+    cum_mc: 0.7196769474362293
+    cum_bkg: 0.00417691945948123
+    n:
+      data:
+      - 13428068
+      - 5562519
+      sb:
+      - 920429
+      - 259479
+      mc:
+      - 262379
+      - 239081
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P2_PID_PIK > 0.375
+    eff_mc: 0.8888473913058376
+    eff_bkg: 0.7150308439870059
+    cum_mc: 0.6495578044948014
+    cum_bkg: 0.003145450754093978
+    n:
+      data:
+      - 5562519
+      - 4012536
+      sb:
+      - 259479
+      - 195402
+      mc:
+      - 239081
+      - 215787
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: stage total
+    eff_mc: 0.7393738585785212
+    eff_bkg: 0.11353445886625906
+    cum_mc: 0.6495578044948014
+    cum_bkg: 0.003145450754093978
+    n:
+      data:
+      - 19336494
+      - 4012536
+      sb:
+      - 1721081
+      - 195402
+      mc:
+      - 291851
+      - 215787
+    kind: total
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M23_piK outside [1786.92, 1893.18]
+    eff_mc: 0.9829693169653408
+    eff_bkg: 0.9676205975373845
+    cum_mc: 0.6384953914137613
+    cum_bkg: 0.0030436029382008315
+    n:
+      data:
+      - 4012536
+      - 3864986
+      sb:
+      - 195402
+      - 189075
+      mc:
+      - 215787
+      - 212112
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M13_KK outside [1819.9, 1940.82]
+    eff_mc: 0.9737240890322402
+    eff_bkg: 0.9774311419535112
+    cum_mc: 0.6216805235305805
+    cum_bkg: 0.0029739658824787275
+    n:
+      data:
+      - 3864986
+      - 2966122
+      sb:
+      - 189075
+      - 184749
+      mc:
+      - 212112
+      - 206526
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M13_Kpi outside [1813.39, 1897.39]
+    eff_mc: 0.9827607779894062
+    eff_bkg: 0.977349259475338
+    cum_mc: 0.6143356832808559
+    cum_bkg: 0.00291403551760277
+    n:
+      data:
+      - 2966122
+      - 2807557
+      sb:
+      - 184749
+      - 181026
+      mc:
+      - 206526
+      - 204086
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M13_piK outside [1813.39, 1897.39]
+    eff_mc: 0.9848090941530305
+    eff_bkg: 0.9862590966315595
+    cum_mc: 0.6082942511574144
+    cum_bkg: 0.0028932538627397934
+    n:
+      data:
+      - 2807557
+      - 2788762
+      sb:
+      - 181026
+      - 179735
+      mc:
+      - 204086
+      - 202079
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M23_KK outside [1813.39, 1897.39]
+    eff_mc: 0.984405918799557
+    eff_bkg: 0.9813052067020809
+    cum_mc: 0.5994051883469895
+    cum_bkg: 0.00284063168632843
+    n:
+      data:
+      - 2788762
+      - 2740411
+      sb:
+      - 179735
+      - 176466
+      mc:
+      - 202079
+      - 199126
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: stage total
+    eff_mc: 0.9227896027100798
+    eff_bkg: 0.9030920870820155
+    cum_mc: 0.5994051883469895
+    cum_bkg: 0.00284063168632843
+    n:
+      data:
+      - 4012536
+      - 2740411
+      sb:
+      - 195402
+      - 176466
+      mc:
+      - 215787
+      - 199126
+    kind: total
+  PIPIPI:
+  - stage: Start
+    stage_key: start
+    cut: input of the selection (reference = 1)
+    eff_mc: null
+    eff_bkg: null
+    cum_mc: 1.0
+    cum_bkg: 1.0
+    n:
+      data:
+      - null
+      - 213470647
+      sb:
+      - null
+      - 35962282
+      mc:
+      - null
+      - 302283
+    kind: total
+  - stage: HLT1
+    stage_key: HLT1
+    cut: B_Hlt1TrackMVADecision_TOS == 1 || B_Hlt1TwoTrackMVADecision_TOS == 1
+    eff_mc: 0.9833235742664986
+    eff_bkg: 0.26383984753804
+    cum_mc: 0.9833235742664986
+    cum_bkg: 0.26383984753804
+    n:
+      data:
+      - 213470647
+      - 114239007
+      sb:
+      - 35962282
+      - 9488283
+      mc:
+      - 302283
+      - 297242
+    kind: cut
+  - stage: HLT1
+    stage_key: HLT1
+    cut: Hlt1TrackMVADecision == 1 || Hlt1TwoTrackMVADecision == 1
+    eff_mc: 0.9901052986770675
+    eff_bkg: 0.821607900188314
+    cum_mc: 0.9833235742664986
+    cum_bkg: 0.26383984753804
+    n:
+      data:
+      - 114239007
+      - 114239007
+      sb:
+      - 9488283
+      - 9488283
+      mc:
+      - 297242
+      - 297242
+    kind: cut
+  - stage: HLT1
+    stage_key: HLT1
+    cut: stage total
+    eff_mc: 0.9833235742664986
+    eff_bkg: 0.26383984753804
+    cum_mc: 0.9833235742664986
+    cum_bkg: 0.26383984753804
+    n:
+      data:
+      - 213470647
+      - 114239007
+      sb:
+      - 35962282
+      - 9488283
+      mc:
+      - 302283
+      - 297242
+    kind: total
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_TRGHOSTPROB < 0.5
+    eff_mc: 0.9997207662443396
+    eff_bkg: 0.9975847052622693
+    cum_mc: 0.9830489971318268
+    cum_bkg: 0.2632025965426777
+    n:
+      data:
+      - 114239007
+      - 114121412
+      sb:
+      - 9488283
+      - 9465366
+      mc:
+      - 297242
+      - 297159
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_TRGHOSTPROB < 0.5
+    eff_mc: 0.9976921161881565
+    eff_bkg: 0.9849141304069451
+    cum_mc: 0.980779600572973
+    cum_bkg: 0.25926363627313753
+    n:
+      data:
+      - 114121412
+      - 113395373
+      sb:
+      - 9465366
+      - 9323712
+      mc:
+      - 297159
+      - 296473
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_TRGHOSTPROB < 0.5
+    eff_mc: 0.9987384017063538
+    eff_bkg: 0.9923397099348744
+    cum_mc: 0.9795390412295762
+    cum_bkg: 0.25729387806925047
+    n:
+      data:
+      - 113395373
+      - 113003326
+      sb:
+      - 9323712
+      - 9252875
+      mc:
+      - 296473
+      - 296098
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_PROBNN_MU < 0.5
+    eff_mc: 0.96278789673061
+    eff_bkg: 0.9234423130085813
+    cum_mc: 0.9430798291667081
+    cum_bkg: 0.23758041828380078
+    n:
+      data:
+      - 113003326
+      - 101311763
+      sb:
+      - 9252875
+      - 8543934
+      mc:
+      - 296098
+      - 285077
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_PROBNN_MU < 0.5
+    eff_mc: 0.9629493813121968
+    eff_bkg: 0.9369524496687125
+    cum_mc: 0.9089065544539389
+    cum_bkg: 0.22280098910297183
+    n:
+      data:
+      - 101311763
+      - 90202788
+      sb:
+      - 8543934
+      - 8012432
+      mc:
+      - 285077
+      - 274747
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_PROBNN_MU < 0.5
+    eff_mc: 0.9622327934814057
+    eff_bkg: 0.9214232965015904
+    cum_mc: 0.8746671165761886
+    cum_bkg: 0.20772622271300803
+    n:
+      data:
+      - 90202788
+      - 83783372
+      sb:
+      - 8012432
+      - 7470309
+      mc:
+      - 274747
+      - 264397
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p1_PROBNN_E < 0.9
+    eff_mc: 0.9898163785736874
+    eff_bkg: 0.9624600151576423
+    cum_mc: 0.8655630650747809
+    cum_bkg: 0.19944385064329342
+    n:
+      data:
+      - 83783372
+      - 81547542
+      sb:
+      - 7470309
+      - 7172456
+      mc:
+      - 264397
+      - 261645
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p2_PROBNN_E < 0.9
+    eff_mc: 0.9907516434420438
+    eff_bkg: 0.9601125936062405
+    cum_mc: 0.8576201771187927
+    cum_bkg: 0.19148417778382362
+    n:
+      data:
+      - 81547542
+      - 79374375
+      sb:
+      - 7172456
+      - 6886208
+      mc:
+      - 261645
+      - 259244
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: p3_PROBNN_E < 0.9
+    eff_mc: 0.9909602276932601
+    eff_bkg: 0.960090461045481
+    cum_mc: 0.8496805973210535
+    cum_bkg: 0.1844863181930446
+    n:
+      data:
+      - 79374375
+      - 77217333
+      sb:
+      - 6886208
+      - 6634549
+      mc:
+      - 259244
+      - 256844
+    kind: cut
+  - stage: Ghost + ProbNN mu, e
+    stage_key: loose_sel
+    cut: stage total
+    eff_mc: 0.8640905390220763
+    eff_bkg: 0.6992359945418998
+    cum_mc: 0.8496805973210535
+    cum_bkg: 0.1844863181930446
+    n:
+      data:
+      - 114239007
+      - 77217333
+      sb:
+      - 9488283
+      - 6634549
+      mc:
+      - 297242
+      - 256844
+    kind: total
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_ENDVERTEX_CHI2 < 4
+    eff_mc: 1.0
+    eff_bkg: 0.9759120024586448
+    cum_mc: 0.8496805973210535
+    cum_bkg: 0.1800424122139969
+    n:
+      data:
+      - 77217333
+      - 76142082
+      sb:
+      - 6634549
+      - 6474736
+      mc:
+      - 256844
+      - 256844
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_MAXDOCA < 0.15
+    eff_mc: 0.9989098441077074
+    eff_bkg: 0.9735564542518264
+    cum_mc: 0.8487543130113172
+    cum_bkg: 0.17571824279671686
+    n:
+      data:
+      - 76142082
+      - 75569650
+      sb:
+      - 6474736
+      - 6319229
+      mc:
+      - 256844
+      - 256564
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_IPCHI2_OWNPV < 10
+    eff_mc: 0.9994043076731401
+    eff_bkg: 0.9673417138075249
+    cum_mc: 0.8482481647992114
+    cum_bkg: 0.17010199742051965
+    n:
+      data:
+      - 75569650
+      - 73873743
+      sb:
+      - 6319229
+      - 6117256
+      mc:
+      - 256564
+      - 256411
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_FDCHI2_OWNPV > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9995826393022345
+    cum_mc: 0.8482481647992114
+    cum_bkg: 0.17004262966404635
+    n:
+      data:
+      - 73873743
+      - 73868381
+      sb:
+      - 6117256
+      - 6115121
+      mc:
+      - 256411
+      - 256411
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_DIRA_OWNPV > 0.99996
+    eff_mc: 0.9909478126800704
+    eff_bkg: 0.8824795777376879
+    cum_mc: 0.8406096274021364
+    cum_bkg: 0.15055738120289475
+    n:
+      data:
+      - 73868381
+      - 71183188
+      sb:
+      - 6115121
+      - 5414387
+      mc:
+      - 256411
+      - 254102
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMIPCHI2_OWNPV > 500
+    eff_mc: 0.9999649592748906
+    eff_bkg: 0.997029941296688
+    cum_mc: 0.8405798539778949
+    cum_bkg: 0.15017381266294502
+    n:
+      data:
+      - 71183188
+      - 71122558
+      sb:
+      - 5414387
+      - 5400593
+      mc:
+      - 254102
+      - 254093
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.9969988917106498
+    cum_mc: 0.8405798539778949
+    cum_bkg: 0.14978929868799762
+    n:
+      data:
+      - 71122558
+      - 71077424
+      sb:
+      - 5400593
+      - 5386765
+      mc:
+      - 254093
+      - 254093
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_TRCHI2DOF < 3
+    eff_mc: 0.9943934839824952
+    eff_bkg: 0.9781638510771418
+    cum_mc: 0.8358955018972287
+    cum_bkg: 0.14653327616973805
+    n:
+      data:
+      - 71077424
+      - 70270141
+      sb:
+      - 5386765
+      - 5269671
+      mc:
+      - 254093
+      - 252677
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.9820191244348335
+    cum_mc: 0.8358955018972287
+    cum_bkg: 0.1443903365198015
+    n:
+      data:
+      - 70270141
+      - 70091075
+      sb:
+      - 5269671
+      - 5192606
+      mc:
+      - 252677
+      - 252677
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_TRCHI2DOF < 3
+    eff_mc: 0.9885455763031257
+    eff_bkg: 0.9500228274747838
+    cum_mc: 0.8264242448301757
+    cum_bkg: 0.13748357237174214
+    n:
+      data:
+      - 70091075
+      - 68481266
+      sb:
+      - 5192606
+      - 4944223
+      mc:
+      - 252677
+      - 249814
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_bkg: 0.990903375647689
+    cum_mc: 0.8264242448301757
+    cum_bkg: 0.13641717730815858
+    n:
+      data:
+      - 68481266
+      - 68386435
+      sb:
+      - 4944223
+      - 4905873
+      mc:
+      - 249814
+      - 249814
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_TRCHI2DOF < 3
+    eff_mc: 0.9922754668203267
+    eff_bkg: 0.9686619241187306
+    cum_mc: 0.820049423884241
+    cum_bkg: 0.1323260854247236
+    n:
+      data:
+      - 68386435
+      - 67230214
+      sb:
+      - 4905873
+      - 4758748
+      mc:
+      - 249814
+      - 247887
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_PT > 900
+    eff_mc: 0.998532182959306
+    eff_bkg: 0.9414730375794949
+    cum_mc: 0.8188849521805726
+    cum_bkg: 0.12434950596294195
+    n:
+      data:
+      - 67230214
+      - 66691042
+      sb:
+      - 4758748
+      - 4471892
+      mc:
+      - 247887
+      - 247535
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMPT > 4000
+    eff_mc: 0.9995911915403902
+    eff_bkg: 0.9825921852412274
+    cum_mc: 0.8185607526721648
+    cum_bkg: 0.12285051877408669
+    n:
+      data:
+      - 66691042
+      - 66175809
+      sb:
+      - 4471892
+      - 4417985
+      mc:
+      - 247535
+      - 247437
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: B_SUMP > 20000
+    eff_mc: 0.9999415987914844
+    eff_bkg: 0.9999965332986462
+    cum_mc: 0.8185309792479233
+    cum_bkg: 0.1228504353533516
+    n:
+      data:
+      - 66175809
+      - 66174556
+      sb:
+      - 4417985
+      - 4417982
+      mc:
+      - 247437
+      - 247428
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 4500 < B_MCORR_OWNPV < 6500
+    eff_mc: 0.9998209029605519
+    eff_bkg: 0.3081782951636954
+    cum_mc: 0.8184284263422025
+    cum_bkg: 0.04196799858251487
+    n:
+      data:
+      - 66174556
+      - 62845652
+      sb:
+      - 4417982
+      - 1509265
+      mc:
+      - 247428
+      - 247397
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_PT > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9999241847486544
+    cum_mc: 0.8184284263422025
+    cum_bkg: 0.041965301312080254
+    n:
+      data:
+      - 62845652
+      - 62843527
+      sb:
+      - 1509265
+      - 1509168
+      mc:
+      - 247397
+      - 247397
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p1_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 1.0
+    cum_mc: 0.8184284263422025
+    cum_bkg: 0.041965301312080254
+    n:
+      data:
+      - 62843527
+      - 62843527
+      sb:
+      - 1509168
+      - 1509168
+      mc:
+      - 247397
+      - 247397
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p1_ETA < 4.8
+    eff_mc: 0.9984659949229883
+    eff_bkg: 0.99036905146077
+    cum_mc: 0.817254030163787
+    cum_bkg: 0.04172288065590499
+    n:
+      data:
+      - 62843527
+      - 62747915
+      sb:
+      - 1509168
+      - 1500450
+      mc:
+      - 247397
+      - 247042
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_PT > 500
+    eff_mc: 0.9999961065860989
+    eff_bkg: 0.9997525076685695
+    cum_mc: 0.8172507220055378
+    cum_bkg: 0.041716179190185984
+    n:
+      data:
+      - 62747915
+      - 62744321
+      sb:
+      - 1500450
+      - 1500209
+      mc:
+      - 247042
+      - 247041
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p2_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 1.0
+    cum_mc: 0.8172507220055378
+    cum_bkg: 0.041716179190185984
+    n:
+      data:
+      - 62744321
+      - 62744320
+      sb:
+      - 1500209
+      - 1500209
+      mc:
+      - 247041
+      - 247041
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p2_ETA < 4.8
+    eff_mc: 0.9907336749155129
+    eff_bkg: 0.9171663364005601
+    cum_mc: 0.81035982837275
+    cum_bkg: 0.039751009126728944
+    n:
+      data:
+      - 62744320
+      - 62001151
+      sb:
+      - 1500209
+      - 1429537
+      mc:
+      - 247041
+      - 244958
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_PT > 500
+    eff_mc: 1.0
+    eff_bkg: 0.9998501782110585
+    cum_mc: 0.81035982837275
+    cum_bkg: 0.03974731080747323
+    n:
+      data:
+      - 62001151
+      - 61997328
+      sb:
+      - 1429537
+      - 1429404
+      mc:
+      - 244958
+      - 244958
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: p3_P > 1500
+    eff_mc: 1.0
+    eff_bkg: 1.0
+    cum_mc: 0.81035982837275
+    cum_bkg: 0.03974731080747323
+    n:
+      data:
+      - 61997328
+      - 61997328
+      sb:
+      - 1429404
+      - 1429404
+      mc:
+      - 244958
+      - 244958
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: 1.8 < p3_ETA < 4.8
+    eff_mc: 0.9948840541340269
+    eff_bkg: 0.9618620647763699
+    cum_mc: 0.806419811898122
+    cum_bkg: 0.03884533801275458
+    n:
+      data:
+      - 61997328
+      - 61645307
+      sb:
+      - 1429404
+      - 1396967
+      mc:
+      - 244958
+      - 243767
+    kind: cut
+  - stage: Vertex + kinematics
+    stage_key: V_K
+    cut: stage total
+    eff_mc: 0.9490858264160347
+    eff_bkg: 0.21055945174268817
+    cum_mc: 0.806419811898122
+    cum_bkg: 0.03884533801275458
+    n:
+      data:
+      - 77217333
+      - 61645307
+      sb:
+      - 6634549
+      - 1396967
+      mc:
+      - 256844
+      - 243767
+    kind: total
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p1_PID_K < 15.0
+    eff_mc: 0.9988636689953931
+    eff_bkg: 0.7874531037597882
+    cum_mc: 0.8055034520631329
+    cum_bkg: 0.03058888198474168
+    n:
+      data:
+      - 61645307
+      - 41799682
+      sb:
+      - 1396967
+      - 1100046
+      mc:
+      - 243767
+      - 243490
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p2_PID_K < 15.0
+    eff_mc: 0.9978216903846706
+    eff_bkg: 0.7567880987883036
+    cum_mc: 0.8037666689823775
+    cum_bkg: 0.023048620774399134
+    n:
+      data:
+      - 41799682
+      - 25122186
+      sb:
+      - 1100046
+      - 828881
+      mc:
+      - 243490
+      - 242965
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: p3_PID_K < 15.0
+    eff_mc: 0.9984206229719363
+    eff_bkg: 0.774639629998418
+    cum_mc: 0.8025029525312373
+    cum_bkg: 0.018168007247148555
+    n:
+      data:
+      - 25122186
+      - 21447303
+      sb:
+      - 828881
+      - 653363
+      mc:
+      - 242965
+      - 242583
+    kind: cut
+  - stage: PID loose
+    stage_key: PID_LOOSE
+    cut: stage total
+    eff_mc: 0.9951429028539548
+    eff_bkg: 0.4677010981648099
+    cum_mc: 0.8025029525312373
+    cum_bkg: 0.018168007247148555
+    n:
+      data:
+      - 61645307
+      - 21447303
+      sb:
+      - 1396967
+      - 653363
+      mc:
+      - 243767
+      - 242583
+    kind: total
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P1_PID_PIK > 0.445
+    eff_mc: 0.8536789469995837
+    eff_bkg: 0.7284036592215966
+    cum_mc: 0.6850798754809235
+    cum_bkg: 0.013233642959587491
+    n:
+      data:
+      - 21447303
+      - 13306449
+      sb:
+      - 653363
+      - 475912
+      mc:
+      - 242583
+      - 207088
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P2_PID_PIK > 0.445
+    eff_mc: 0.8874611988474048
+    eff_bkg: 0.812329440142769
+    cum_mc: 0.6175339003516572
+    cum_bkg: 0.010621322640203977
+    n:
+      data:
+      - 13306449
+      - 9265928
+      sb:
+      - 475912
+      - 381967
+      mc:
+      - 207088
+      - 186670
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: P3_PID_PIK > 0.445
+    eff_mc: 0.870885428904746
+    eff_bkg: 0.7722797281143866
+    cum_mc: 0.5471892233436879
+    cum_bkg: 0.008086611411367054
+    n:
+      data:
+      - 9265928
+      - 6946795
+      sb:
+      - 381967
+      - 290813
+      mc:
+      - 186670
+      - 165406
+    kind: cut
+  - stage: PID tight
+    stage_key: PID_TIGHT
+    cut: stage total
+    eff_mc: 0.6818532213716543
+    eff_bkg: 0.44510172752359717
+    cum_mc: 0.5471892233436879
+    cum_bkg: 0.008086611411367054
+    n:
+      data:
+      - 21447303
+      - 6946795
+      sb:
+      - 653363
+      - 290813
+      mc:
+      - 242583
+      - 165406
+    kind: total
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M13_pipi outside [1786.92, 1885.85]
+    eff_mc: 0.9825641149655998
+    eff_bkg: 0.9834636003204809
+    cum_mc: 0.5376484949534046
+    cum_bkg: 0.007952887973015728
+    n:
+      data:
+      - 6946795
+      - 6680328
+      sb:
+      - 290813
+      - 286004
+      mc:
+      - 165406
+      - 162522
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M23_pipi outside [1786.92, 1885.85]
+    eff_mc: 0.9819716334353047
+    eff_bkg: 0.9855370977225915
+    cum_mc: 0.5279522831254155
+    cum_bkg: 0.007837906393148244
+    n:
+      data:
+      - 6680328
+      - 6412522
+      sb:
+      - 286004
+      - 281869
+      mc:
+      - 162522
+      - 159591
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M13_Kpi outside [1821.79, 1888.99]
+    eff_mc: 0.9876364823525144
+    eff_bkg: 0.9885596586122354
+    cum_mc: 0.522272175411783
+    cum_bkg: 0.00775573696908333
+    n:
+      data:
+      - 6412522
+      - 6249851
+      sb:
+      - 281869
+      - 278914
+      mc:
+      - 159591
+      - 157874
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M23_Kpi outside [1821.79, 1888.99]
+    eff_mc: 0.9879085401980581
+    eff_bkg: 0.9909529491460148
+    cum_mc: 0.5167243940281128
+    cum_bkg: 0.007691447389239648
+    n:
+      data:
+      - 6249851
+      - 6039036
+      sb:
+      - 278914
+      - 276602
+      mc:
+      - 157874
+      - 156197
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M13_piK outside [1821.79, 1888.99]
+    eff_mc: 0.9865542967002406
+    eff_bkg: 0.9889894880902849
+    cum_mc: 0.5112890900249104
+    cum_bkg: 0.007629020872479672
+    n:
+      data:
+      - 6039036
+      - 5962228
+      sb:
+      - 276602
+      - 274357
+      mc:
+      - 156197
+      - 154554
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: B_M23_piK outside [1821.79, 1888.99]
+    eff_mc: 0.9864212906424192
+    eff_bkg: 0.9908119650772146
+    cum_mc: 0.5061018978903875
+    cum_bkg: 0.0075789962383366
+    n:
+      data:
+      - 5962228
+      - 5890929
+      sb:
+      - 274357
+      - 272558
+      mc:
+      - 154554
+      - 152986
+    kind: cut
+  - stage: D0 veto
+    stage_key: VETO
+    cut: stage total
+    eff_mc: 0.9249120346299409
+    eff_bkg: 0.9372277030256556
+    cum_mc: 0.5061018978903875
+    cum_bkg: 0.0075789962383366
+    n:
+      data:
+      - 6946795
+      - 5890929
+      sb:
+      - 290813
+      - 272558
+      mc:
+      - 165406
+      - 152986
+    kind: total

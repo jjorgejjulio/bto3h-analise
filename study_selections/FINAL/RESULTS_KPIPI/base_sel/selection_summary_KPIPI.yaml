@@ -1,0 +1,244 @@
+channel: KPIPI
+units:
+  mass: MeV/c^2
+stages:
+- mc_truth
+- jpsi_veto
+- HLT1
+- loose_sel
+- vertex_kinematics
+- pid_loose
+cumulative_reference: mc_truth
+mass_branch_data: B_M_Kpipi
+sideband_selection: B_M_Kpipi > 5500.0
+options:
+  schema: run3
+  data_tree: hhh/DecayTree
+  mc_tree: hhh/DecayTree
+  mc_truth:
+    require_b_trueid: false
+    check_charge_sign: false
+    require_bkgcat_zero: true
+    require_track_trueid: false
+    mode: ordered
+  aliases_used:
+    data: 0
+    mc: 0
+  samples:
+    data:
+      2025r1_magdown:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/data/btohhh_collision25_sprucing25r1_magdown_data_spruce.root
+        output: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_data_KPIPI__2025r1_magdown.root
+        n_L2: 20839229
+        sample_id: 0
+      2025r1_magup:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/data/btohhh_collision25_sprucing25r1_magup_data_spruce.root
+        output: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_data_KPIPI__2025r1_magup.root
+        n_L2: 21622920
+        sample_id: 1
+    mc:
+      magdown_w21:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/mc/mc_btokpipi_25r1_magdown_w21_spruce_part1.root
+        output: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_mc_KPIPI__magdown_w21.root
+        n_L2: 13750
+        sample_id: 0
+      magup_w22_25:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/mc/mc_btokpipi_25r1_magup_w22_25_spruce_part1.root
+        output: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_mc_KPIPI__magup_w22_25.root
+        n_L2: 45022
+        sample_id: 1
+      magdown_w28_36:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/mc/mc_btokpipi_25r1_magdown_w28_36_spruce_part1.root
+        output: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_mc_KPIPI__magdown_w28_36.root
+        n_L2: 96654
+        sample_id: 2
+      magdown_w43_45:
+        input_files:
+        - /focus/data1000/JorgeJulio/dados2026/mc/mc_btokpipi_25r1_magdown_w43_45_spruce_part1.root
+        output: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_mc_KPIPI__magdown_w43_45.root
+        n_L2: 25403
+        sample_id: 3
+  stage_datasets: {}
+applied_cuts:
+  jpsi_veto: (JPSI_M23_PIPI < 3050.0 || JPSI_M23_PIPI > 3140.0)
+  HLT1: ((VETO_HLT1_TOS_AND == 1)) && ((VETO_HLT1_OR == 1))
+  loose_sel: ((p1_TRGHOSTPROB < 0.5)) && ((p2_TRGHOSTPROB < 0.5)) && ((p3_TRGHOSTPROB
+    < 0.5)) && ((p1_PROBNN_MU < 0.5)) && ((p2_PROBNN_MU < 0.5)) && ((p3_PROBNN_MU
+    < 0.5)) && ((p1_PROBNN_E < 0.9)) && ((p2_PROBNN_E < 0.9)) && ((p3_PROBNN_E < 0.9))
+  vertex_kinematics: ((B_ENDVERTEX_CHI2 < 4)) && ((B_MAXDOCA < 0.15)) && ((B_IPCHI2_OWNPV
+    < 10)) && ((B_FDCHI2_OWNPV > 500)) && ((B_DIRA_OWNPV > 0.99996)) && ((B_SUMIPCHI2_OWNPV
+    > 500)) && ((p1_IPCHI2_OWNPV > 9)) && ((p1_TRCHI2DOF < 3)) && ((p2_IPCHI2_OWNPV
+    > 9)) && ((p2_TRCHI2DOF < 3)) && ((p3_IPCHI2_OWNPV > 9)) && ((p3_TRCHI2DOF < 3))
+    && ((B_PT > 900)) && ((B_SUMPT > 4000)) && ((B_SUMP > 20000)) && ((B_MCORR_OWNPV
+    > 4500) && (B_MCORR_OWNPV < 6500)) && ((p1_PT > 500)) && ((p1_P > 1500)) && ((p1_ETA
+    > 1.8) && (p1_ETA < 4.8)) && ((p2_PT > 500)) && ((p2_P > 1500)) && ((p2_ETA >
+    1.8) && (p2_ETA < 4.8)) && ((p3_PT > 500)) && ((p3_P > 1500)) && ((p3_ETA > 1.8)
+    && (p3_ETA < 4.8))
+  pid_loose: ((p1_PID_K > -5.0)) && ((p2_PID_K < 15.0)) && ((p3_PID_K < 15.0))
+level_counts:
+  input:
+    mc: 483878
+    data: 213470650
+    data_sideband: 45197000
+  mc_truth:
+    mc: 219014
+    data: 213470649
+    data_sideband: 48162470
+  jpsi_veto:
+    mc: 215431
+    data: 197009767
+    data_sideband: 47048638
+  HLT1:
+    mc: 211855
+    data: 100895889
+    data_sideband: 11528623
+  loose_sel:
+    mc: 190562
+    data: 75298921
+    data_sideband: 8018977
+  vertex_kinematics:
+    mc: 181729
+    data: 60075760
+    data_sideband: 2264782
+  pid_loose:
+    mc: 180829
+    data: 42462149
+    data_sideband: 1329818
+mc:
+- stage: input
+  label: input
+  n_before: null
+  n_after: 483878
+  stage_efficiency: null
+  cumulative_efficiency: null
+- stage: mc_truth
+  label: mc_truth
+  n_before: 483878
+  n_after: 219014
+  stage_efficiency: 0.4526223552217708
+  cumulative_efficiency: 1.0
+- stage: jpsi_veto
+  label: jpsi_veto
+  n_before: 219014
+  n_after: 215431
+  stage_efficiency: 0.9836403152309898
+  cumulative_efficiency: 0.9836403152309898
+- stage: HLT1
+  label: HLT1
+  n_before: 215431
+  n_after: 211855
+  stage_efficiency: 0.9834007176311673
+  cumulative_efficiency: 0.967312591889103
+- stage: loose_sel
+  label: loose_sel
+  n_before: 211855
+  n_after: 190562
+  stage_efficiency: 0.8994925774704396
+  cumulative_efficiency: 0.8700904964979408
+- stage: vertex_kinematics
+  label: vertex_kinematics
+  n_before: 190562
+  n_after: 181729
+  stage_efficiency: 0.9536476317419003
+  cumulative_efficiency: 0.8297597413863954
+- stage: pid_loose
+  label: pid_loose
+  n_before: 181729
+  n_after: 180829
+  stage_efficiency: 0.9950475708334938
+  cumulative_efficiency: 0.8256504150419608
+data:
+- stage: input
+  label: input
+  n_before: null
+  n_after: 213470650
+  stage_efficiency: null
+  cumulative_efficiency: null
+- stage: mc_truth
+  label: mc_truth
+  n_before: 213470650
+  n_after: 213470649
+  stage_efficiency: 0.9999999953155153
+  cumulative_efficiency: 1.0
+- stage: jpsi_veto
+  label: jpsi_veto
+  n_before: 213470649
+  n_after: 197009767
+  stage_efficiency: 0.9228892492850387
+  cumulative_efficiency: 0.9228892492850387
+- stage: HLT1
+  label: HLT1
+  n_before: 197009767
+  n_after: 100895889
+  stage_efficiency: 0.512136482045583
+  cumulative_efficiency: 0.47264525344652886
+- stage: loose_sel
+  label: loose_sel
+  n_before: 100895889
+  n_after: 75298921
+  stage_efficiency: 0.7463031620644127
+  cumulative_efficiency: 0.35273664718188025
+- stage: vertex_kinematics
+  label: vertex_kinematics
+  n_before: 75298921
+  n_after: 60075760
+  stage_efficiency: 0.7978302902906138
+  cumulative_efficiency: 0.28142398161725735
+- stage: pid_loose
+  label: pid_loose
+  n_before: 60075760
+  n_after: 42462149
+  stage_efficiency: 0.706810017884085
+  cumulative_efficiency: 0.1989132894799041
+data_sideband:
+- stage: input
+  label: input
+  n_before: null
+  n_after: 45197000
+  stage_efficiency: null
+  cumulative_efficiency: null
+- stage: mc_truth
+  label: mc_truth
+  n_before: 45197000
+  n_after: 48162470
+  stage_efficiency: 1.0656120981481072
+  cumulative_efficiency: 1.0
+- stage: jpsi_veto
+  label: jpsi_veto
+  n_before: 48162470
+  n_after: 47048638
+  stage_efficiency: 0.9768734452365089
+  cumulative_efficiency: 0.9768734452365089
+- stage: HLT1
+  label: HLT1
+  n_before: 47048638
+  n_after: 11528623
+  stage_efficiency: 0.2450362750139547
+  cumulative_efficiency: 0.23936943018080262
+- stage: loose_sel
+  label: loose_sel
+  n_before: 11528623
+  n_after: 8018977
+  stage_efficiency: 0.6955711015964352
+  cumulative_efficiency: 0.16649845823937187
+- stage: vertex_kinematics
+  label: vertex_kinematics
+  n_before: 8018977
+  n_after: 2264782
+  stage_efficiency: 0.28242779596449774
+  cumulative_efficiency: 0.04702379259203276
+- stage: pid_loose
+  label: pid_loose
+  n_before: 2264782
+  n_after: 1329818
+  stage_efficiency: 0.58717262853555
+  cumulative_efficiency: 0.0276110838999744
+persisted:
+  level: L2
+  data: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_data_KPIPI__*.root
+  mc: /courses/analises/Jorge_data/KPIPI/PID_LOOSE/l2_mc_KPIPI__*.root

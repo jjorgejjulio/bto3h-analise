@@ -1,0 +1,12 @@
+channel: KPIPI
+stage: pid_tight
+expression: P1_PID_KPI > 0.033 && P2_PID_PIK > 0.011 && P3_PID_PIK > 0.011
+source: steps/step_pid_tight.py
+units: MeV, MeV/c, MeV/c^2
+written: '2026-12-20T23:40:22'
+details:
+  cuts:
+    K: 0.033
+    PI: 0.011
+  rule: plateau
+  summary: pid_tight_KPIPI.yaml

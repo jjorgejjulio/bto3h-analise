@@ -1,0 +1,152 @@
+channel: KPIPI
+features:
+- B_DELTAR_05_CC_CONE_ASYM_PT
+- B_SUM_IPCHI2_OWNPV
+- B_IPCHI2_OWNPV
+- B_VCHI2DOF
+- B_MAXDOCA
+- LOG_FDCHI2
+- B_ETA
+- B_PT
+- LOG_MIN_IPCHI2
+- MAX_GHOST
+- LOG_1M_DIRA
+kfold: 5
+fold_branch: EVENTNUMBER
+classifier: ugb
+models:
+- fold0.pkl
+- fold1.pkl
+- fold2.pkl
+- fold3.pkl
+- fold4.pkl
+n_trees:
+- 1600
+- 1600
+- 1600
+- 1600
+- 1600
+n_trees_max:
+- 1600
+- 1600
+- 1600
+- 1600
+- 1600
+plateau:
+- false
+- false
+- false
+- false
+- false
+early_stopping: &id001
+  rounds: 100
+  tol: 0.0
+auc_test_per_fold:
+- 0.9605324495955238
+- 0.9573368772177533
+- 0.9572556154178751
+- 0.9587242372223774
+- 0.9599313924229187
+auc_test: 0.9587599716385838
+n_signal: 161726
+n_background: 666493
+signal_weights: splot
+mc_weights_files:
+- /courses/analises/Jorge_data/KPIPI/SPLOT/mc_weights_KPIPI__magdown_w21.root
+- /courses/analises/Jorge_data/KPIPI/SPLOT/mc_weights_KPIPI__magup_w22_25.root
+- /courses/analises/Jorge_data/KPIPI/SPLOT/mc_weights_KPIPI__magdown_w28_36.root
+- /courses/analises/Jorge_data/KPIPI/SPLOT/mc_weights_KPIPI__magdown_w43_45.root
+train_weight_cap: 0.8
+signal_n_eff: 22102.39559278267
+ugb:
+  n_estimators: 800
+  max_estimators: 1600
+  early_stopping: *id001
+  max_depth: 3
+  learning_rate: 0.05
+  subsample: 0.5
+  min_samples_leaf: 3000
+  flatness: 10.0
+  flatness_bins: 8
+  max_per_class: 100000
+xgboost: null
+background:
+  min_mev: 5500
+  reflection_veto_mev: 60
+overtraining_ks:
+  signal:
+    statistic: 0.004990961463853638
+    p_value: 0.7984936936743734
+  sideband:
+    statistic: 0.0018879945235733553
+    p_value: 0.2600278595159764
+roc:
+  auc_test: 0.9587599716385838
+  auc_train: 0.960496923083659
+importance_gain:
+  LOG_FDCHI2: 0.16281384706336835
+  B_SUM_IPCHI2_OWNPV: 0.14351551277574692
+  B_PT: 0.13108545669794247
+  LOG_MIN_IPCHI2: 0.10400464259602718
+  B_DELTAR_05_CC_CONE_ASYM_PT: 0.09932117062587209
+  B_ETA: 0.08413199894061371
+  MAX_GHOST: 0.06469110509684217
+  B_VCHI2DOF: 0.06311580409298996
+  B_MAXDOCA: 0.058650999766690984
+  B_IPCHI2_OWNPV: 0.04955529743008157
+  LOG_1M_DIRA: 0.03911416491382462
+shap_mean_abs:
+  LOG_FDCHI2: 0.6074457057952408
+  B_DELTAR_05_CC_CONE_ASYM_PT: 0.4406162867149243
+  LOG_MIN_IPCHI2: 0.4019060723681844
+  B_ETA: 0.3899806915691496
+  B_SUM_IPCHI2_OWNPV: 0.3634710751886197
+  MAX_GHOST: 0.2504420835921404
+  B_IPCHI2_OWNPV: 0.20496515101733911
+  B_MAXDOCA: 0.14907493066785127
+  B_VCHI2DOF: 0.1444100589815049
+  B_PT: 0.10103276733877847
+  LOG_1M_DIRA: 0.04701569268364003
+mass_correlation:
+  B_DELTAR_05_CC_CONE_ASYM_PT:
+    signal: 0.0005619637497112282
+    sideband: -0.04010871825528093
+  B_SUM_IPCHI2_OWNPV:
+    signal: 0.006527268477351834
+    sideband: 0.1638558971904009
+  B_IPCHI2_OWNPV:
+    signal: 0.006147835411794671
+    sideband: -0.09737168177042578
+  B_VCHI2DOF:
+    signal: -0.007870601914780465
+    sideband: -0.03802317010775138
+  B_MAXDOCA:
+    signal: -0.0143995346693568
+    sideband: -0.04427426711061172
+  LOG_FDCHI2:
+    signal: 0.009749984282849697
+    sideband: 0.21866113326771458
+  B_ETA:
+    signal: 0.031551695505278386
+    sideband: 0.06851872565802694
+  B_PT:
+    signal: 0.006972315157856284
+    sideband: -0.03321449252796551
+  LOG_MIN_IPCHI2:
+    signal: 0.022048588868800775
+    sideband: 0.1464242030790991
+  MAX_GHOST:
+    signal: -0.015448809327239512
+    sideband: 0.015550161425091996
+  LOG_1M_DIRA:
+    signal: -0.0157469009199856
+    sideband: -0.1862855725783472
+inputs:
+  data:
+  - /courses/analises/Jorge_data/KPIPI/VETO/l4_data_KPIPI__2025r1_magdown.root
+  - /courses/analises/Jorge_data/KPIPI/VETO/l4_data_KPIPI__2025r1_magup.root
+  mc:
+  - /courses/analises/Jorge_data/KPIPI/VETO/l4_mc_KPIPI__magdown_w21.root
+  - /courses/analises/Jorge_data/KPIPI/VETO/l4_mc_KPIPI__magup_w22_25.root
+  - /courses/analises/Jorge_data/KPIPI/VETO/l4_mc_KPIPI__magdown_w28_36.root
+  - /courses/analises/Jorge_data/KPIPI/VETO/l4_mc_KPIPI__magdown_w43_45.root

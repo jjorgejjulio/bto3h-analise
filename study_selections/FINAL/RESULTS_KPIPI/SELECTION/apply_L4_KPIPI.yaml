@@ -1,0 +1,102 @@
+channel: KPIPI
+level: L4
+input_level: L3
+stages:
+- stage: veto
+  record: ./RESULTS_KPIPI/SELECTION/effective_veto_KPIPI.yaml
+samples:
+  data:
+    2025r1_magdown:
+      input: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_data_KPIPI__2025r1_magdown.root
+      output: /courses/analises/Jorge_data/KPIPI/VETO/l4_data_KPIPI__2025r1_magdown.root
+      n_input: 17427537
+      n_output: 10918323
+      stages:
+      - stage: veto
+        expression: (B_M23_pipi < 1812.5752 || B_M23_pipi > 1900.5049) && (B_M13_Kpi
+          < 1812.5752 || B_M13_Kpi > 1900.5049) && (B_M23_Kpi < 1804.9933 || B_M23_Kpi
+          > 1905.7853) && (B_M13_KK < 1804.9933 || B_M13_KK > 1905.7853)
+        source: steps/step_veto_windows.py
+        n_before: 17427537
+        n_after: 10918323
+        efficiency: 0.6264983399547509
+    2025r1_magup:
+      input: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_data_KPIPI__2025r1_magup.root
+      output: /courses/analises/Jorge_data/KPIPI/VETO/l4_data_KPIPI__2025r1_magup.root
+      n_input: 18049528
+      n_output: 11322639
+      stages:
+      - stage: veto
+        expression: (B_M23_pipi < 1812.5752 || B_M23_pipi > 1900.5049) && (B_M13_Kpi
+          < 1812.5752 || B_M13_Kpi > 1900.5049) && (B_M23_Kpi < 1804.9933 || B_M23_Kpi
+          > 1905.7853) && (B_M13_KK < 1804.9933 || B_M13_KK > 1905.7853)
+        source: steps/step_veto_windows.py
+        n_before: 18049528
+        n_after: 11322639
+        efficiency: 0.6273094232713454
+    TOTAL:
+      n_input: 35477065
+      n_output: 22240962
+      efficiency: 0.6269109916505212
+  mc:
+    magdown_w21:
+      input: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_mc_KPIPI__magdown_w21.root
+      output: /courses/analises/Jorge_data/KPIPI/VETO/l4_mc_KPIPI__magdown_w21.root
+      n_input: 13281
+      n_output: 12344
+      stages:
+      - stage: veto
+        expression: (B_M23_pipi < 1812.5752 || B_M23_pipi > 1900.5049) && (B_M13_Kpi
+          < 1812.5752 || B_M13_Kpi > 1900.5049) && (B_M23_Kpi < 1804.9933 || B_M23_Kpi
+          > 1905.7853) && (B_M13_KK < 1804.9933 || B_M13_KK > 1905.7853)
+        source: steps/step_veto_windows.py
+        n_before: 13281
+        n_after: 12344
+        efficiency: 0.9294480837286349
+    magup_w22_25:
+      input: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_mc_KPIPI__magup_w22_25.root
+      output: /courses/analises/Jorge_data/KPIPI/VETO/l4_mc_KPIPI__magup_w22_25.root
+      n_input: 43497
+      n_output: 40358
+      stages:
+      - stage: veto
+        expression: (B_M23_pipi < 1812.5752 || B_M23_pipi > 1900.5049) && (B_M13_Kpi
+          < 1812.5752 || B_M13_Kpi > 1900.5049) && (B_M23_Kpi < 1804.9933 || B_M23_Kpi
+          > 1905.7853) && (B_M13_KK < 1804.9933 || B_M13_KK > 1905.7853)
+        source: steps/step_veto_windows.py
+        n_before: 43497
+        n_after: 40358
+        efficiency: 0.927834103501391
+    magdown_w28_36:
+      input: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_mc_KPIPI__magdown_w28_36.root
+      output: /courses/analises/Jorge_data/KPIPI/VETO/l4_mc_KPIPI__magdown_w28_36.root
+      n_input: 93451
+      n_output: 86907
+      stages:
+      - stage: veto
+        expression: (B_M23_pipi < 1812.5752 || B_M23_pipi > 1900.5049) && (B_M13_Kpi
+          < 1812.5752 || B_M13_Kpi > 1900.5049) && (B_M23_Kpi < 1804.9933 || B_M23_Kpi
+          > 1905.7853) && (B_M13_KK < 1804.9933 || B_M13_KK > 1905.7853)
+        source: steps/step_veto_windows.py
+        n_before: 93451
+        n_after: 86907
+        efficiency: 0.9299739970679821
+    magdown_w43_45:
+      input: /courses/analises/Jorge_data/KPIPI/PID_TIGHT/l3_mc_KPIPI__magdown_w43_45.root
+      output: /courses/analises/Jorge_data/KPIPI/VETO/l4_mc_KPIPI__magdown_w43_45.root
+      n_input: 24552
+      n_output: 22818
+      stages:
+      - stage: veto
+        expression: (B_M23_pipi < 1812.5752 || B_M23_pipi > 1900.5049) && (B_M13_Kpi
+          < 1812.5752 || B_M13_Kpi > 1900.5049) && (B_M23_Kpi < 1804.9933 || B_M23_Kpi
+          > 1905.7853) && (B_M13_KK < 1804.9933 || B_M13_KK > 1905.7853)
+        source: steps/step_veto_windows.py
+        n_before: 24552
+        n_after: 22818
+        efficiency: 0.9293743890518084
+    TOTAL:
+      n_input: 174781
+      n_output: 162427
+      efficiency: 0.9293172598852278
+written: '2026-12-21T00:04:31'

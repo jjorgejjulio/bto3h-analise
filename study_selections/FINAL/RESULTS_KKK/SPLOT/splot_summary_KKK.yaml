@@ -1,0 +1,1108 @@
+channel: KKK
+created: '2026-12-21T01:48:17'
+status: ok
+fit_range_mev:
+- 5180.0
+- 5500.0
+run_blocks:
+  magup_w22_25:
+  - 321593
+  - 323631
+  magup_w37_43:
+  - 329718
+  - 332275
+  magdown_w21:
+  - 320529
+  - 321444
+  magdown_w28_36:
+  - 325919
+  - 328857
+  magdown_w43_45:
+  - 332304
+  - 332969
+inputs:
+  data:
+  - /courses/analises/Jorge_data/KKK/VETO/l4_data_KKK__2025r1_magdown.root
+  - /courses/analises/Jorge_data/KKK/VETO/l4_data_KKK__2025r1_magup.root
+  mc:
+  - /courses/analises/Jorge_data/KKK/VETO/l4_mc_KKK__magdown_w21.root
+  - /courses/analises/Jorge_data/KKK/VETO/l4_mc_KKK__magup_w22_25.root
+  - /courses/analises/Jorge_data/KKK/VETO/l4_mc_KKK__magdown_w28_36.root
+  - /courses/analises/Jorge_data/KKK/VETO/l4_mc_KKK__magup_w37_43.root
+  - /courses/analises/Jorge_data/KKK/VETO/l4_mc_KKK__magdown_w43_45.root
+  peaks:
+    KPIPI: /courses/analises/Jorge_data/CROSSFEED/final/KPIPI_KKK.root
+outputs:
+  sweights:
+  - /courses/analises/Jorge_data/KKK/SPLOT/sweights_KKK__2025r1_magdown.root
+  - /courses/analises/Jorge_data/KKK/SPLOT/sweights_KKK__2025r1_magup.root
+  mc_weights:
+  - /courses/analises/Jorge_data/KKK/SPLOT/mc_weights_KKK__magdown_w21.root
+  - /courses/analises/Jorge_data/KKK/SPLOT/mc_weights_KKK__magup_w22_25.root
+  - /courses/analises/Jorge_data/KKK/SPLOT/mc_weights_KKK__magdown_w28_36.root
+  - /courses/analises/Jorge_data/KKK/SPLOT/mc_weights_KKK__magup_w37_43.root
+  - /courses/analises/Jorge_data/KKK/SPLOT/mc_weights_KKK__magdown_w43_45.root
+  plots:
+    runs: ./RESULTS_KKK/SPLOT/splot_runs_KKK.pdf
+    xf_KPIPI: ./RESULTS_KKK/SPLOT/splot_peak_KPIPI_to_KKK.pdf
+    signal_mc_magup_w22_25: ./RESULTS_KKK/SPLOT/blocks/splot_signal_mc_KKK_magup_w22_25.pdf
+    mass_fit_magup_w22_25: ./RESULTS_KKK/SPLOT/blocks/splot_mass_fit_KKK_magup_w22_25.pdf
+    mass_fit_magup_w22_25_log: ./RESULTS_KKK/SPLOT/blocks/splot_mass_fit_KKK_magup_w22_25_log.pdf
+    sweights_magup_w22_25: ./RESULTS_KKK/SPLOT/blocks/splot_sweights_KKK_magup_w22_25.pdf
+    signal_mc_magup_w37_43: ./RESULTS_KKK/SPLOT/blocks/splot_signal_mc_KKK_magup_w37_43.pdf
+    mass_fit_magup_w37_43: ./RESULTS_KKK/SPLOT/blocks/splot_mass_fit_KKK_magup_w37_43.pdf
+    mass_fit_magup_w37_43_log: ./RESULTS_KKK/SPLOT/blocks/splot_mass_fit_KKK_magup_w37_43_log.pdf
+    sweights_magup_w37_43: ./RESULTS_KKK/SPLOT/blocks/splot_sweights_KKK_magup_w37_43.pdf
+    signal_mc_magdown_w21: ./RESULTS_KKK/SPLOT/blocks/splot_signal_mc_KKK_magdown_w21.pdf
+    mass_fit_magdown_w21: ./RESULTS_KKK/SPLOT/blocks/splot_mass_fit_KKK_magdown_w21.pdf
+    mass_fit_magdown_w21_log: ./RESULTS_KKK/SPLOT/blocks/splot_mass_fit_KKK_magdown_w21_log.pdf
+    sweights_magdown_w21: ./RESULTS_KKK/SPLOT/blocks/splot_sweights_KKK_magdown_w21.pdf
+    signal_mc_magdown_w28_36: ./RESULTS_KKK/SPLOT/blocks/splot_signal_mc_KKK_magdown_w28_36.pdf
+    mass_fit_magdown_w28_36: ./RESULTS_KKK/SPLOT/blocks/splot_mass_fit_KKK_magdown_w28_36.pdf
+    mass_fit_magdown_w28_36_log: ./RESULTS_KKK/SPLOT/blocks/splot_mass_fit_KKK_magdown_w28_36_log.pdf
+    sweights_magdown_w28_36: ./RESULTS_KKK/SPLOT/blocks/splot_sweights_KKK_magdown_w28_36.pdf
+    signal_mc_magdown_w43_45: ./RESULTS_KKK/SPLOT/blocks/splot_signal_mc_KKK_magdown_w43_45.pdf
+    mass_fit_magdown_w43_45: ./RESULTS_KKK/SPLOT/blocks/splot_mass_fit_KKK_magdown_w43_45.pdf
+    mass_fit_magdown_w43_45_log: ./RESULTS_KKK/SPLOT/blocks/splot_mass_fit_KKK_magdown_w43_45_log.pdf
+    sweights_magdown_w43_45: ./RESULTS_KKK/SPLOT/blocks/splot_sweights_KKK_magdown_w43_45.pdf
+    sweights: ./RESULTS_KKK/SPLOT/splot_sweights_KKK.pdf
+    w_nlt: ./RESULTS_KKK/SPLOT/splot_w_nLT_KKK.pdf
+    sdp: ./RESULTS_KKK/SPLOT/splot_SDP_reweighter_KKK.pdf
+    closure_roc: ./RESULTS_KKK/SPLOT/splot_closure_ROC_KKK.pdf
+    weights: ./RESULTS_KKK/SPLOT/splot_weights_KKK.pdf
+    optuna: ./RESULTS_KKK/SPLOT/splot_optuna_KKK.pdf
+    validation:
+    - ./RESULTS_KKK/SPLOT/validation/splot_validation_KKK_mva_1.pdf
+    - ./RESULTS_KKK/SPLOT/validation/splot_validation_KKK_mva_2.pdf
+    - ./RESULTS_KKK/SPLOT/validation/splot_validation_KKK_mva_3.pdf
+    - ./RESULTS_KKK/SPLOT/validation/splot_validation_KKK_kinematics_1.pdf
+    - ./RESULTS_KKK/SPLOT/validation/splot_validation_KKK_dalitz_1.pdf
+    - ./RESULTS_KKK/SPLOT/validation/splot_validation_KKK_daughters_1.pdf
+candidates:
+  data_fit: 2577022
+  data_in_blocks: 2577022
+  mc_fit: 279284
+  mc_in_blocks: 279284
+  mc_test: 84210
+  data_test: 772987
+peaks:
+- source: KPIPI
+  file: /courses/analises/Jorge_data/CROSSFEED/final/KPIPI_KKK.root
+  n: 4827
+  values:
+    mu: 5386.355331563601
+    sigma1: 42.18581027745712
+    alpha1: 2.5152357887250365
+    n1: 0.500008546859578
+    sigma2: 22.36828028950489
+    alpha2: -0.6800002309557599
+    n2: 11.050582387189447
+    f: 0.1191945793621153
+  valid: true
+blocks:
+  magup_w22_25:
+    signal_mc:
+      values:
+        m0: 5279.058747912054
+        sigG: 17.77053355931315
+        sig1: 14.543917906528247
+        sig2: 13.178423281019752
+        a1: 1.3472631052987833
+        n1: 5.672259681418375
+        a2: -1.5372386548216403
+        n2: 4.5749479465927525
+        fG: 0.3634070482324955
+        fCB: 0.4927843873917228
+      errors:
+        m0: 0.09713905379658172
+        sigG: 0.6525613293303003
+        sig1: 1.0820888431250726
+        sig2: 0.5534934685516699
+        a1: 0.18331027521370324
+        n1: 2.4773346798386484
+        a2: 0.1975257025697128
+        n2: 0.8906430144815236
+        fG: 0.07657547548289281
+        fCB: 0.12927124981376517
+      valid: true
+      at_limit: []
+      n: 47350
+      n_eff: 47350.0
+      weighted: false
+      chi2_ndf: 1.2357251153116449
+      sigma_eff_mev: 15.401096050641991
+      range_mev:
+      - 5180.0
+      - 5500.0
+    data_fit:
+      kind: single
+      valid: true
+      edm: 7.917377380355739e-05
+      at_limit:
+      - peak_shift
+      chi2: 86.89678466282298
+      ndf: 88
+      chi2_ndf: 0.9874634620775339
+      range_mev:
+      - 5180.0
+      - 5500.0
+      species:
+      - sig
+      - comb
+      - xf_KPIPI
+      comb: exp
+      per_charge: []
+      shape:
+        mu:
+          value: 5280.046057175244
+          error: 0.0472425029643091
+        scale:
+          value: 1.3257263270570974
+          error: 0.02233329176208443
+        a1:
+          value: 1.3476094377275083
+          error: 0.059009832658835415
+        a2:
+          value: -1.4266417858495937
+          error: 0.05590211180513682
+        sig1:
+          value: 11.874153081529448
+          error: 0.32618041669857245
+        sig2:
+          value: 11.518080430521518
+          error: 0.26935854297423845
+        slope:
+          value: -0.00476658340744987
+          error: 0.00022534360853845728
+        peak_shift:
+          value: 3.7389524063955945e-05
+          error: 2.5497108265680506
+        peak_scale:
+          value: 1.640926195966391
+          error: 0.19082848608731684
+      sigma_eff_mev: 18.83410078441648
+      window_mev:
+      - 5242.377855606411
+      - 5317.714258744077
+      window_nsigma: 2.0
+      yields:
+        all:
+          sig:
+            value: 320341.9835332443
+            error: 779.7016447327915
+          comb:
+            value: 58342.54507622542
+            error: 1707.672563026401
+          xf_KPIPI:
+            value: 8942.740570449934
+            error: 1422.072552131127
+      window_yields:
+        all:
+          sig: 296913.6566204891
+          comb: 16709.704359102027
+          xf_KPIPI: 372.08142559973123
+    species:
+    - sig
+    - comb
+    - xf_KPIPI
+    yields:
+      sig: 320342.3575158356
+      comb: 58342.439434481064
+      xf_KPIPI: 8942.518796844952
+    errors:
+      sig: 620.4766082800343
+      comb: 472.35639847225684
+      xf_KPIPI: 242.03574441296405
+    sweights_checks:
+      max_rel_dev_sum_w: 4.440892098500626e-15
+      max_dev_sum_species: 1.0490773427740407e-05
+    sw_sig:
+      negative_fraction: 0.09583673006077992
+      sum: 320342.3575158351
+      n_eff: 266540.76046957925
+  magup_w37_43:
+    signal_mc:
+      values:
+        m0: 5279.184034068121
+        sigG: 18.29340615321342
+        sig1: 14.671921623037857
+        sig2: 13.295000523798297
+        a1: 1.3091930010636936
+        n1: 5.823881877806962
+        a2: -1.754570893409699
+        n2: 3.9859630819012812
+        fG: 0.3260052481911055
+        fCB: 0.37623699549123957
+      errors:
+        m0: 0.07352143352318308
+        sigG: 0.7810003443479623
+        sig1: 1.125916799636796
+        sig2: 0.3617476655199203
+        a1: 0.3226111107538743
+        n1: 3.4643819153339
+        a2: 0.14352983630119487
+        n2: 0.5201874990801636
+        fG: 0.06642319151936468
+        fCB: 0.14428550603090867
+      valid: true
+      at_limit: []
+      n: 93812
+      n_eff: 93812.0
+      weighted: false
+      chi2_ndf: 0.751378169749073
+      sigma_eff_mev: 15.427104087240002
+      range_mev:
+      - 5180.0
+      - 5500.0
+    data_fit:
+      kind: single
+      valid: true
+      edm: 5.982528664042113e-05
+      at_limit: []
+      chi2: 108.14500286764908
+      ndf: 88
+      chi2_ndf: 1.228920487132376
+      range_mev:
+      - 5180.0
+      - 5500.0
+      species:
+      - sig
+      - comb
+      - xf_KPIPI
+      comb: exp
+      per_charge: []
+      shape:
+        mu:
+          value: 5279.9116354519765
+          error: 0.03772578885536859
+        scale:
+          value: 1.0570575506533217
+          error: 0.016374554070856417
+        a1:
+          value: 0.8743866504882982
+          error: 0.02455866671529322
+        a2:
+          value: -1.2233140633172879
+          error: 0.016316479022196573
+        sig1:
+          value: 16.297208964239466
+          error: 0.4846655539766447
+        sig2:
+          value: 15.097006126125994
+          error: 0.32299017219386705
+        slope:
+          value: -0.0037829535265274813
+          error: 0.00010078274107023144
+        peak_shift:
+          value: 13.401150812229766
+          error: 1.0061437922072427
+        peak_scale:
+          value: 0.9958386048578489
+          error: 0.06589342345863419
+      sigma_eff_mev: 17.44204731572829
+      window_mev:
+      - 5245.02754082052
+      - 5314.795730083433
+      window_nsigma: 2.0
+      yields:
+        all:
+          sig:
+            value: 776959.7182727446
+            error: 2184.0423871463863
+          comb:
+            value: 131301.03414919187
+            error: 2359.5364585937277
+          xf_KPIPI:
+            value: 11213.39419296635
+            error: 839.3728050946766
+      window_yields:
+        all:
+          sig: 697908.5647591928
+          comb: 33927.69722309626
+          xf_KPIPI: 35.82234092501361
+    species:
+    - sig
+    - comb
+    - xf_KPIPI
+    yields:
+      sig: 776959.7182727446
+      comb: 131301.03414919187
+      xf_KPIPI: 11213.39419296635
+    errors:
+      sig: 976.8737044089357
+      comb: 695.5730968247517
+      xf_KPIPI: 287.4247420783222
+    sweights_checks:
+      max_rel_dev_sum_w: 2.1094237467877974e-14
+      max_dev_sum_species: 3.844907700201183e-05
+    sw_sig:
+      negative_fraction: 0.1050209141313403
+      sum: 776959.7182727426
+      n_eff: 632519.4623645649
+  magdown_w21:
+    signal_mc:
+      values:
+        m0: 5279.329165115011
+        sigG: 17.544370134279287
+        sig1: 13.513560521599251
+        sig2: 11.95900258971586
+        a1: 1.5510989480182455
+        n1: 3.5277381230414258
+        a2: -1.2392689396373489
+        n2: 3.9725615342354352
+        fG: 0.49230084834123883
+        fCB: 0.6301912852366267
+      errors:
+        m0: 0.21374478490588444
+        sigG: 1.233262853939065
+        sig1: 1.5184517242028273
+        sig2: 1.4332000195259829
+        a1: 0.6191008501489472
+        n1: 2.5209405960244844
+        a2: 0.2533622937891435
+        n2: 1.115318534258492
+        fG: 0.14897220134414887
+        fCB: 0.24687411134321469
+      valid: true
+      at_limit: []
+      n: 13821
+      n_eff: 13821.0
+      weighted: false
+      chi2_ndf: 1.3076753030369968
+      sigma_eff_mev: 15.388699749125403
+      range_mev:
+      - 5180.0
+      - 5500.0
+    data_fit:
+      kind: single
+      valid: true
+      edm: 0.00032544108882674174
+      at_limit: []
+      chi2: 97.12990448876475
+      ndf: 88
+      chi2_ndf: 1.103748914645054
+      range_mev:
+      - 5180.0
+      - 5500.0
+      species:
+      - sig
+      - comb
+      - xf_KPIPI
+      comb: exp
+      per_charge: []
+      shape:
+        mu:
+          value: 5279.393115864728
+          error: 0.17382975967075254
+        scale:
+          value: 1.1415767713511051
+          error: 0.03226757937078817
+        a1:
+          value: 0.9959645657990917
+          error: 0.07760026624452565
+        a2:
+          value: -0.6824424184910799
+          error: 0.08834676197745156
+        sig1:
+          value: 13.351499270979856
+          error: 0.7882923266570003
+        sig2:
+          value: 11.643190737515493
+          error: 0.750635852439606
+        slope:
+          value: -0.00414715271602034
+          error: 0.0003302010847953706
+        peak_shift:
+          value: 9.648669091288298
+          error: 4.018099418883377
+        peak_scale:
+          value: 1.0662631377239349
+          error: 0.2510043157486953
+      sigma_eff_mev: 17.463498943215786
+      window_mev:
+      - 5244.466117978297
+      - 5314.32011375116
+      window_nsigma: 2.0
+      yields:
+        all:
+          sig:
+            value: 75594.22624120479
+            error: 732.5252934973832
+          comb:
+            value: 12192.984782602027
+            error: 644.9723579819229
+          xf_KPIPI:
+            value: 1085.1566905869217
+            error: 336.472939063292
+      window_yields:
+        all:
+          sig: 67090.33207550104
+          comb: 3194.5728740971326
+          xf_KPIPI: 5.088352523269156
+    species:
+    - sig
+    - comb
+    - xf_KPIPI
+    yields:
+      sig: 75593.78490516436
+      comb: 12192.41838101053
+      xf_KPIPI: 1085.0042179075247
+    errors:
+      sig: 307.0819559247466
+      comb: 221.0529446640512
+      xf_KPIPI: 92.90578221145967
+    sweights_checks:
+      max_rel_dev_sum_w: 5.329070518200751e-15
+      max_dev_sum_species: 7.747083625320172e-05
+    sw_sig:
+      negative_fraction: 0.10309324751606261
+      sum: 75593.78490516439
+      n_eff: 60593.09615373115
+  magdown_w28_36:
+    signal_mc:
+      values:
+        m0: 5279.161919284563
+        sigG: 18.54358436562803
+        sig1: 14.410254027293714
+        sig2: 14.305978186215164
+        a1: 1.6747618667041166
+        n1: 4.424477406285661
+        a2: -1.5160861474981908
+        n2: 4.818503246716222
+        fG: 0.21163045761513022
+        fCB: 0.6426699688463259
+      errors:
+        m0: 0.06127756206706181
+        sigG: 1.5795924474542087
+        sig1: 0.42150628805142
+        sig2: 0.5547208603849141
+        a1: 0.10785582781886627
+        n1: 0.6102573843944981
+        a2: 0.15247509197216103
+        n2: 0.629898034317355
+        fG: 0.10618438947867037
+        fCB: 0.07205523730527791
+      valid: false
+      at_limit: []
+      n: 97612
+      n_eff: 97612.0
+      weighted: false
+      chi2_ndf: 1.2061494340419583
+      sigma_eff_mev: 15.350500510072319
+      range_mev:
+      - 5180.0
+      - 5500.0
+    data_fit:
+      kind: single
+      valid: true
+      edm: 7.642907423951452e-05
+      at_limit: []
+      chi2: 83.36950957768923
+      ndf: 88
+      chi2_ndf: 0.9473807906555595
+      range_mev:
+      - 5180.0
+      - 5500.0
+      species:
+      - sig
+      - comb
+      - xf_KPIPI
+      comb: exp
+      per_charge: []
+      shape:
+        mu:
+          value: 5279.497249296904
+          error: 0.03386831847956273
+        scale:
+          value: 1.2191405453575335
+          error: 0.027561951327727208
+        a1:
+          value: 1.328399196154147
+          error: 0.030313349670163192
+        a2:
+          value: -1.045470662565654
+          error: 0.02768318206044562
+        sig1:
+          value: 13.24560748743171
+          error: 0.3334872004167355
+        sig2:
+          value: 14.238245652762037
+          error: 0.3961880561451405
+        slope:
+          value: -0.004207622534868785
+          error: 9.009127884130773e-05
+        peak_shift:
+          value: 10.812487860530704
+          error: 1.228499469659698
+        peak_scale:
+          value: 0.9613246586591533
+          error: 0.07675796513003957
+      sigma_eff_mev: 18.03232126044245
+      window_mev:
+      - 5243.4326067760185
+      - 5315.561891817789
+      window_nsigma: 2.0
+      yields:
+        all:
+          sig:
+            value: 803486.1946788427
+            error: 1862.021995803574
+          comb:
+            value: 137734.2030690541
+            error: 1760.634818525301
+          xf_KPIPI:
+            value: 9679.855196010058
+            error: 933.6382304690205
+      window_yields:
+        all:
+          sig: 726409.3127359981
+          comb: 37316.83283931081
+          xf_KPIPI: 32.236939701034785
+    species:
+    - sig
+    - comb
+    - xf_KPIPI
+    yields:
+      sig: 803486.4176413203
+      comb: 137734.01228986806
+      xf_KPIPI: 9679.646306788598
+    errors:
+      sig: 991.3933385322453
+      comb: 693.0097416836797
+      xf_KPIPI: 278.21231175273624
+    sweights_checks:
+      max_rel_dev_sum_w: 2.4868995751603507e-14
+      max_dev_sum_species: 3.593408903723727e-05
+    sw_sig:
+      negative_fraction: 0.10048259492838897
+      sum: 803486.4176413234
+      n_eff: 656789.972296177
+  magdown_w43_45:
+    signal_mc:
+      values:
+        m0: 5279.301550373474
+        sigG: 16.96302656047755
+        sig1: 12.465902629086663
+        sig2: 12.760419557394416
+        a1: 0.7932734247051618
+        n1: 6.23510189797959
+        a2: -1.5651762004560643
+        n2: 4.656460700656097
+        fG: 0.5595725394638378
+        fCB: 0.26231833213231287
+      errors:
+        m0: 0.20679520875455637
+        sigG: 0.4494743930983294
+        sig1: 3.206378486619956
+        sig2: 0.7808033197322946
+        a1: 0.3261303857081362
+        n1: 7.4125946524144375
+        a2: 0.19827794029927037
+        n2: 1.1338962672813535
+        fG: 0.0720155692396382
+        fCB: 0.1632218007940064
+      valid: true
+      at_limit: []
+      n: 26689
+      n_eff: 26689.0
+      weighted: false
+      chi2_ndf: 0.8829494705922335
+      sigma_eff_mev: 15.227261547484675
+      range_mev:
+      - 5180.0
+      - 5500.0
+    data_fit:
+      kind: single
+      valid: false
+      edm: 0.0015433815677188684
+      at_limit:
+      - peak_shift
+      chi2: 102.93174220931101
+      ndf: 88
+      chi2_ndf: 1.1696788887421705
+      range_mev:
+      - 5180.0
+      - 5500.0
+      species:
+      - sig
+      - comb
+      - xf_KPIPI
+      comb: exp
+      per_charge: []
+      shape:
+        mu:
+          value: 5279.648962500065
+          error: 0.12022021097436664
+        scale:
+          value: 1.1878448138988575
+          error: 0.01374351435773613
+        a1:
+          value: 0.25266345312741195
+          error: 0.0628513993709124
+        a2:
+          value: -1.2242715386872576
+          error: 0.07890256623076286
+        sig1:
+          value: 11.131267393328171
+          error: 0.9645410783994368
+        sig2:
+          value: 12.021905962862496
+          error: 0.31090220722936834
+        slope:
+          value: -0.004803955698783702
+          error: 0.0008176519313552143
+        peak_shift:
+          value: 5.0450418796120456e-05
+          error: 3.7256730952556483
+        peak_scale:
+          value: 2.3142109187421185
+          error: 0.3258310402236274
+      sigma_eff_mev: 17.709834327950084
+      window_mev:
+      - 5244.229293844165
+      - 5315.068631155965
+      window_nsigma: 2.0
+      yields:
+        all:
+          sig:
+            value: 196764.74698103985
+            error: 1800.8041969223123
+          comb:
+            value: 22795.9710267029
+            error: 3702.476372247298
+          xf_KPIPI:
+            value: 10591.334403304389
+            error: 2832.5801231180194
+      window_yields:
+        all:
+          sig: 176120.1760563868
+          comb: 6152.2946447955
+          xf_KPIPI: 952.9865977095767
+    species:
+    - sig
+    - comb
+    - xf_KPIPI
+    yields:
+      sig: 196762.93884232268
+      comb: 22794.393204861255
+      xf_KPIPI: 10590.964257660662
+    errors:
+      sig: 495.03100776199426
+      comb: 389.86231760761075
+      xf_KPIPI: 220.29870257904804
+    sweights_checks:
+      max_rel_dev_sum_w: 6.661338147750939e-16
+      max_dev_sum_species: 4.6119977614500485e-05
+    sw_sig:
+      negative_fraction: 0.1119062516293863
+      sum: 196762.9388423226
+      n_eff: 157978.79832018
+n_sig:
+  magup_w22_25: 320342.3575158356
+  magup_w37_43: 776959.7182727446
+  magdown_w21: 75593.78490516436
+  magdown_w28_36: 803486.4176413203
+  magdown_w43_45: 196762.93884232268
+table:
+  auc_test_uncorrected:
+  - 0.8099882505260261
+  - 0.0010125736101187029
+  auc_test_nlt:
+  - 0.8094408952263586
+  - 0.0010511387618665786
+  auc_test_new:
+  - 0.5363788587901086
+  - 0.002894477358843076
+  nLongTracks_chi2_ndf:
+  - 34.357245678515376
+  - 8.745517223213872
+  - 1.93247632849901
+  n_eff_w_mc:
+  - 56146.04170643301
+  - 279284
+  goal_auc_le_0.53: false
+correction:
+  method: w_PID = w_nLT (histograma, quantis) x GBReweighter por bloco, alvo = dado
+    sWeighted
+  train_vars:
+  - nLongTracks
+  - B_P
+  - B_PT
+  - B_ETA
+  - B_DELTAR_05_CC_CONE_ASYM_PT
+  - B_SUM_IPCHI2_OWNPV
+  - B_IPCHI2_OWNPV
+  - B_VCHI2DOF
+  - B_MAXDOCA
+  - LOG_FDCHI2
+  - LOG_MIN_IPCHI2
+  - MAX_GHOST
+  - LOG_1M_DIRA
+  - DP_SLOW
+  - DP_SHIGH
+  - SQDP_M
+  - SQDP_TH
+  optuna_chi2_only_vars:
+  - p1_P
+  - p1_PT
+  - p1_ETA
+  - p2_P
+  - p2_PT
+  - p2_ETA
+  - p3_P
+  - p3_PT
+  - p3_ETA
+  params:
+    max_depth: 6
+    n_estimators: 408
+    learning_rate: 0.043503
+    min_samples_leaf: 596
+    loss_regularization: 6.284618
+    subsample: 0.934451
+  params_source: optuna (31 trials, splot_KKK_d04675629e)
+  optuna:
+    best:
+      params:
+        max_depth: 6
+        n_estimators: 408
+        learning_rate: 0.043503
+        min_samples_leaf: 596
+        loss_regularization: 6.284618
+        subsample: 0.934451
+      value: 2.549141316565227
+      chi2_ndf_folds:
+      - 1.6614761780288592
+      - 1.8039456734615593
+      neff_fraction: 0.20460817162738593
+      at_cap_fraction: 0.004207712489480719
+      trial: 18
+    second:
+      params:
+        max_depth: 6
+        n_estimators: 403
+        learning_rate: 0.048674
+        min_samples_leaf: 626
+        loss_regularization: 4.532935
+        subsample: 0.946276
+      value: 2.559017386793201
+      chi2_ndf_folds:
+      - 1.6380111293201023
+      - 1.840977505930937
+      neff_fraction: 0.20140941649427344
+      at_cap_fraction: 0.0041864971323909
+      trial: 21
+    n_trials: 31
+    study: splot_KKK_d04675629e
+    storage: sqlite:////home/jovyan/WORK_JORGE/btohhh-run-3-analysis/Analysis/study_selections/FINAL/RESULTS_KKK/SPLOT/optuna/optuna_KKK.sqlite
+    vars:
+    - nLongTracks
+    - B_P
+    - B_PT
+    - B_ETA
+    - B_DELTAR_05_CC_CONE_ASYM_PT
+    - B_SUM_IPCHI2_OWNPV
+    - B_IPCHI2_OWNPV
+    - B_VCHI2DOF
+    - B_MAXDOCA
+    - LOG_FDCHI2
+    - LOG_MIN_IPCHI2
+    - MAX_GHOST
+    - LOG_1M_DIRA
+    - DP_SLOW
+    - DP_SHIGH
+    - SQDP_M
+    - SQDP_TH
+    n_trials_done: 31
+  n_folds: 2
+  w_max: 20.0
+  test_fraction: 0.3
+  negative_sweights:
+    hep_ml_version: 0.8.0
+    signed_in_tree_building: true
+    leaf_sum_clipped_at_zero: true
+    text: 'o sWeight negativo entra COM SINAL: na construcao das arvores o evento
+      empurra para o lado oposto (signs = (2y-1) sign(w)) e nas folhas as somas de
+      peso do alvo e do MC usam o sinal; so a soma de uma folha que fica negativa
+      e levada a 0 (w_target.clip(0)) antes do log((w_alvo + reg)/(w_MC + reg))'
+  closure_classifier:
+    max_depth: 5
+    max_iter: 300
+    learning_rate: 0.1
+    min_samples_leaf: 100
+  weights:
+    total:
+      n: 279284
+      n_eff: 56146.04170643301
+      at_w_max_fraction: 0.005145300124604345
+      at_log_limit_fraction: 0.0039064178399049
+    per_block:
+      magup_w22_25:
+        n: 47350
+        n_eff: 9388.181955390864
+        at_w_max_fraction: 0.005448785638859557
+        at_log_limit_fraction: 0.0041393875395987325
+      magup_w37_43:
+        n: 93812
+        n_eff: 19707.06750216884
+        at_w_max_fraction: 0.00446637956764593
+        at_log_limit_fraction: 0.0029527139385153284
+      magdown_w21:
+        n: 13821
+        n_eff: 2424.7993317296723
+        at_w_max_fraction: 0.008175964112582302
+        at_log_limit_fraction: 0.00824831777729542
+      magdown_w28_36:
+        n: 97612
+        n_eff: 20639.50775100739
+        at_w_max_fraction: 0.004292505019874606
+        at_log_limit_fraction: 0.0029914354792443553
+      magdown_w43_45:
+        n: 26689
+        n_eff: 4343.528571953138
+        at_w_max_fraction: 0.008542845367005133
+        at_log_limit_fraction: 0.007943347446513545
+  w_acc: = w_nLT (sem correcao de aceitancia por enquanto)
+  pid: nenhuma variavel de PID no treino nem no MVA (conferido); PIDCalib pendente
+closure:
+  vars:
+  - nLongTracks
+  - B_P
+  - B_PT
+  - B_ETA
+  - B_DELTAR_05_CC_CONE_ASYM_PT
+  - B_SUM_IPCHI2_OWNPV
+  - B_IPCHI2_OWNPV
+  - B_VCHI2DOF
+  - B_MAXDOCA
+  - LOG_FDCHI2
+  - LOG_MIN_IPCHI2
+  - MAX_GHOST
+  - LOG_1M_DIRA
+  - DP_SLOW
+  - DP_SHIGH
+  - SQDP_M
+  - SQDP_TH
+  test:
+    uncorrected:
+      auc: 0.8099882505260261
+      auc_err: 0.0010125736101187029
+      auc_clipped_sweights: 0.8056017430160476
+      per_block:
+        magdown_w21:
+          auc: 0.8087664133726231
+          auc_err: 0.003996976018851478
+          n_mc: 4280
+          n_data: 6776
+        magup_w22_25:
+          auc: 0.8052647359522548
+          auc_err: 0.0021481223063662095
+          n_mc: 14135
+          n_data: 29860
+        magdown_w28_36:
+          auc: 0.8096085955639127
+          auc_err: 0.0015058207584907717
+          n_mc: 29619
+          n_data: 73962
+        magup_w37_43:
+          auc: 0.8108480435460759
+          auc_err: 0.0016321656518134612
+          n_mc: 28138
+          n_data: 71358
+        magdown_w43_45:
+          auc: 0.816301586093795
+          auc_err: 0.002398395057786572
+          n_mc: 8038
+          n_data: 18044
+      importance: null
+    w_nlt:
+      auc: 0.8094408952263586
+      auc_err: 0.0010511387618665786
+      auc_clipped_sweights: 0.8048750640033059
+      per_block:
+        magdown_w21:
+          auc: 0.8068170455940239
+          auc_err: 0.004038961285370151
+          n_mc: 4280
+          n_data: 6776
+        magup_w22_25:
+          auc: 0.8047510867538089
+          auc_err: 0.0020727940332345932
+          n_mc: 14135
+          n_data: 29860
+        magdown_w28_36:
+          auc: 0.8093244721071114
+          auc_err: 0.0015100281387874677
+          n_mc: 29619
+          n_data: 73962
+        magup_w37_43:
+          auc: 0.8101052961222458
+          auc_err: 0.0016325854945426481
+          n_mc: 28138
+          n_data: 71358
+        magdown_w43_45:
+          auc: 0.815971807932779
+          auc_err: 0.0025012955735634022
+          n_mc: 8038
+          n_data: 18044
+      importance: null
+    new:
+      auc: 0.5363788587901086
+      auc_err: 0.002894477358843076
+      auc_clipped_sweights: 0.5526170488128219
+      per_block:
+        magdown_w21:
+          auc: 0.5676128147750161
+          auc_err: 0.012103574785984856
+          n_mc: 4280
+          n_data: 6776
+        magup_w22_25:
+          auc: 0.5439327924088443
+          auc_err: 0.007948205539130244
+          n_mc: 14135
+          n_data: 29860
+        magdown_w28_36:
+          auc: 0.5291235799980475
+          auc_err: 0.004999428635447809
+          n_mc: 29619
+          n_data: 73962
+        magup_w37_43:
+          auc: 0.5306236414599731
+          auc_err: 0.005652224795068907
+          n_mc: 28138
+          n_data: 71358
+        magdown_w43_45:
+          auc: 0.563811009817243
+          auc_err: 0.009382390638224644
+          n_mc: 8038
+          n_data: 18044
+      importance:
+        DP_SLOW: 0.03225482151131365
+        SQDP_TH: 0.009472856511268779
+        DP_SHIGH: 0.005138572349840664
+        SQDP_M: 0.0037911105101274822
+        B_PT: 0.0021381594241531854
+        LOG_1M_DIRA: 0.0019331398484547235
+        nLongTracks: 0.0009676340081212764
+        B_IPCHI2_OWNPV: 0.0007240974228520658
+        B_DELTAR_05_CC_CONE_ASYM_PT: 0.0005244401661105291
+        LOG_MIN_IPCHI2: 0.00035405045835312787
+        LOG_FDCHI2: 1.2840054961216207e-05
+        B_SUM_IPCHI2_OWNPV: -2.2677729655307122e-05
+        B_MAXDOCA: -0.0005271787793624805
+        B_P: -0.0007308220775524288
+        B_VCHI2DOF: -0.0008834187892950429
+        B_ETA: -0.0009388346543779402
+        MAX_GHOST: -0.0012667328009183243
+chi2_sdp:
+  before: 283.00023646788435
+  after: 6.692870139416489
+chi2_ndf_data_vs_mc:
+  B_DELTAR_05_CC_CONE_ASYM_PT:
+    uncorrected: 172.03596612183506
+    w_nlt: 135.68662180425292
+    w_mc: 2.1332603745720338
+  B_SUM_IPCHI2_OWNPV:
+    uncorrected: 7.2879020872007665
+    w_nlt: 7.200216835494657
+    w_mc: 1.0371488252682801
+  B_IPCHI2_OWNPV:
+    uncorrected: 9.74958717899865
+    w_nlt: 9.675763725121957
+    w_mc: 0.6188882789403837
+  B_VCHI2DOF:
+    uncorrected: 3.7252342264417164
+    w_nlt: 3.724066857025589
+    w_mc: 0.6179276429564652
+  B_MAXDOCA:
+    uncorrected: 43.58786753523999
+    w_nlt: 44.30098337022527
+    w_mc: 0.711850679582931
+  LOG_FDCHI2:
+    uncorrected: 25.446713701368093
+    w_nlt: 26.191142441681283
+    w_mc: 0.9876816406320312
+  B_ETA:
+    uncorrected: 29.164174130047886
+    w_nlt: 29.122891013810623
+    w_mc: 1.713753699071373
+  B_PT:
+    uncorrected: 268.6336885336858
+    w_nlt: 271.97052206791733
+    w_mc: 1.0387343360069015
+  LOG_MIN_IPCHI2:
+    uncorrected: 55.24888887791092
+    w_nlt: 55.228100128927395
+    w_mc: 0.9054962115300106
+  MAX_GHOST:
+    uncorrected: 39.26926307021282
+    w_nlt: 38.29734773799234
+    w_mc: 1.433401658331681
+  LOG_1M_DIRA:
+    uncorrected: 177.57025527968423
+    w_nlt: 182.83174124933183
+    w_mc: 0.9774575390288677
+  nLongTracks:
+    uncorrected: 34.357245678515376
+    w_nlt: 8.745517223213872
+    w_mc: 1.93247632849901
+  B_P:
+    uncorrected: 142.53561218411073
+    w_nlt: 144.1462380653135
+    w_mc: 1.3378186121670665
+  DP_SLOW:
+    uncorrected: 3084.7172973630963
+    w_nlt: 3073.3010170328994
+    w_mc: 19.569419323373165
+  DP_SHIGH:
+    uncorrected: 1579.2095804150717
+    w_nlt: 1572.2856777440084
+    w_mc: 8.316881547902176
+  SQDP_M:
+    uncorrected: 4511.848648214121
+    w_nlt: 4490.00045887673
+    w_mc: 8.65819595384341
+  SQDP_TH:
+    uncorrected: 1056.1797453486924
+    w_nlt: 1052.9836806686264
+    w_mc: 9.957488286577222
+  p1_P:
+    uncorrected: 57.82784691483391
+    w_nlt: 57.725362724624176
+    w_mc: 1.7432218874530223
+  p1_PT:
+    uncorrected: 51.58445129465396
+    w_nlt: 51.53530589952343
+    w_mc: 1.329631837498793
+  p1_ETA:
+    uncorrected: 44.34442589589041
+    w_nlt: 44.085435902149534
+    w_mc: 5.673274422034615
+  p2_P:
+    uncorrected: 23.97802353892303
+    w_nlt: 24.512420212347646
+    w_mc: 1.9045383908532039
+  p2_PT:
+    uncorrected: 33.662257433599876
+    w_nlt: 33.70665274051802
+    w_mc: 1.8111988922775457
+  p2_ETA:
+    uncorrected: 37.48086432976085
+    w_nlt: 37.892070577052664
+    w_mc: 6.4025793715669606
+  p3_P:
+    uncorrected: 236.70113806742918
+    w_nlt: 237.29953437938428
+    w_mc: 1.8907981486329186
+  p3_PT:
+    uncorrected: 315.6859789882025
+    w_nlt: 315.6385891300396
+    w_mc: 2.5761754595618673
+  p3_ETA:
+    uncorrected: 41.13219243718971
+    w_nlt: 40.62983311235617
+    w_mc: 2.1543759437357015
+n_eff:
+  uncorrected: 276496.0804357454
+  w_nlt: 275119.88992020435
+  w_mc: 56146.04170643301
+time_s: 4199.9132742881775

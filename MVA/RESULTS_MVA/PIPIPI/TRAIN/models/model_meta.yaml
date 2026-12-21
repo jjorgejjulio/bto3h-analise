@@ -1,0 +1,154 @@
+channel: PIPIPI
+features:
+- B_DELTAR_05_CC_CONE_ASYM_PT
+- B_SUM_IPCHI2_OWNPV
+- B_IPCHI2_OWNPV
+- B_VCHI2DOF
+- B_MAXDOCA
+- LOG_FDCHI2
+- B_ETA
+- B_PT
+- LOG_MIN_IPCHI2
+- MAX_GHOST
+- LOG_1M_DIRA
+kfold: 5
+fold_branch: EVENTNUMBER
+classifier: ugb
+models:
+- fold0.pkl
+- fold1.pkl
+- fold2.pkl
+- fold3.pkl
+- fold4.pkl
+n_trees:
+- 1600
+- 1600
+- 1600
+- 1600
+- 1600
+n_trees_max:
+- 1600
+- 1600
+- 1600
+- 1600
+- 1600
+plateau:
+- false
+- false
+- false
+- false
+- false
+early_stopping: &id001
+  rounds: 100
+  tol: 0.0
+auc_test_per_fold:
+- 0.9581183715156714
+- 0.9579580644617384
+- 0.9574572696616331
+- 0.9592174848996852
+- 0.9584651042776692
+auc_test: 0.9582203918411961
+n_signal: 152544
+n_background: 272558
+signal_weights: splot
+mc_weights_files:
+- /courses/analises/Jorge_data/PIPIPI/SPLOT/mc_weights_PIPIPI__magdown_w21.root
+- /courses/analises/Jorge_data/PIPIPI/SPLOT/mc_weights_PIPIPI__magup_w22_25.root
+- /courses/analises/Jorge_data/PIPIPI/SPLOT/mc_weights_PIPIPI__magdown_w28_36.root
+- /courses/analises/Jorge_data/PIPIPI/SPLOT/mc_weights_PIPIPI__magup_w37_43.root
+- /courses/analises/Jorge_data/PIPIPI/SPLOT/mc_weights_PIPIPI__magdown_w43_45.root
+train_weight_cap: 0.8
+signal_n_eff: 26740.868630314893
+ugb:
+  n_estimators: 800
+  max_estimators: 1600
+  early_stopping: *id001
+  max_depth: 3
+  learning_rate: 0.05
+  subsample: 0.5
+  min_samples_leaf: 3000
+  flatness: 10.0
+  flatness_bins: 8
+  max_per_class: 100000
+xgboost: null
+background:
+  min_mev: 5500
+  reflection_veto_mev: 60
+overtraining_ks:
+  signal:
+    statistic: 0.005740019253147266
+    p_value: 0.5106024514905609
+  sideband:
+    statistic: 0.0023849213745331665
+    p_value: 0.2677940508965033
+roc:
+  auc_test: 0.9582203918411961
+  auc_train: 0.9604640047797293
+importance_gain:
+  LOG_FDCHI2: 0.1991428030358278
+  B_SUM_IPCHI2_OWNPV: 0.15599902213488337
+  B_PT: 0.10445629484194834
+  LOG_MIN_IPCHI2: 0.09837233194712872
+  B_DELTAR_05_CC_CONE_ASYM_PT: 0.09011994294000282
+  B_ETA: 0.06952179212719367
+  B_MAXDOCA: 0.0634529564236099
+  MAX_GHOST: 0.0625184202410785
+  B_VCHI2DOF: 0.056864853521430524
+  B_IPCHI2_OWNPV: 0.05472904091720514
+  LOG_1M_DIRA: 0.0448225418696913
+shap_mean_abs:
+  LOG_MIN_IPCHI2: 0.4880138242369699
+  LOG_FDCHI2: 0.4446818603015984
+  B_SUM_IPCHI2_OWNPV: 0.4177091280170602
+  B_DELTAR_05_CC_CONE_ASYM_PT: 0.37418685928256606
+  MAX_GHOST: 0.25242576769567143
+  B_VCHI2DOF: 0.2297436676488495
+  B_ETA: 0.2292264272968718
+  B_IPCHI2_OWNPV: 0.19887777629509698
+  B_PT: 0.1796672156765756
+  B_MAXDOCA: 0.1071972415182685
+  LOG_1M_DIRA: 0.07103136398507413
+mass_correlation:
+  B_DELTAR_05_CC_CONE_ASYM_PT:
+    signal: 0.004963656607825777
+    sideband: -0.00927660605161031
+  B_SUM_IPCHI2_OWNPV:
+    signal: -0.012044212911428959
+    sideband: 0.13928227700952717
+  B_IPCHI2_OWNPV:
+    signal: -0.0017956166944274165
+    sideband: -0.1355955537596225
+  B_VCHI2DOF:
+    signal: -0.006409668412671232
+    sideband: -0.025811646274336117
+  B_MAXDOCA:
+    signal: -0.004420654498960891
+    sideband: -0.030068515709219014
+  LOG_FDCHI2:
+    signal: -0.007242297612010192
+    sideband: 0.1795491688941738
+  B_ETA:
+    signal: 0.014918137071583371
+    sideband: 0.05714392237818791
+  B_PT:
+    signal: 0.007933511309592443
+    sideband: -0.0712254830448989
+  LOG_MIN_IPCHI2:
+    signal: -0.002302966149092081
+    sideband: 0.11817601936797094
+  MAX_GHOST:
+    signal: -0.030921213290356086
+    sideband: -0.002489512103953058
+  LOG_1M_DIRA:
+    signal: -0.005651747551320994
+    sideband: -0.16475067498960663
+inputs:
+  data:
+  - /courses/analises/Jorge_data/PIPIPI/VETO/l4_data_PIPIPI__2025r1_magdown.root
+  - /courses/analises/Jorge_data/PIPIPI/VETO/l4_data_PIPIPI__2025r1_magup.root
+  mc:
+  - /courses/analises/Jorge_data/PIPIPI/VETO/l4_mc_PIPIPI__magdown_w21.root
+  - /courses/analises/Jorge_data/PIPIPI/VETO/l4_mc_PIPIPI__magup_w22_25.root
+  - /courses/analises/Jorge_data/PIPIPI/VETO/l4_mc_PIPIPI__magdown_w28_36.root
+  - /courses/analises/Jorge_data/PIPIPI/VETO/l4_mc_PIPIPI__magup_w37_43.root
+  - /courses/analises/Jorge_data/PIPIPI/VETO/l4_mc_PIPIPI__magdown_w43_45.root

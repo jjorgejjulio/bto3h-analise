@@ -1,0 +1,15 @@
+folder_prefix: "base_sel"
+
+VETO_HLT1_TOS_AND:
+  expr: "(B_Hlt1TrackMVADecision_TOS == 1) || (B_Hlt1TwoTrackMVADecision_TOS == 1)"
+  cuts:
+    - ["== 1", true, "RUN3"]
+  range: null
+  log_y: false
+
+VETO_HLT1_OR:
+  expr: "(Hlt1TrackMVADecision == 1) || (Hlt1TwoTrackMVADecision == 1)"
+  cuts:
+    - ["== 1", true, "RUN3"]
+  range: null
+  log_y: false

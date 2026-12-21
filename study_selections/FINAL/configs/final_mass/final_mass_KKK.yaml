@@ -1,0 +1,18 @@
+channel: "KKK"
+results_root: "."
+
+final_mass:
+  mass_range_mev: [5000, 5600]
+  bins: 120
+
+  levels:
+    - {name: "HLT1",        label: "HLT1",          stage: "HLT1"}
+    # DESLIGADO (HLT2): - {name: "HLT2",        label: "HLT2",          stage: "HLT2"}
+    - {name: "loose_sel",   label: "Loose selection", stage: "loose_sel"}
+    - {name: "vertex_kine", label: "Vertex + Kine", stage: "vertex_kinematics"}
+    - {name: "pid_loose",   label: "PID (loose)",   point: "L2"}
+    - {name: "pid_tight",   label: "PID (tight)",   point: "L3"}
+    - {name: "pid_veto",    label: "Veto",          point: "L4"}
+    - {name: "mva",         label: "MVA",
+       data_path: "@data_root/KKK/MVA/FINAL/l5_data_KKK_mvacut*.root",
+       mc_path:   "@data_root/KKK/MVA/FINAL/l5_mc_KKK_mvacut*.root"}

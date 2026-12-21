@@ -1,0 +1,4 @@
+channel: "PIPIPI"
+
+# As massas (3 e 2 corpos, na hipotese do canal e nas das reflexoes/peakings) sao as branches NATIVAS da tupla
+# (utils_selections/masses.py) -- nao ha mais lista de hipoteses para calcular.

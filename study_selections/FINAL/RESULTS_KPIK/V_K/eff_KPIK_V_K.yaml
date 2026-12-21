@@ -1,0 +1,550 @@
+B_ENDVERTEX_CHI2:
+  label: RUN3
+  cut: < 4
+  expression: B_ENDVERTEX_CHI2 < 4
+  eff_mc: 1.0
+  eff_sb: 0.9786466804463599
+  acc_mc: 1.0
+  acc_sb: 0.9786466804463599
+  n_total_mc: 307192
+  n_pass_mc: 307192
+  n_acc_mc: 307192
+  n_total_sb: 11591453
+  n_pass_sb: 11343937
+  n_acc_sb: 11343937
+  n_total_dt: 77217333
+  n_acc_dt: 76142082
+  range:
+  - 0
+  - 15
+  log_y: true
+  xlabel: $B$ vertex $\chi^2$
+  title: B Vertex Quality
+B_MAXDOCA:
+  label: RUN3
+  cut: < 0.15
+  expression: B_MAXDOCA < 0.15
+  eff_mc: 0.9990754967577281
+  eff_sb: 0.97830392790274
+  acc_mc: 0.9990754967577281
+  acc_sb: 0.9592617940132269
+  n_total_mc: 307192
+  n_pass_mc: 306908
+  n_acc_mc: 306908
+  n_total_sb: 11591453
+  n_pass_sb: 11339964
+  n_acc_sb: 11119238
+  n_total_dt: 77217333
+  n_acc_dt: 75569650
+  range:
+  - 0
+  - 0.3
+  log_y: false
+  xlabel: Max DOCA (mm)
+  title: Maximum Distance of Closest Approach
+B_IPCHI2_OWNPV:
+  label: RUN3
+  cut: < 10
+  expression: B_IPCHI2_OWNPV < 10
+  eff_mc: 0.9993391754993619
+  eff_sb: 0.967582493756391
+  acc_mc: 0.9984179275501966
+  acc_sb: 0.9288266104344296
+  n_total_mc: 307192
+  n_pass_mc: 306989
+  n_acc_mc: 306706
+  n_total_sb: 11591453
+  n_pass_sb: 11215687
+  n_acc_sb: 10766450
+  n_total_dt: 77217333
+  n_acc_dt: 73873743
+  range:
+  - 0.5
+  - 19
+  log_y: true
+  xlabel: $B$ IP $\chi^2$ (own PV)
+  title: B Impact Parameter (Own PV)
+B_FDCHI2_OWNPV:
+  label: RUN3
+  cut: '> 500'
+  expression: B_FDCHI2_OWNPV > 500
+  eff_mc: 1.0
+  eff_sb: 0.9997050412920624
+  acc_mc: 0.9984179275501966
+  acc_sb: 0.9286007543661696
+  n_total_mc: 307192
+  n_pass_mc: 307192
+  n_acc_mc: 306706
+  n_total_sb: 11591453
+  n_pass_sb: 11588034
+  n_acc_sb: 10763832
+  n_total_dt: 77217333
+  n_acc_dt: 73868381
+  range:
+  - 500
+  - 5000
+  log_y: true
+  xlabel: $B$ flight-distance $\chi^2$ (own PV)
+  title: B Flight Distance Significance
+B_DIRA_OWNPV:
+  label: RUN3
+  cut: '> 0.99996'
+  expression: B_DIRA_OWNPV > 0.99996
+  eff_mc: 0.992210083595927
+  eff_sb: 0.915874308423629
+  acc_mc: 0.9906638193702961
+  acc_sb: 0.8531155671338183
+  n_total_mc: 307192
+  n_pass_mc: 304799
+  n_acc_mc: 304324
+  n_total_sb: 11591453
+  n_pass_sb: 10616314
+  n_acc_sb: 9888849
+  n_total_dt: 77217333
+  n_acc_dt: 71183188
+  range:
+  - 0.9999
+  - 1.0
+  log_y: true
+  xlabel: ''
+  title: B Direction Angle (DIRA)
+B_SUMIPCHI2_OWNPV:
+  label: RUN3
+  cut: '> 500'
+  expression: B_SUMIPCHI2_OWNPV > 500
+  eff_mc: 0.9999576811896144
+  eff_sb: 0.9977951858149277
+  acc_mc: 0.9906312664392302
+  acc_sb: 0.8515582127624552
+  n_total_mc: 307192
+  n_pass_mc: 307179
+  n_acc_mc: 304314
+  n_total_sb: 11591453
+  n_pass_sb: 11565896
+  n_acc_sb: 9870797
+  n_total_dt: 77217333
+  n_acc_dt: 71122558
+  range:
+  - 490
+  - 1000
+  log_y: true
+  xlabel: Sum of daughters' IP $\chi^2$
+  title: Sum of Daughters' Impact Parameter
+p1_IPCHI2_OWNPV:
+  label: RUN3
+  cut: '> 9'
+  expression: p1_IPCHI2_OWNPV > 9
+  eff_mc: 1.0
+  eff_sb: 0.9918409711017246
+  acc_mc: 0.9906312664392302
+  acc_sb: 0.8461093704128378
+  n_total_mc: 307192
+  n_pass_mc: 307192
+  n_acc_mc: 304314
+  n_total_sb: 11591453
+  n_pass_sb: 11496878
+  n_acc_sb: 9807637
+  n_total_dt: 77217333
+  n_acc_dt: 70993981
+  range:
+  - 0
+  - 100
+  log_y: false
+  xlabel: $p_1$ IP $\chi^2$ (best PV)
+  title: Track 1 Impact Parameter
+p1_TRCHI2DOF:
+  label: RUN3
+  cut: < 3
+  expression: p1_TRCHI2DOF < 3
+  eff_mc: 0.9932973514935285
+  eff_sb: 0.9622222511707549
+  acc_mc: 0.9840360426052762
+  acc_sb: 0.8152920949599675
+  n_total_mc: 307192
+  n_pass_mc: 305133
+  n_acc_mc: 302288
+  n_total_sb: 11591453
+  n_pass_sb: 11153554
+  n_acc_sb: 9450420
+  n_total_dt: 77217333
+  n_acc_dt: 69609493
+  range:
+  - 0.8
+  - 4.3
+  log_y: true
+  xlabel: $p_1$ track fit $\chi^2$/ndf
+  title: Track 1 Fit Quality
+p2_IPCHI2_OWNPV:
+  label: RUN3
+  cut: '> 9'
+  expression: p2_IPCHI2_OWNPV > 9
+  eff_mc: 1.0
+  eff_sb: 0.9928429162418206
+  acc_mc: 0.9840360426052762
+  acc_sb: 0.8107081139870903
+  n_total_mc: 307192
+  n_pass_mc: 307192
+  n_acc_mc: 302288
+  n_total_sb: 11591453
+  n_pass_sb: 11508492
+  n_acc_sb: 9397285
+  n_total_dt: 77217333
+  n_acc_dt: 69513470
+  range:
+  - 0
+  - 100
+  log_y: false
+  xlabel: $p_2$ IP $\chi^2$ (best PV)
+  title: Track 2 Impact Parameter
+p2_TRCHI2DOF:
+  label: RUN3
+  cut: < 3
+  expression: p2_TRCHI2DOF < 3
+  eff_mc: 0.992050574233704
+  eff_sb: 0.9737009674283285
+  acc_mc: 0.9762135732701372
+  acc_sb: 0.7907326199743897
+  n_total_mc: 307192
+  n_pass_mc: 304750
+  n_acc_mc: 299885
+  n_total_sb: 11591453
+  n_pass_sb: 11286609
+  n_acc_sb: 9165740
+  n_total_dt: 77217333
+  n_acc_dt: 68481266
+  range:
+  - 0.8
+  - 4.3
+  log_y: true
+  xlabel: $p_2$ track fit $\chi^2$/ndf
+  title: Track 2 Fit Quality
+p3_IPCHI2_OWNPV:
+  label: RUN3
+  cut: '> 9'
+  expression: p3_IPCHI2_OWNPV > 9
+  eff_mc: 1.0
+  eff_sb: 0.9936988054905628
+  acc_mc: 0.9762135732701372
+  acc_sb: 0.7867360545740038
+  n_total_mc: 307192
+  n_pass_mc: 307192
+  n_acc_mc: 299885
+  n_total_sb: 11591453
+  n_pass_sb: 11518413
+  n_acc_sb: 9119414
+  n_total_dt: 77217333
+  n_acc_dt: 68386435
+  range:
+  - 0
+  - 100
+  log_y: false
+  xlabel: $p_3$ IP $\chi^2$ (best PV)
+  title: Track 3 Impact Parameter
+p3_TRCHI2DOF:
+  label: RUN3
+  cut: < 3
+  expression: p3_TRCHI2DOF < 3
+  eff_mc: 0.9935642855282689
+  eff_sb: 0.9699321560463559
+  acc_mc: 0.9699536446261622
+  acc_sb: 0.7641406129153955
+  n_total_mc: 307192
+  n_pass_mc: 305215
+  n_acc_mc: 297962
+  n_total_sb: 11591453
+  n_pass_sb: 11242923
+  n_acc_sb: 8857500
+  n_total_dt: 77217333
+  n_acc_dt: 67230214
+  range:
+  - 0.8
+  - 4.3
+  log_y: true
+  xlabel: $p_3$ track fit $\chi^2$/ndf
+  title: Track 3 Fit Quality
+B_PT:
+  label: RUN3
+  cut: '> 900'
+  expression: B_PT > 900
+  eff_mc: 0.9988085627229876
+  eff_sb: 0.9614432289032272
+  acc_mc: 0.9688240579181749
+  acc_sb: 0.7357096646986362
+  n_total_mc: 307192
+  n_pass_mc: 306826
+  n_acc_mc: 297615
+  n_total_sb: 11591453
+  n_pass_sb: 11144524
+  n_acc_sb: 8527944
+  n_total_dt: 77217333
+  n_acc_dt: 66691042
+  range:
+  - 100
+  - 10000
+  log_y: true
+  xlabel: $B$ $p_T$ (MeV/c)
+  title: B Transverse Momentum
+B_SUMPT:
+  label: RUN3
+  cut: '> 4000'
+  expression: B_SUMPT > 4000
+  eff_mc: 0.9992643037579103
+  eff_sb: 0.9813886145248573
+  acc_mc: 0.9681404463657908
+  acc_sb: 0.7259043365831703
+  n_total_mc: 307192
+  n_pass_mc: 306966
+  n_acc_mc: 297405
+  n_total_sb: 11591453
+  n_pass_sb: 11375720
+  n_acc_sb: 8414286
+  n_total_dt: 77217333
+  n_acc_dt: 66175809
+  range:
+  - 3000
+  - 10000
+  log_y: true
+  xlabel: Sum of daughters' $p_T$ (MeV/c)
+  title: Sum of Daughters' Transverse Momentum
+B_SUMP:
+  label: RUN3
+  cut: '> 20000'
+  expression: B_SUMP > 20000
+  eff_mc: 0.9999804682413604
+  eff_sb: 0.9999962903701546
+  acc_mc: 0.9681209146071512
+  acc_sb: 0.7259037326899397
+  n_total_mc: 307192
+  n_pass_mc: 307186
+  n_acc_mc: 297399
+  n_total_sb: 11591453
+  n_pass_sb: 11591410
+  n_acc_sb: 8414279
+  n_total_dt: 77217333
+  n_acc_dt: 66174556
+  range:
+  - 19000
+  - 200000
+  log_y: true
+  xlabel: Sum of daughters' momentum (MeV/c)
+  title: Sum of Daughters' Momentum
+B_MCORR_OWNPV:
+  label: RUN3
+  cut: '> 4500 and < 6500'
+  expression: B_MCORR_OWNPV > 4500 && B_MCORR_OWNPV < 6500
+  eff_mc: 0.9999251282585484
+  eff_sb: 0.5604387991738395
+  acc_mc: 0.9680720852105523
+  acc_sb: 0.4471406647639429
+  n_total_mc: 307192
+  n_pass_mc: 307169
+  n_acc_mc: 297384
+  n_total_sb: 11591453
+  n_pass_sb: 6496300
+  n_acc_sb: 5183010
+  n_total_dt: 77217333
+  n_acc_dt: 62845652
+  range:
+  - 3990
+  - 7500
+  log_y: false
+  xlabel: Corrected mass (MeV/c$^2$)
+  title: B Corrected Mass
+p1_PT:
+  label: RUN3
+  cut: '> 500'
+  expression: p1_PT > 500
+  eff_mc: 1.0
+  eff_sb: 0.9998554969769536
+  acc_mc: 0.9680720852105523
+  acc_sb: 0.44710080781072054
+  n_total_mc: 307192
+  n_pass_mc: 307192
+  n_acc_mc: 297384
+  n_total_sb: 11591453
+  n_pass_sb: 11589778
+  n_acc_sb: 5182548
+  n_total_dt: 77217333
+  n_acc_dt: 62842279
+  range:
+  - 50
+  - 5000
+  log_y: false
+  xlabel: $p_1$ $p_T$ (MeV/c)
+  title: Track 1 Transverse Momentum
+p1_P:
+  label: RUN3
+  cut: '> 1500'
+  expression: p1_P > 1500
+  eff_mc: 1.0
+  eff_sb: 1.0
+  acc_mc: 0.9680720852105523
+  acc_sb: 0.44710080781072054
+  n_total_mc: 307192
+  n_pass_mc: 307192
+  n_acc_mc: 297384
+  n_total_sb: 11591453
+  n_pass_sb: 11591453
+  n_acc_sb: 5182548
+  n_total_dt: 77217333
+  n_acc_dt: 62842279
+  range:
+  - 1000
+  - 150000
+  log_y: true
+  xlabel: $p_1$ momentum (MeV/c)
+  title: Track 1 Momentum
+p1_ETA:
+  label: RUN3
+  cut: '> 1.8 and < 4.8'
+  expression: p1_ETA > 1.8 && p1_ETA < 4.8
+  eff_mc: 0.9947687439777078
+  eff_sb: 0.9624624281356272
+  acc_mc: 0.9632249537748379
+  acc_sb: 0.4394663033184882
+  n_total_mc: 307192
+  n_pass_mc: 305585
+  n_acc_mc: 295895
+  n_total_sb: 11591453
+  n_pass_sb: 11156338
+  n_acc_sb: 5094053
+  n_total_dt: 77217333
+  n_acc_dt: 62401301
+  range:
+  - 1
+  - 6
+  log_y: false
+  xlabel: $p_1$ $\eta$
+  title: Track 1 Pseudorapidity
+p2_PT:
+  label: RUN3
+  cut: '> 500'
+  expression: p2_PT > 500
+  eff_mc: 1.0
+  eff_sb: 0.999882930983717
+  acc_mc: 0.9632249537748379
+  acc_sb: 0.4394415436960319
+  n_total_mc: 307192
+  n_pass_mc: 307192
+  n_acc_mc: 295895
+  n_total_sb: 11591453
+  n_pass_sb: 11590096
+  n_acc_sb: 5093766
+  n_total_dt: 77217333
+  n_acc_dt: 62398963
+  range:
+  - 50
+  - 5000
+  log_y: false
+  xlabel: $p_2$ $p_T$ (MeV/c)
+  title: Track 2 Transverse Momentum
+p2_P:
+  label: RUN3
+  cut: '> 1500'
+  expression: p2_P > 1500
+  eff_mc: 1.0
+  eff_sb: 1.0
+  acc_mc: 0.9632249537748379
+  acc_sb: 0.4394415436960319
+  n_total_mc: 307192
+  n_pass_mc: 307192
+  n_acc_mc: 295895
+  n_total_sb: 11591453
+  n_pass_sb: 11591453
+  n_acc_sb: 5093766
+  n_total_dt: 77217333
+  n_acc_dt: 62398962
+  range:
+  - 1000
+  - 150000
+  log_y: true
+  xlabel: $p_2$ momentum (MeV/c)
+  title: Track 2 Momentum
+p2_ETA:
+  label: RUN3
+  cut: '> 1.8 and < 4.8'
+  expression: p2_ETA > 1.8 && p2_ETA < 4.8
+  eff_mc: 0.9951561238573922
+  eff_sb: 0.9683005228076239
+  acc_mc: 0.9588498398395792
+  acc_sb: 0.4331108446887547
+  n_total_mc: 307192
+  n_pass_mc: 305704
+  n_acc_mc: 294551
+  n_total_sb: 11591453
+  n_pass_sb: 11224010
+  n_acc_sb: 5020384
+  n_total_dt: 77217333
+  n_acc_dt: 62001151
+  range:
+  - 1
+  - 6
+  log_y: false
+  xlabel: $p_2$ $\eta$
+  title: Track 2 Pseudorapidity
+p3_PT:
+  label: RUN3
+  cut: '> 500'
+  expression: p3_PT > 500
+  eff_mc: 1.0
+  eff_sb: 0.9998429014895717
+  acc_mc: 0.9588498398395792
+  acc_sb: 0.4330527846681516
+  n_total_mc: 307192
+  n_pass_mc: 307192
+  n_acc_mc: 294551
+  n_total_sb: 11591453
+  n_pass_sb: 11589632
+  n_acc_sb: 5019711
+  n_total_dt: 77217333
+  n_acc_dt: 61997328
+  range:
+  - 50
+  - 5000
+  log_y: false
+  xlabel: $p_3$ $p_T$ (MeV/c)
+  title: Track 3 Transverse Momentum
+p3_P:
+  label: RUN3
+  cut: '> 1500'
+  expression: p3_P > 1500
+  eff_mc: 1.0
+  eff_sb: 1.0
+  acc_mc: 0.9588498398395792
+  acc_sb: 0.4330527846681516
+  n_total_mc: 307192
+  n_pass_mc: 307192
+  n_acc_mc: 294551
+  n_total_sb: 11591453
+  n_pass_sb: 11591453
+  n_acc_sb: 5019711
+  n_total_dt: 77217333
+  n_acc_dt: 61997328
+  range:
+  - 1000
+  - 150000
+  log_y: true
+  xlabel: $p_3$ momentum (MeV/c)
+  title: Track 3 Momentum
+p3_ETA:
+  label: RUN3
+  cut: '> 1.8 and < 4.8'
+  expression: p3_ETA > 1.8 && p3_ETA < 4.8
+  eff_mc: 0.9955369931508633
+  eff_sb: 0.9720937487302066
+  acc_mc: 0.9547839787494466
+  acc_sb: 0.427466772284717
+  n_total_mc: 307192
+  n_pass_mc: 305821
+  n_acc_mc: 293302
+  n_total_sb: 11591453
+  n_pass_sb: 11267979
+  n_acc_sb: 4954961
+  n_total_dt: 77217333
+  n_acc_dt: 61645307
+  range:
+  - 1
+  - 6
+  log_y: false
+  xlabel: $p_3$ $\eta$
+  title: Track 3 Pseudorapidity

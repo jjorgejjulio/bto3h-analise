@@ -1,0 +1,22 @@
+channel: KKK
+cut: 0.16
+query: XGB_PROB > 0.16
+source: /home/jovyan/WORK_JORGE/btohhh-run-3-analysis/Analysis/MVA/RESULTS_MVA/KKK/THRESHOLD/threshold_KKK.yaml
+efficiency:
+  data:
+    n_before: 4104590
+    n_after: 3878985
+    efficiency: 0.9450359231981758
+    outputs:
+    - /courses/analises/Jorge_data/KKK/MVA/FINAL/l5_data_KKK_mvacut__2025r1_magdown.root
+    - /courses/analises/Jorge_data/KKK/MVA/FINAL/l5_data_KKK_mvacut__2025r1_magup.root
+  mc:
+    n_before: 279668
+    n_after: 278790
+    efficiency: 0.9968605632392694
+    outputs:
+    - /courses/analises/Jorge_data/KKK/MVA/FINAL/l5_mc_KKK_mvacut__magdown_w21.root
+    - /courses/analises/Jorge_data/KKK/MVA/FINAL/l5_mc_KKK_mvacut__magup_w22_25.root
+    - /courses/analises/Jorge_data/KKK/MVA/FINAL/l5_mc_KKK_mvacut__magdown_w28_36.root
+    - /courses/analises/Jorge_data/KKK/MVA/FINAL/l5_mc_KKK_mvacut__magup_w37_43.root
+    - /courses/analises/Jorge_data/KKK/MVA/FINAL/l5_mc_KKK_mvacut__magdown_w43_45.root

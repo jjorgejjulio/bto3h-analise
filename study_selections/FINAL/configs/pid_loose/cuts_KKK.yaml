@@ -1,0 +1,40 @@
+folder_prefix: PID_LOOSE
+
+# PID loose uniforme: todo kaon PID_K > -5, todo pion PID_K < 15 (notebook 09). Nos assimetricos p1 e o kaon de mesmo sinal
+# escolhido pelo PID_K (reconstruction.assign_kaon). As P<i>_PID_KPI / P<i>_PID_PIK (variaveis do PID tight) so
+# aparecem nos plots.
+
+pid_loose_FINAL:
+  p1_PID_K:
+    cuts:
+      - ['> -5.0', true, RUN3]
+    range: [-60, 60]
+    log_y: true
+    xlabel: '$p_1$ ($K$) DLL$(K-\pi)$'
+  p2_PID_K:
+    cuts:
+      - ['> -5.0', true, RUN3]
+    range: [-60, 60]
+    log_y: true
+    xlabel: '$p_2$ ($K$) DLL$(K-\pi)$'
+  p3_PID_K:
+    cuts:
+      - ['> -5.0', true, RUN3]
+    range: [-60, 60]
+    log_y: true
+    xlabel: '$p_3$ ($K$) DLL$(K-\pi)$'
+  P1_PID_KPI:
+    cuts: []
+    range: [0, 1]
+    log_y: true
+    xlabel: '$p_1$ ($K$) ProbNN$_K$(1$-$ProbNN$_\pi$)'
+  P2_PID_KPI:
+    cuts: []
+    range: [0, 1]
+    log_y: true
+    xlabel: '$p_2$ ($K$) ProbNN$_K$(1$-$ProbNN$_\pi$)'
+  P3_PID_KPI:
+    cuts: []
+    range: [0, 1]
+    log_y: true
+    xlabel: '$p_3$ ($K$) ProbNN$_K$(1$-$ProbNN$_\pi$)'

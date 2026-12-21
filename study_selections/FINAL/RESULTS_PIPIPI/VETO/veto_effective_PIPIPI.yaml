@@ -1,0 +1,152 @@
+channel: PIPIPI
+units: MeV/c^2
+source: media dos fits do D0 de todos os canais
+rule: fora de (lo, hi) em TODAS as variaveis; janela = mu medio - 5 / + 3 sigma_eff medio da classe + strip ate a borda cinematica +- 2 sigma misID
+n_sigma: 3.0
+low_tail_sigma: 2.0
+strip: true
+means:
+  'true':
+    mu_mev: 1863.8675192367118
+    sigma_mev: 7.32747926416221
+    spread_mev: 0.7321387128557576
+    sigma_range_mev:
+    - 6.193644303366102
+    - 8.34916673438705
+    n_fits: 6
+    fits:
+    - KKK:B_M13_KK
+    - KPIPI:B_M13_Kpi
+    - KPIPI:B_M23_pipi
+    - KPIK:B_M13_KK
+    - KPIK:B_M23_piK
+    - PIPIPI:B_M13_pipi
+  mis:
+    mu_mev: 1863.7886670909138
+    sigma_mev: 8.399333388004889
+    spread_mev: 1.9006308822691338
+    sigma_range_mev:
+    - 5.6394795024801985
+    - 11.255560667697095
+    n_fits: 12
+    fits:
+    - KKK:B_M13_Kpi
+    - KKK:B_M13_piK
+    - KKK:B_M23_Kpi
+    - KKK:B_M23_piK
+    - KPIPI:B_M13_KK
+    - KPIK:B_M13_Kpi
+    - KPIK:B_M13_piK
+    - KPIK:B_M23_KK
+    - PIPIPI:B_M13_Kpi
+    - PIPIPI:B_M13_piK
+    - PIPIPI:B_M23_Kpi
+    - PIPIPI:B_M23_piK
+entries:
+- variable: B_M13_pipi
+  variables:
+  - B_M13_pipi
+  class: 'true'
+  name: true_D0_strip
+  pair: '13'
+  hypothesis: PIPIPI
+  center_mev: 1863.8675
+  sigma_mev: 7.3275
+  plain_lo_mev: 1827.2301
+  plain_hi_mev: 1885.85
+  bridge:
+    down:
+      misid_variables:
+      - B_M13_Kpi
+      - B_M13_piK
+      edge_mev: 1803.7159
+      end_mev: 1786.9173
+      end_from: borda cinematica - 2 sigma misID
+  source: media dos fits (true) - 5 / + 3 sigma + strip
+  lo_mev: 1786.9173
+  hi_mev: 1885.85
+- variable: B_M23_pipi
+  variables:
+  - B_M23_pipi
+  class: 'true'
+  name: true_D0_strip
+  pair: '23'
+  hypothesis: PIPIPI
+  center_mev: 1863.8675
+  sigma_mev: 7.3275
+  plain_lo_mev: 1827.2301
+  plain_hi_mev: 1885.85
+  bridge:
+    down:
+      misid_variables:
+      - B_M23_Kpi
+      - B_M23_piK
+      edge_mev: 1803.7159
+      end_mev: 1786.9173
+      end_from: borda cinematica - 2 sigma misID
+  source: media dos fits (true) - 5 / + 3 sigma + strip
+  lo_mev: 1786.9173
+  hi_mev: 1885.85
+- variable: B_M13_Kpi
+  variables:
+  - B_M13_Kpi
+  class: mis
+  name: mis_D0
+  pair: '13'
+  hypothesis: KPIPI
+  center_mev: 1863.7887
+  sigma_mev: 8.3993
+  plain_lo_mev: 1821.792
+  plain_hi_mev: 1888.9867
+  bridge: null
+  source: media dos fits (mis) - 5 / + 3 sigma
+  lo_mev: 1821.792
+  hi_mev: 1888.9867
+- variable: B_M23_Kpi
+  variables:
+  - B_M23_Kpi
+  class: mis
+  name: mis_D0
+  pair: '23'
+  hypothesis: PIKPI
+  center_mev: 1863.7887
+  sigma_mev: 8.3993
+  plain_lo_mev: 1821.792
+  plain_hi_mev: 1888.9867
+  bridge: null
+  source: media dos fits (mis) - 5 / + 3 sigma
+  lo_mev: 1821.792
+  hi_mev: 1888.9867
+- variable: B_M13_piK
+  variables:
+  - B_M13_piK
+  class: mis
+  name: mis_D0
+  pair: '13'
+  hypothesis: PIPIK
+  center_mev: 1863.7887
+  sigma_mev: 8.3993
+  plain_lo_mev: 1821.792
+  plain_hi_mev: 1888.9867
+  bridge: null
+  source: media dos fits (mis) - 5 / + 3 sigma
+  lo_mev: 1821.792
+  hi_mev: 1888.9867
+- variable: B_M23_piK
+  variables:
+  - B_M23_piK
+  class: mis
+  name: mis_D0
+  pair: '23'
+  hypothesis: PIPIK
+  center_mev: 1863.7887
+  sigma_mev: 8.3993
+  plain_lo_mev: 1821.792
+  plain_hi_mev: 1888.9867
+  bridge: null
+  source: media dos fits (mis) - 5 / + 3 sigma
+  lo_mev: 1821.792
+  hi_mev: 1888.9867
+expression: (B_M13_pipi < 1786.9173 || B_M13_pipi > 1885.8500) && (B_M23_pipi < 1786.9173 || B_M23_pipi > 1885.8500) && (B_M13_Kpi < 1821.7920 || B_M13_Kpi > 1888.9867) && (B_M23_Kpi < 1821.7920 || B_M23_Kpi > 1888.9867) && (B_M13_piK < 1821.7920 || B_M13_piK > 1888.9867) && (B_M23_piK < 1821.7920 || B_M23_piK > 1888.9867)
+override: {}
+settings_file: /home/jovyan/WORK_JORGE/btohhh-run-3-analysis/Analysis/study_selections/FINAL/configs/veto/veto_windows.yaml

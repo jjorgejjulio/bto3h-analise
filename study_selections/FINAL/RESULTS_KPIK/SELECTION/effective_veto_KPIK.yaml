@@ -1,0 +1,15 @@
+channel: KPIK
+stage: veto
+expression: (B_M23_piK < 1786.9173 || B_M23_piK > 1893.1774) && (B_M13_KK < 1819.9026
+  || B_M13_KK > 1940.8219) && (B_M13_Kpi < 1813.3927 || B_M13_Kpi > 1897.3860) &&
+  (B_M13_piK < 1813.3927 || B_M13_piK > 1897.3860) && (B_M23_KK < 1813.3927 || B_M23_KK
+  > 1897.3860)
+source: steps/step_veto_windows.py
+units: MeV, MeV/c, MeV/c^2
+written: '2026-12-21T00:04:26'
+details:
+  veto_effective: ./RESULTS_KPIK/VETO/veto_effective_KPIK.yaml
+  settings: /home/jovyan/WORK_JORGE/btohhh-run-3-analysis/Analysis/study_selections/FINAL/configs/veto/veto_windows.yaml
+  n_sigma: 4.0
+  strip: true
+  override: {}

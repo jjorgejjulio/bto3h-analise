@@ -1,0 +1,46 @@
+# PID tight (steps/step_pid_tight.py -> utils_selections/pid_tight.py): o estudo do notebook 09.
+#
+# Variaveis por traco (pid_vars.py): kaon P<i>_PID_KPI = ProbNN_K (1 - ProbNN_pi); pion P<i>_PID_PIK = ProbNN_pi (1 - ProbNN_K).
+# Todos os tracos da mesma especie levam o MESMO corte: KPIPI e KPIK em (t_K, t_pi) (mapas 2D), KKK e PIPIPI em t (curva).
+# FOM = S / sqrt(S + B):
+#   S = S0 x eps_S(t)       S0 = sinal do ajuste do dado depois do PID loose na janela mu +- win_sigma x sigma_eff;
+#                           eps_S = fracao do MC de sinal na janela que passa o corte
+#   B = B_comb(t) + sum_i P_i x eps_misID,i(t)
+#                           B_comb = exponencial ajustada na sideband (paths.yaml: mass_windows, 5500-5650 MeV) depois do
+#                           corte, extrapolada e integrada na janela (direto, sem normalizar pelo ajuste);
+#                           P_i = peaking i na janela no ajuste do PID loose; eps_misID,i do MC de misID (cross-feed)
+# Escolha: misid_max (so pontos com B_misID / S <= valor) -> maximo da FOM -> cut_force (corte fixo) -> plateau_end
+# (fim do plato) -> at_max (o maximo) -> plateau_min_b (menor B no plato) -> se o plato (FOM >= plateau x maximo,
+# regiao conectada) chega ao corte mais solto, o fim do plato (KPIPI: o ponto mais alto da curva do plato; simetricos:
+# menor B no plato), senao o maximo.
+# extra_tight: cortes retangulares a mais, {CANAL: [[traco, ProbNN, "<" ou ">", valor], ...]}, tracos ja com o kaon
+# em p1. Vazio: todos os canais so com o PID tight (P<i>_PID_KPI / P<i>_PID_PIK), sem corte a mais.
+# Modelo de massa: fits/fit_models.yaml (stage pid_tight) + crossfeed.yaml (use_in_fits), com extra_options e
+# bound_override abaixo; o intervalo do ajuste vai ate fit_hi_mev.
+
+win_sigma: 2.0
+t_grid: {fine_until: 0.1, fine_step: 0.001, step: 0.005}
+plateau: 0.99
+plateau_at: {KPIPI: 0.995, KPIK: 0.995}
+plateau_min_b: []
+plateau_end: []
+at_max: [KPIK, PIPIPI]
+misid_max: {}
+cut_force: {}
+extra_tight: {}
+extra_options:
+  KKK: {free_widths: true}
+bound_override:
+  KKK: {peak_shift: [0.01, 0.0, 0.04], peak_scale: [1.2, 0.8, 2.5]}
+mu_tol_mev: 3.0
+fit_hi_mev: 5500.0
+bins_mev: {fit: 2.0, mc: 2.0, template: 5.0, sideband: 10.0, plot: 5.0}
+smooth_mev: 0.5
+n_tries: 6
+n_newton: 60
+n_sideband_min: 20
+eff_signal_min: 0.05
+b_peaking: true
+zoom: {KPIPI: [0.25, 0.05]}
+n_lines: 5
+mass_plot_mev: [5000.0, 5600.0]

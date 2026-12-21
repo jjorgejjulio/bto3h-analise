@@ -1,0 +1,22 @@
+channel: KPIK
+cut: 0.32
+query: XGB_PROB > 0.32
+source: /home/jovyan/WORK_JORGE/btohhh-run-3-analysis/Analysis/MVA/RESULTS_MVA/KPIK/THRESHOLD/threshold_KPIK.yaml
+efficiency:
+  data:
+    n_before: 2740411
+    n_after: 2156208
+    efficiency: 0.7868192033968627
+    outputs:
+    - /courses/analises/Jorge_data/KPIK/MVA/FINAL/l5_data_KPIK_mvacut__2025r1_magdown.root
+    - /courses/analises/Jorge_data/KPIK/MVA/FINAL/l5_data_KPIK_mvacut__2025r1_magup.root
+  mc:
+    n_before: 199126
+    n_after: 192157
+    efficiency: 0.9650020589978204
+    outputs:
+    - /courses/analises/Jorge_data/KPIK/MVA/FINAL/l5_mc_KPIK_mvacut__magdown_w21.root
+    - /courses/analises/Jorge_data/KPIK/MVA/FINAL/l5_mc_KPIK_mvacut__magup_w22_25.root
+    - /courses/analises/Jorge_data/KPIK/MVA/FINAL/l5_mc_KPIK_mvacut__magdown_w28_36.root
+    - /courses/analises/Jorge_data/KPIK/MVA/FINAL/l5_mc_KPIK_mvacut__magup_w37_43.root
+    - /courses/analises/Jorge_data/KPIK/MVA/FINAL/l5_mc_KPIK_mvacut__magdown_w43_45.root

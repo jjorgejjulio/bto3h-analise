@@ -1,0 +1,128 @@
+channel: PIPIPI
+source: media dos fits do D0 de todos os canais
+level: L3 (todas as amostras)
+sideband: m > 5500 MeV
+b_mass_window_mev: 40.0
+efficiency:
+  applied:
+    mc: 0.924912
+    sideband: 0.937228
+    data: 0.848007
+  no_strip:
+    mc: 0.933019
+    sideband: 0.94513
+    data: 0.854198
+  run2:
+    mc: 0.905372
+    sideband: 0.922947
+    data: 0.821739
+counts:
+  mc:
+    total: 165406
+    applied: 152986
+    no_strip: 154327
+    run2: 149754
+  sideband:
+    total: 290813
+    applied: 272558
+    no_strip: 274856
+    run2: 268405
+  data:
+    total: 6946795
+    applied: 5890929
+    no_strip: 5933939
+    run2: 5708451
+strip:
+- variable: B_M13_pipi
+  side: down
+  strip_mev:
+  - 1786.92
+  - 1827.23
+  control_mev:
+  - 1885.85
+  - 1926.16
+  edge_mev: 1803.7159
+  strip: 1754
+  control: 3571
+  strip_mc: 629
+  control_mc: 1153
+  strip_over_control: 0.491
+- variable: B_M23_pipi
+  side: down
+  strip_mev:
+  - 1786.92
+  - 1827.23
+  control_mev:
+  - 1885.85
+  - 1926.16
+  edge_mev: 1803.7159
+  strip: 1819
+  control: 3577
+  strip_mc: 665
+  control_mc: 1112
+  strip_over_control: 0.509
+windows_mev:
+  applied:
+    B_M13_pipi:
+    - 1786.92
+    - 1885.85
+    B_M23_pipi:
+    - 1786.92
+    - 1885.85
+    B_M13_Kpi:
+    - 1821.79
+    - 1888.99
+    B_M23_Kpi:
+    - 1821.79
+    - 1888.99
+    B_M13_piK:
+    - 1821.79
+    - 1888.99
+    B_M23_piK:
+    - 1821.79
+    - 1888.99
+  no_strip:
+    B_M13_pipi:
+    - 1827.23
+    - 1885.85
+    B_M23_pipi:
+    - 1827.23
+    - 1885.85
+    B_M13_Kpi:
+    - 1821.79
+    - 1888.99
+    B_M23_Kpi:
+    - 1821.79
+    - 1888.99
+    B_M13_piK:
+    - 1821.79
+    - 1888.99
+    B_M23_piK:
+    - 1821.79
+    - 1888.99
+  run2:
+    B_M13_pipi:
+    - 1834.84
+    - 1894.84
+    B_M23_pipi:
+    - 1834.84
+    - 1894.84
+    B_M13_Kpi:
+    - 1804.84
+    - 1924.84
+    B_M23_Kpi:
+    - 1804.84
+    - 1924.84
+    B_M13_piK:
+    - 1804.84
+    - 1924.84
+    B_M23_piK:
+    - 1804.84
+    - 1924.84
+l4_check:
+  l4_report: ./RESULTS_PIPIPI/SELECTION/apply_L4_PIPIPI.yaml
+  l4_data_in: 6946795
+  l4_data_out: 5890929
+  here_data_in: 6946795
+  here_data_out: 5890929
+  ok: true

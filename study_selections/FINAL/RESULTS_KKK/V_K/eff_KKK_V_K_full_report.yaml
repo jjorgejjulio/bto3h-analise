@@ -1,0 +1,665 @@
+RUN3:
+  B_ENDVERTEX_CHI2:
+    cut: < 4
+    expression: B_ENDVERTEX_CHI2 < 4
+    eff_mc: 1.0
+    eff_sb: 0.9802577791648737
+    acc_mc: 1.0
+    acc_sb: 0.9802577791648737
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 334390
+    n_total_sb: 15860475
+    n_pass_sb: 15547354
+    n_acc_sb: 15547354
+  B_MAXDOCA:
+    cut: < 0.15
+    expression: B_MAXDOCA < 0.15
+    eff_mc: 0.9991118155447233
+    eff_sb: 0.9814206699357996
+    acc_mc: 0.9991118155447233
+    acc_sb: 0.963623851114169
+    n_total_mc: 334390
+    n_pass_mc: 334093
+    n_acc_mc: 334093
+    n_total_sb: 15860475
+    n_pass_sb: 15565798
+    n_acc_sb: 15283532
+  B_IPCHI2_OWNPV:
+    cut: < 10
+    expression: B_IPCHI2_OWNPV < 10
+    eff_mc: 0.9997936541164508
+    eff_sb: 0.9687443156651991
+    acc_mc: 0.9989054696611741
+    acc_sb: 0.9341800923364527
+    n_total_mc: 334390
+    n_pass_mc: 334321
+    n_acc_mc: 334024
+    n_total_sb: 15860475
+    n_pass_sb: 15364745
+    n_acc_sb: 14816540
+  B_FDCHI2_OWNPV:
+    cut: '> 500'
+    expression: B_FDCHI2_OWNPV > 500
+    eff_mc: 1.0
+    eff_sb: 0.9997616086529565
+    acc_mc: 0.9989054696611741
+    acc_sb: 0.933997752274128
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 334024
+    n_total_sb: 15860475
+    n_pass_sb: 15856694
+    n_acc_sb: 14813648
+  B_DIRA_OWNPV:
+    cut: '> 0.99996'
+    expression: B_DIRA_OWNPV > 0.99996
+    eff_mc: 0.9925147283112533
+    eff_sb: 0.9314112597510478
+    acc_mc: 0.991444122132839
+    acc_sb: 0.8724598096841362
+    n_total_mc: 334390
+    n_pass_mc: 331887
+    n_acc_mc: 331529
+    n_total_sb: 15860475
+    n_pass_sb: 14772625
+    n_acc_sb: 13837627
+  B_SUMIPCHI2_OWNPV:
+    cut: '> 500'
+    expression: B_SUMIPCHI2_OWNPV > 500
+    eff_mc: 0.9999760758395885
+    eff_sb: 0.9981613413217448
+    acc_mc: 0.9914201979724274
+    acc_sb: 0.8711493192984447
+    n_total_mc: 334390
+    n_pass_mc: 334382
+    n_acc_mc: 331521
+    n_total_sb: 15860475
+    n_pass_sb: 15831313
+    n_acc_sb: 13816842
+  p1_IPCHI2_OWNPV:
+    cut: '> 9'
+    expression: p1_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_sb: 0.9979844235434311
+    acc_mc: 0.9914201979724274
+    acc_sb: 0.8697055416057842
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 331521
+    n_total_sb: 15860475
+    n_pass_sb: 15828507
+    n_acc_sb: 13793943
+  p1_TRCHI2DOF:
+    cut: < 3
+    expression: p1_TRCHI2DOF < 3
+    eff_mc: 0.995565058763719
+    eff_sb: 0.981604270994406
+    acc_mc: 0.9870360955770209
+    acc_sb: 0.8541760571483514
+    n_total_mc: 334390
+    n_pass_mc: 332907
+    n_acc_mc: 330055
+    n_total_sb: 15860475
+    n_pass_sb: 15568710
+    n_acc_sb: 13547638
+  p2_IPCHI2_OWNPV:
+    cut: '> 9'
+    expression: p2_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_sb: 0.9896061750987912
+    acc_mc: 0.9870360955770209
+    acc_sb: 0.8474604953508643
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 330055
+    n_total_sb: 15860475
+    n_pass_sb: 15695624
+    n_acc_sb: 13441126
+  p2_TRCHI2DOF:
+    cut: < 3
+    expression: p2_TRCHI2DOF < 3
+    eff_mc: 0.9909955441251234
+    eff_sb: 0.9596147656359598
+    acc_mc: 0.9782469571458476
+    acc_sb: 0.8155178202418275
+    n_total_mc: 334390
+    n_pass_mc: 331379
+    n_acc_mc: 327116
+    n_total_sb: 15860475
+    n_pass_sb: 15219946
+    n_acc_sb: 12934500
+  p3_IPCHI2_OWNPV:
+    cut: '> 9'
+    expression: p3_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_sb: 0.9946657335294182
+    acc_mc: 0.9782469571458476
+    acc_sb: 0.8121118692851255
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 327116
+    n_total_sb: 15860475
+    n_pass_sb: 15775871
+    n_acc_sb: 12880480
+  p3_TRCHI2DOF:
+    cut: < 3
+    expression: p3_TRCHI2DOF < 3
+    eff_mc: 0.9938634528544514
+    eff_sb: 0.9727559861857857
+    acc_mc: 0.9722360118424594
+    acc_sb: 0.7912431374217985
+    n_total_mc: 334390
+    n_pass_mc: 332338
+    n_acc_mc: 325106
+    n_total_sb: 15860475
+    n_pass_sb: 15428372
+    n_acc_sb: 12549492
+  B_PT:
+    cut: '> 900'
+    expression: B_PT > 900
+    eff_mc: 0.9988875265408654
+    eff_sb: 0.969943460079222
+    acc_mc: 0.9711983013846108
+    acc_sb: 0.7690767773348528
+    n_total_mc: 334390
+    n_pass_mc: 334018
+    n_acc_mc: 324759
+    n_total_sb: 15860475
+    n_pass_sb: 15383764
+    n_acc_sb: 12197923
+  B_SUMPT:
+    cut: '> 4000'
+    expression: B_SUMPT > 4000
+    eff_mc: 0.9990908819043631
+    eff_sb: 0.9821971283962176
+    acc_mc: 0.9703160979694369
+    acc_sb: 0.7592823670161203
+    n_total_mc: 334390
+    n_pass_mc: 334086
+    n_acc_mc: 324464
+    n_total_sb: 15860475
+    n_pass_sb: 15578113
+    n_acc_sb: 12042579
+  B_SUMP:
+    cut: '> 20000'
+    expression: B_SUMP > 20000
+    eff_mc: 0.9999581327192799
+    eff_sb: 0.999995334313758
+    acc_mc: 0.9702772212087682
+    acc_sb: 0.7592812321194667
+    n_total_mc: 334390
+    n_pass_mc: 334376
+    n_acc_mc: 324451
+    n_total_sb: 15860475
+    n_pass_sb: 15860401
+    n_acc_sb: 12042561
+  B_MCORR_OWNPV:
+    cut: '> 4500 and < 6500'
+    expression: B_MCORR_OWNPV > 4500 && B_MCORR_OWNPV < 6500
+    eff_mc: 0.9999342085588684
+    eff_sb: 0.6695708672029054
+    acc_mc: 0.9702503065283052
+    acc_sb: 0.5498707951684928
+    n_total_mc: 334390
+    n_pass_mc: 334368
+    n_acc_mc: 324442
+    n_total_sb: 15860475
+    n_pass_sb: 10619712
+    n_acc_sb: 8721212
+  p1_PT:
+    cut: '> 500'
+    expression: p1_PT > 500
+    eff_mc: 0.9999970094799485
+    eff_sb: 0.9999346803926112
+    acc_mc: 0.9702473160082539
+    acc_sb: 0.5498438728978798
+    n_total_mc: 334390
+    n_pass_mc: 334389
+    n_acc_mc: 324441
+    n_total_sb: 15860475
+    n_pass_sb: 15859439
+    n_acc_sb: 8720785
+  p1_P:
+    cut: '> 1500'
+    expression: p1_P > 1500
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 0.9702473160082539
+    acc_sb: 0.5498438728978798
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 324441
+    n_total_sb: 15860475
+    n_pass_sb: 15860475
+    n_acc_sb: 8720785
+  p1_ETA:
+    cut: '> 1.8 and < 4.8'
+    expression: p1_ETA > 1.8 && p1_ETA < 4.8
+    eff_mc: 0.998720057417985
+    eff_sb: 0.9937629232415801
+    acc_mc: 0.9690720416280392
+    acc_sb: 0.5481797361050031
+    n_total_mc: 334390
+    n_pass_mc: 333962
+    n_acc_mc: 324048
+    n_total_sb: 15860475
+    n_pass_sb: 15761552
+    n_acc_sb: 8694391
+  p2_PT:
+    cut: '> 500'
+    expression: p2_PT > 500
+    eff_mc: 1.0
+    eff_sb: 0.9998262347123904
+    acc_mc: 0.9690720416280392
+    acc_sb: 0.548129548452994
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 324048
+    n_total_sb: 15860475
+    n_pass_sb: 15857719
+    n_acc_sb: 8693595
+  p2_P:
+    cut: '> 1500'
+    expression: p2_P > 1500
+    eff_mc: 1.0
+    eff_sb: 0.999999936950186
+    acc_mc: 0.9690720416280392
+    acc_sb: 0.54812948540318
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 324048
+    n_total_sb: 15860475
+    n_pass_sb: 15860474
+    n_acc_sb: 8693594
+  p2_ETA:
+    cut: '> 1.8 and < 4.8'
+    expression: p2_ETA > 1.8 && p2_ETA < 4.8
+    eff_mc: 0.9911181554472323
+    eff_sb: 0.9490415009638741
+    acc_mc: 0.9611232393313197
+    acc_sb: 0.5361292142889794
+    n_total_mc: 334390
+    n_pass_mc: 331420
+    n_acc_mc: 321390
+    n_total_sb: 15860475
+    n_pass_sb: 15052249
+    n_acc_sb: 8503264
+  p3_PT:
+    cut: '> 500'
+    expression: p3_PT > 500
+    eff_mc: 1.0
+    eff_sb: 0.9998648211986085
+    acc_mc: 0.9611232393313197
+    acc_sb: 0.5360741718012859
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 321390
+    n_total_sb: 15860475
+    n_pass_sb: 15858331
+    n_acc_sb: 8502391
+  p3_P:
+    cut: '> 1500'
+    expression: p3_P > 1500
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 0.9611232393313197
+    acc_sb: 0.5360741718012859
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 321390
+    n_total_sb: 15860475
+    n_pass_sb: 15860475
+    n_acc_sb: 8502391
+  p3_ETA:
+    cut: '> 1.8 and < 4.8'
+    expression: p3_ETA > 1.8 && p3_ETA < 4.8
+    eff_mc: 0.9952061963575466
+    eff_sb: 0.9764090293638746
+    acc_mc: 0.9567092317353988
+    acc_sb: 0.530432474437241
+    n_total_mc: 334390
+    n_pass_mc: 332787
+    n_acc_mc: 319914
+    n_total_sb: 15860475
+    n_pass_sb: 15486311
+    n_acc_sb: 8412911
+RUN2:
+  B_ENDVERTEX_CHI2:
+    cut: < 12
+    expression: B_ENDVERTEX_CHI2 < 12
+    eff_mc: 1.0
+    eff_sb: 0.9999181613413217
+    acc_mc: 1.0
+    acc_sb: 0.9999181613413217
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 334390
+    n_total_sb: 15860475
+    n_pass_sb: 15859177
+    n_acc_sb: 15859177
+  B_MAXDOCA:
+    cut: < 0.2
+    expression: B_MAXDOCA < 0.2
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 1.0
+    acc_sb: 0.9999181613413217
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 334390
+    n_total_sb: 15860475
+    n_pass_sb: 15860475
+    n_acc_sb: 15859177
+  B_IPCHI2_OWNPV:
+    cut: < 10
+    expression: B_IPCHI2_OWNPV < 10
+    eff_mc: 0.9997936541164508
+    eff_sb: 0.9687443156651991
+    acc_mc: 0.9997936541164508
+    acc_sb: 0.9686777350615288
+    n_total_mc: 334390
+    n_pass_mc: 334321
+    n_acc_mc: 334321
+    n_total_sb: 15860475
+    n_pass_sb: 15364745
+    n_acc_sb: 15363689
+  B_FDCHI2_OWNPV:
+    cut: '> 500'
+    expression: B_FDCHI2_OWNPV > 500
+    eff_mc: 1.0
+    eff_sb: 0.9997616086529565
+    acc_mc: 0.9997936541164508
+    acc_sb: 0.9684547909189353
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 334321
+    n_total_sb: 15860475
+    n_pass_sb: 15856694
+    n_acc_sb: 15360153
+  B_DIRA_OWNPV:
+    cut: '> 0.99998'
+    expression: B_DIRA_OWNPV > 0.99998
+    eff_mc: 0.9679326534884416
+    eff_sb: 0.8330570175231196
+    acc_mc: 0.9677532222853554
+    acc_sb: 0.8086597658645154
+    n_total_mc: 334390
+    n_pass_mc: 323667
+    n_acc_mc: 323607
+    n_total_sb: 15860475
+    n_pass_sb: 13212680
+    n_acc_sb: 12825728
+  B_SUMIPCHI2_OWNPV:
+    cut: '> 500'
+    expression: B_SUMIPCHI2_OWNPV > 500
+    eff_mc: 0.9999760758395885
+    eff_sb: 0.9981613413217448
+    acc_mc: 0.9677352791650468
+    acc_sb: 0.8074572167605321
+    n_total_mc: 334390
+    n_pass_mc: 334382
+    n_acc_mc: 323601
+    n_total_sb: 15860475
+    n_pass_sb: 15831313
+    n_acc_sb: 12806655
+  p1_IPCHI2_OWNPV:
+    cut: '> 1'
+    expression: p1_IPCHI2_OWNPV > 1
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 0.9677352791650468
+    acc_sb: 0.8074572167605321
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 323601
+    n_total_sb: 15860475
+    n_pass_sb: 15860475
+    n_acc_sb: 12806655
+  p1_TRCHI2DOF:
+    cut: < 3
+    expression: p1_TRCHI2DOF < 3
+    eff_mc: 0.995565058763719
+    eff_sb: 0.981604270994406
+    acc_mc: 0.9634588354914919
+    acc_sb: 0.7929775747573764
+    n_total_mc: 334390
+    n_pass_mc: 332907
+    n_acc_mc: 322171
+    n_total_sb: 15860475
+    n_pass_sb: 15568710
+    n_acc_sb: 12577001
+  p2_IPCHI2_OWNPV:
+    cut: '> 1'
+    expression: p2_IPCHI2_OWNPV > 1
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 0.9634588354914919
+    acc_sb: 0.7929775747573764
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 322171
+    n_total_sb: 15860475
+    n_pass_sb: 15860475
+    n_acc_sb: 12577001
+  p2_TRCHI2DOF:
+    cut: < 3
+    expression: p2_TRCHI2DOF < 3
+    eff_mc: 0.9909955441251234
+    eff_sb: 0.9596147656359598
+    acc_mc: 0.9549837016657197
+    acc_sb: 0.7622514458110492
+    n_total_mc: 334390
+    n_pass_mc: 331379
+    n_acc_mc: 319337
+    n_total_sb: 15860475
+    n_pass_sb: 15219946
+    n_acc_sb: 12089670
+  p3_IPCHI2_OWNPV:
+    cut: '> 1'
+    expression: p3_IPCHI2_OWNPV > 1
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 0.9549837016657197
+    acc_sb: 0.7622514458110492
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 319337
+    n_total_sb: 15860475
+    n_pass_sb: 15860475
+    n_acc_sb: 12089670
+  p3_TRCHI2DOF:
+    cut: < 3
+    expression: p3_TRCHI2DOF < 3
+    eff_mc: 0.9938634528544514
+    eff_sb: 0.9727559861857857
+    acc_mc: 0.9491641496456233
+    acc_sb: 0.7421970022965895
+    n_total_mc: 334390
+    n_pass_mc: 332338
+    n_acc_mc: 317391
+    n_total_sb: 15860475
+    n_pass_sb: 15428372
+    n_acc_sb: 11771597
+  B_PT:
+    cut: '> 1000'
+    expression: B_PT > 1000
+    eff_mc: 0.9982595173300637
+    eff_sb: 0.9631451138758454
+    acc_mc: 0.9476539370196477
+    acc_sb: 0.7202798781247094
+    n_total_mc: 334390
+    n_pass_mc: 333808
+    n_acc_mc: 316886
+    n_total_sb: 15860475
+    n_pass_sb: 15275939
+    n_acc_sb: 11423981
+  B_SUMPT:
+    cut: '> 4500'
+    expression: B_SUMPT > 4500
+    eff_mc: 0.9921767995454409
+    eff_sb: 0.9434768504726372
+    acc_mc: 0.9404437931756332
+    acc_sb: 0.6892705294135264
+    n_total_mc: 334390
+    n_pass_mc: 331774
+    n_acc_mc: 314475
+    n_total_sb: 15860475
+    n_pass_sb: 14963991
+    n_acc_sb: 10932158
+  B_SUMP:
+    cut: '> 20000'
+    expression: B_SUMP > 20000
+    eff_mc: 0.9999581327192799
+    eff_sb: 0.999995334313758
+    acc_mc: 0.9404108974550675
+    acc_sb: 0.6892697728157574
+    n_total_mc: 334390
+    n_pass_mc: 334376
+    n_acc_mc: 314464
+    n_total_sb: 15860475
+    n_pass_sb: 15860401
+    n_acc_sb: 10932146
+  max_TRACK_PT:
+    cut: '> 1500'
+    expression: (std::max({(double)p1_PT, (double)p2_PT, (double)p3_PT})) > 1500
+    eff_mc: 0.9997996351565537
+    eff_sb: 0.998615173883506
+    acc_mc: 0.9404108974550675
+    acc_sb: 0.6892697728157574
+    n_total_mc: 334390
+    n_pass_mc: 334323
+    n_acc_mc: 314464
+    n_total_sb: 15860475
+    n_pass_sb: 15838511
+    n_acc_sb: 10932146
+  B_MCORR_OWNPV:
+    cut: '> 4000 and < 7000'
+    expression: B_MCORR_OWNPV > 4000 && B_MCORR_OWNPV < 7000
+    eff_mc: 0.9999940189598971
+    eff_sb: 0.8671718217770905
+    acc_mc: 0.940407906935016
+    acc_sb: 0.6350883564332089
+    n_total_mc: 334390
+    n_pass_mc: 334388
+    n_acc_mc: 314463
+    n_total_sb: 15860475
+    n_pass_sb: 13753757
+    n_acc_sb: 10072803
+  p1_PT:
+    cut: '> 100'
+    expression: p1_PT > 100
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 0.940407906935016
+    acc_sb: 0.6350883564332089
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 314463
+    n_total_sb: 15860475
+    n_pass_sb: 15860475
+    n_acc_sb: 10072803
+  p1_P:
+    cut: '> 1500 and < 100000'
+    expression: p1_P > 1500 && p1_P < 100000
+    eff_mc: 0.9018601034719937
+    eff_sb: 0.8515881144795474
+    acc_mc: 0.8440712939980263
+    acc_sb: 0.5157383369665789
+    n_total_mc: 334390
+    n_pass_mc: 301573
+    n_acc_mc: 282249
+    n_total_sb: 15860475
+    n_pass_sb: 13506592
+    n_acc_sb: 8179855
+  p1_ETA:
+    cut: '> 1.5 and < 5.5'
+    expression: p1_ETA > 1.5 && p1_ETA < 5.5
+    eff_mc: 1.0
+    eff_sb: 0.999999180352417
+    acc_mc: 0.8440712939980263
+    acc_sb: 0.5157383369665789
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 282249
+    n_total_sb: 15860475
+    n_pass_sb: 15860462
+    n_acc_sb: 8179855
+  p2_PT:
+    cut: '> 100'
+    expression: p2_PT > 100
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 0.8440712939980263
+    acc_sb: 0.5157383369665789
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 282249
+    n_total_sb: 15860475
+    n_pass_sb: 15860475
+    n_acc_sb: 8179855
+  p2_P:
+    cut: '> 1500 and < 100000'
+    expression: p2_P > 1500 && p2_P < 100000
+    eff_mc: 0.9177547175453812
+    eff_sb: 0.9026987527170529
+    acc_mc: 0.7830228176679924
+    acc_sb: 0.4464418625545578
+    n_total_mc: 334390
+    n_pass_mc: 306888
+    n_acc_mc: 261835
+    n_total_sb: 15860475
+    n_pass_sb: 14317231
+    n_acc_sb: 7080780
+  p2_ETA:
+    cut: '> 1.5 and < 5.5'
+    expression: p2_ETA > 1.5 && p2_ETA < 5.5
+    eff_mc: 1.0
+    eff_sb: 0.9999843005962936
+    acc_mc: 0.7830228176679924
+    acc_sb: 0.4464393405619945
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 261835
+    n_total_sb: 15860475
+    n_pass_sb: 15860226
+    n_acc_sb: 7080740
+  p3_PT:
+    cut: '> 100'
+    expression: p3_PT > 100
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 0.7830228176679924
+    acc_sb: 0.4464393405619945
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 261835
+    n_total_sb: 15860475
+    n_pass_sb: 15860475
+    n_acc_sb: 7080740
+  p3_P:
+    cut: '> 1500 and < 100000'
+    expression: p3_P > 1500 && p3_P < 100000
+    eff_mc: 0.9112832321540716
+    eff_sb: 0.9079463256932722
+    acc_mc: 0.7202069439875595
+    acc_sb: 0.3903582963309737
+    n_total_mc: 334390
+    n_pass_mc: 304724
+    n_acc_mc: 240830
+    n_total_sb: 15860475
+    n_pass_sb: 14400460
+    n_acc_sb: 6191268
+  p3_ETA:
+    cut: '> 1.5 and < 5.5'
+    expression: p3_ETA > 1.5 && p3_ETA < 5.5
+    eff_mc: 1.0
+    eff_sb: 0.9999928123211946
+    acc_mc: 0.7202069439875595
+    acc_sb: 0.39035709838450616
+    n_total_mc: 334390
+    n_pass_mc: 334390
+    n_acc_mc: 240830
+    n_total_sb: 15860475
+    n_pass_sb: 15860361
+    n_acc_sb: 6191249

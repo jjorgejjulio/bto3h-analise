@@ -1,0 +1,135 @@
+# Configuracao central do pipeline B -> h h h (Run 3)
+
+channel_order: [KKK, KPIPI, KPIK, PIPIPI, PPK, PPPI]
+
+
+# ----------------------------------------------------------------- entrada
+input:
+  data:
+    dir: "${BTOHHH_INPUT_DIR:-/focus/data1000/JorgeJulio/dados2026/data}"
+    samples:
+      2025r1_magdown: "*collision25_sprucing25r1_magdown*.root"
+      2025r1_magup:   "*collision25_sprucing25r1_magup*.root"
+      # 2025r2_magdown: "*collision25_sprucing25r2_magdown*.root"
+      # 2025r2_magup:   "*collision25_sprucing25r2_magup*.root"
+
+  mc_samples:
+    magdown_w21:    "mc_{tag}_25r1_magdown_w21_spruce*.root"
+    magup_w22_25:   "mc_{tag}_25r1_magup_w22_25_spruce*.root"
+    magdown_w28_36: "mc_{tag}_25r1_magdown_w28_36_spruce*.root"
+    magup_w37_43:   "mc_{tag}_25r1_magup_w37_43_spruce*.root"
+    magdown_w43_45: "mc_{tag}_25r1_magdown_w43_45_spruce*.root"
+
+  groups:
+    hhh:
+      data_tree: "hhh/DecayTree"
+      mc_tree: "hhh/DecayTree"
+      mcgen_tree: "hhh_MCGen/MCDecayTree"
+      schema: run3
+    pph:
+      data_tree: "pph/DecayTree"
+      mc_tree: "hhh/DecayTree"                # o MC PPK/PPPI so tem hhh/DecayTree
+      mcgen_tree: "hhh_MCGen/MCDecayTree"
+      schema: run3
+
+  channels:
+    KKK:
+      group: hhh
+      mc_dir: "${BTOHHH_MC_DIR_KKK:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btokkk
+    KPIPI:
+      group: hhh
+      mc_dir: "${BTOHHH_MC_DIR_KPIPI:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btokpipi
+      mc_samples_exclude: [magup_w37_43]      # ainda nao produzida
+    KPIK:
+      group: hhh
+      mc_dir: "${BTOHHH_MC_DIR_KPIK:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btokpik
+    PIPIPI:
+      group: hhh
+      mc_dir: "${BTOHHH_MC_DIR_PIPIPI:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btopipipi
+    PPK:
+      group: pph
+      mc_dir: "${BTOHHH_MC_DIR_PPK:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btoppk
+    PPPI:
+      group: pph
+      mc_dir: "${BTOHHH_MC_DIR_PPPI:-/focus/data1000/JorgeJulio/dados2026/mc}"
+      mc_tag: btopppi
+      mc_samples_exclude: [magdown_w28_36]    # ainda nao produzida
+
+
+# ----------------------------------------------------------------- saida
+output:
+  results_root: "."
+  data_root: "${BTOHHH_OUTPUT_DIR:-/focus/data1000/JorgeJulio/dados2026/output}"
+  final_mass_plots_dir: "final_mass"
+
+
+# ----------------------------------------------------------------- selecao
+# Cada etapa e gravada em <data_root>/<CH>/<pasta da etapa>/
+selection:
+  save_stage_datasets: true
+  stages:
+    - {name: basesel,           cuts: "configs/base_sel/cuts_basesel.yaml",   folder: base_sel,  apply: true,  save: true}
+    - {name: loose_sel,         cuts: "configs/loose_sel/cuts_loose_sel.yaml", folder: base_sel,  apply: true,  save: true}
+    - {name: trigger,           cuts: "configs/trigger/cuts_trigger.yaml",    folder: base_sel,  apply: false}
+    - {name: vertex_kinematics, cuts: "configs/vk/cuts_vk.yaml",              folder: V_K,       apply: true,  save: true}
+    - {name: pid_loose,         cuts: "configs/pid_loose/cuts_{CH}.yaml",     folder: PID_LOOSE, apply: true,  save: true}
+  channel_config: "configs/base_sel/base_sel_{CH}.yaml"
+  final_mass_config: "configs/final_mass/final_mass_{CH}.yaml"
+  mc_truth:
+    require_b_trueid: true
+    check_charge_sign: false
+    require_bkgcat_zero: false
+  post_pid_loose:
+    KKK:    [pid_tight, pid_update, veto]
+    KPIPI:  [pid_tight, pid_update, veto]
+    KPIK:   [pid_tight, pid_update, veto]
+    PIPIPI: [pid_tight, pid_update, veto]
+    PPK:    [pid_tight, pid_update]
+    PPPI:   [pid_tight, pid_update]
+
+
+# ----------------------------------------------------------------- recursos
+resources:
+  n_threads: 8
+
+
+# ----------------------------------------------------------------- massa e sideband
+mass_branch_data:
+  KKK: "B_M_KKK"
+  KPIPI: "B_M_KPIPI"
+  KPIK: "B_M_KPIK"
+  PIPIPI: "B_M_PIPIPI"
+  PPK: "B_M_PPK"
+  PPPI: "B_M_PPPI"
+
+mass_branch_mc:
+  KKK: "B_M_KKK"
+  KPIPI: "B_M_KPIPI"
+  KPIK: "B_M_KPIK"
+  PIPIPI: "B_M_PIPIPI"
+  PPK: "B_M_PPK"
+  PPPI: "B_M_PPPI"
+
+sideband_cut_mev: 5450
+
+
+# ----------------------------------------------------------------- etapas ligadas por canal
+active_channels:
+  KKK:    {selection: true, crossfeed: false, pid_tight: true, pid_update: true, veto: false, crossfeed_final: false, splot: false, mva: false, mva_pid_loose: false, final_fit: false, final_mass: false}
+  KPIPI:  {selection: false, crossfeed: false, pid_tight: false, pid_update: false, veto: false, crossfeed_final: false, splot: false, mva: false, mva_pid_loose: false, final_fit: false, final_mass: false}
+  KPIK:   {selection: false, crossfeed: false, pid_tight: false, pid_update: false, veto: false, crossfeed_final: false, splot: false, mva: false, mva_pid_loose: false, final_fit: false, final_mass: false}
+  PIPIPI: {selection: false, crossfeed: false, pid_tight: false, pid_update: false, veto: false, crossfeed_final: false, splot: false, mva: false, mva_pid_loose: false, final_fit: false, final_mass: false}
+  PPK:    {selection: false, crossfeed: false, pid_tight: false, pid_update: false, crossfeed_final: false, splot: false, mva: false, mva_pid_loose: false, final_fit: false, final_mass: false}
+  PPPI:   {selection: false, crossfeed: false, pid_tight: false, pid_update: false, crossfeed_final: false, splot: false, mva: false, mva_pid_loose: false, final_fit: false, final_mass: false}
+
+
+mva_pipeline_dir: "../../MVA"
+final_fit_dir: "../../FINAL_FIT"
+
+integrated_luminosity_pb: 43
+center_of_mass_energy_tev: 13.6

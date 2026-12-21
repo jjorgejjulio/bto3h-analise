@@ -1,0 +1,101 @@
+# MVA do B -> hhh -- python mva_pipeline.py --channel <CH> [--step train|apply|threshold|cut|all]
+#
+#   train      sinal = MC do nivel pre-MVA (L4) no intervalo do fit de massa, pesado pelo w_mc do sPlot
+#              (um GBReweighter por bloco: nLongTracks + Dalitz + cinematica + vertice + features); fundo = dado do L4 com m > background.min_mev (sem as reflexoes).
+#              k-fold pelo EVENTNUMBER: cada candidato recebe o score do modelo que nao o viu.
+#              classifier: ugb = uGB do hep_ml, com um termo na perda que deixa a eficiencia do sinal plana no square
+#              Dalitz (m', theta'); xgboost = XGBoost.
+#   apply      score XGB_PROB em todo o L4 (dado e MC; no MC tambem w_mc e w_acc)
+#              -> <data_root>/<CH>/MVA/APPLY/l5_<data|mc>_<CH>__<amostra>.root
+#   threshold  janela mu +- n sigma_eff do fit sem corte; FOM = S/sqrt(S+B) e pureza:
+#                fom: sideband  (padrao, o metodo do PID tight) S = S0 x fracao do MC na janela que passa o corte;
+#                               B = exponencial da sideband extrapolada para a janela
+#                fom: fit       o dado que passa o corte e ajustado de novo; S e B (combinatorio + peakings) sao os
+#                               rendimentos do fit na janela (em threshold.fit_efficiencies)
+#              Depois, fits de massa sem e com o corte (por bloco de run e todos juntos) e a razao do Dalitz com/sem
+#              corte (dado e MC sem peso, |m - m_B| < 50 MeV), em 2D e em 1D.
+#   cut        XGB_PROB > corte -> <data_root>/<CH>/MVA/FINAL/l5_<data|mc>_<CH>_mvacut__<amostra>.root (entrada do fit final)
+
+final_pipeline_dir: "../study_selections/FINAL"
+results_root: "RESULTS_MVA"
+n_threads: 16
+
+features:                      # o mesmo set nos quatro canais; nunca uma variavel junto com a versao chi2 dela e
+                               # nenhuma variavel feita do momento das filhas (p, p_T dos tracos, pointing)
+                               # (label/range/log_y: o painel da variavel no FEATURES_<CH>; log_y = eixo y em log)
+  B_DELTAR_05_CC_CONE_ASYM_PT: {label: '$p_T$ asymmetry (cone 0.5)', range: [-1.0, 1.0]}
+  B_SUM_IPCHI2_OWNPV:          {label: '$\sum$ IP$\chi^2$(tracks)', log_y: true, range: [0.0, 300000.0]}   # so no plot: < 3e5
+  B_IPCHI2_OWNPV:              {label: 'IP$\chi^2(B)$'}
+  B_VCHI2DOF:                  {label: 'vertex $\chi^2$/ndf'}
+  B_MAXDOCA:                   {label: 'max DOCA [mm]'}
+  LOG_FDCHI2:                  {label: 'log$_{10}$ FD$\chi^2(B)$'}
+  B_ETA:                       {label: '$\eta(B)$', range: [1.5, 5.5]}
+  B_PT:                        {label: '$p_T(B)$ [MeV/$c$]', range: [0.0, 30000.0]}
+  LOG_MIN_IPCHI2:              {label: 'log$_{10}$ min IP$\chi^2$(tracks)'}
+  MAX_GHOST:                   {label: 'max ghost probability (tracks)', log_y: true}
+  LOG_1M_DIRA:                 {label: 'log$_{10}$(1 $-$ DIRA($B$))', range: [-12.0, -3.0]}
+
+signal_weights: splot          # splot = MC pesado pelo w_mc do sPlot; none = MC sem peso
+train_weight_cap: 0.80         # no treino, o w_mc acima deste quantil e cortado (as metricas usam o peso inteiro):
+                               # com N_eff/N ~ 20%, os poucos eventos de peso grande eram decorados (overtraining:
+                               # com 0.95 o sinal de teste ainda sobrava 2-3x acima do treino na cauda de score baixo)
+
+background:
+  min_mev: 5500                # fundo do treino: dado com m > isto, sem teto (channels.<CH>.background_min_mev troca por canal)
+  reflection_veto_mev: 60      # tira do fundo o candidato com |m(outra hipotese) - m_B| < isto
+
+kfold: 5                       # fold = EVENTNUMBER % kfold
+validation_fraction: 0.2       # parte do treino de cada fold separada para o early stopping (nunca o fold de teste)
+
+classifier: ugb                # ugb | xgboost
+
+ugb:                           # hep_ml.gradientboosting.UGradientBoostingClassifier + BinFlatnessLossFunction
+  n_estimators: 800            # arvores do primeiro treino (todas sao treinadas: as curvas mostram o minimo)
+  max_estimators: 1600         # sem minimo na validacao: treina de novo com o dobro, ate este teto (de 1600 a 3200
+                               # arvores a AUC de teste ganhava ~0.003 e o sinal de treino descolava do de teste)
+  early_stopping:              # null = fica com as n_estimators
+    rounds: 100                # para quando 100 arvores seguidas nao acham log loss da validacao menor que a melhor
+    tol: 0.0                   #   (o minimo de verdade, como no XGBoost); fica o numero de arvores do minimo
+  # regularizacao contra o overtraining (19/12: KS do sinal 0.10 no KPIK; 20/12: so o SINAL de teste acima do treino
+  # na cauda de score baixo, o fundo bate): o que mexe so no sinal e o peso w_mc (cap acima) e o termo de planura,
+  # que empurra para cima os eventos de sinal do treino com score baixo nos bins do Dalitz com eficiencia baixa
+  max_depth: 3
+  learning_rate: 0.05
+  subsample: 0.5
+  min_samples_leaf: 3000
+  flatness: 10.0               # fl_coefficient: peso da planura da eficiencia do sinal em (m', theta')
+  flatness_bins: 8             # bins por eixo de (m', theta') na perda
+  max_per_class: 100000        # eventos por classe em cada treino (o uGB usa 1 nucleo por treino)
+
+xgboost:                       # so com classifier: xgboost
+  n_estimators: 300
+  early_stopping_rounds: 25    # null = sem parada antecipada
+  max_depth: 3
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  tree_method: hist
+
+shap:                          # SHAP_SUMMARY / SHAP_IMPORTANCE no TRAIN: amostra do teste (cada evento com o modelo do
+  n_per_class: 2000            # fold que nao o viu); eventos por classe, sinal sorteado ~ w_mc; 0 = sem SHAP
+
+threshold:
+  fom: sideband                # sideband = como no PID tight: S = S0 x eficiencia do MC na janela, B = exponencial
+                               # da sideband extrapolada para a janela; fit = S e B de um fit do dado em cada corte
+  fit_efficiencies: [0.995, 0.99, 0.98, 0.97, 0.96, 0.95, 0.93, 0.90, 0.85, 0.80]   # eficiencias do sinal (MC) dos fits
+  scan: [0.0, 0.98, 50]        # inicio, fim, pontos (curvas de eficiencia e FOM pela sideband)
+  window_nsigma: 2.0           # janela do sinal: mu +- isso * sigma_eff
+  lambda_fixed: true           # fom: sideband -- inclinacao da exponencial fixa no fit sem corte; false = refit a cada corte
+  fits_per_block: true         # fits de massa sem x com corte tambem em cada bloco de run
+  dalitz_ratio_bins: [25, 24]  # razao do Dalitz com/sem corte: bins por eixo no Dalitz (dado) e em m' no SDP (MC)
+  dalitz_1d_bins: 20
+
+score_branch: XGB_PROB
+
+channels:                      # cut: null = corte da FOM maxima; um numero = esse corte
+                               # background_min_mev: fundo do treino do canal; sideband_mev: sideband da FOM
+                               # (sem ela: mass_windows do paths.yaml)
+  KKK:    {cut: null, sideband_mev: [5500, 5650]}
+  KPIPI:  {cut: null, sideband_mev: [5500, 5650]}
+  KPIK:   {cut: null, sideband_mev: [5500, 5650]}
+  PIPIPI: {cut: null, sideband_mev: [5500, 5650]}

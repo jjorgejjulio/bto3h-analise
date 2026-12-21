@@ -1,0 +1,30 @@
+channel: "KPIK"
+results_root: "."
+
+existing_l0_data: "RESULTS_KPIK/base_sel/l0_data_KPIK.root"
+existing_l0_mc: "RESULTS_KPIK/base_sel/l0_mc_KPIK.root"
+
+step5_charm_veto_study:
+  input_data: "RESULTS_KPIK/PID_TIGHT/l3_data_KPIK.root"
+  input_mc: "RESULTS_KPIK/PID_TIGHT/l3_mc_KPIK.root"
+  folder_prefix: "VETO"
+  # janelas: centro +- n_sigma x sigma_eff do fit de cada variavel; n_sigma e override em configs/veto/veto_windows.yaml
+  plot_range_gev: [1.6, 2.35]
+  veto_studies:
+    - name: "D0_veto_dados_reais"
+      resonance_name: "D0"
+      path_pattern: "RESULTS_KPIK/PID_TIGHT/l3_data_KPIK.root"
+      tree_name: "DecayTree"
+      mass_range: [1815.0, 1910.0]
+      mass_guess: 1864.84
+      symmetrize: true
+      signal_model_by_var:
+        B_M23_piK_SYM: "gauss_double_cb"
+        B_M13_KK_SYM: "gauss_double_cb"
+      variable_pairs:
+        - ["B_M23_piK", "B_M13_KK"]
+        - ["B_M13_Kpi", "B_M13_Kpi"]
+        - ["B_M13_piK", "B_M13_piK"]
+        - ["B_M23_KK", "B_M23_KK"]
+
+d0_veto_plots: {}

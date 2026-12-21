@@ -1,0 +1,4 @@
+ap_path: /eos/lhcb/grid/prod/lhcb/anaprod/lhcb/LHCb/Collision25/REALDATA.ROOT/00416941
+cuts_yaml: cuts/OfflineSel_BToHHH_loose.yaml
+name: butohhh_collision25_sprucing25r1_magdown
+output_dir: /eos/user/j/jobarrei/dados_2025/data

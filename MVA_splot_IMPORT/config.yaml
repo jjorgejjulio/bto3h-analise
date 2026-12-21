@@ -1,0 +1,301 @@
+# Configuracao completa (sPlot -> treino -> aplicacao -> threshold -> .root finais). Para so aplicar um modelo pronto,
+# veja o config_apply.yaml (ele herda tudo daqui com base: config.yaml e troca so o que muda).
+
+n_threads: 8
+python: python
+seed: 42
+
+# --------------------------------------------------------------------------------------------------- saidas
+output:
+  dir: "RESULTS"               # pasta de saida de tudo: <dir>/<CH>/{splot,mva,threshold,final}
+                               # (relativa a pasta deste config, ou absoluta)
+  threshold_dir: null          # caminho dos plots e do threshold_<CH>.yaml; null = <dir>/<CH>/threshold
+                               # ({CH} = canal; sem {CH}, fica em <threshold_dir>/<CH>)
+  root_dir: null               # caminho dos .root finais e do mva_cut_<CH>.yaml; null = <dir>/<CH>/final ({CH} idem)
+  root_uncut: "{kind}/{name}_mva.root"      # .root com o score, SEM corte (null = nao grava)
+  root_cut: "{kind}/{name}_mvacut.root"     # .root so com score > corte (null = nao grava)
+                               # {name} = arquivo de entrada sem .root, {kind} = data ou mc, {CH} = canal
+
+steps:
+  splot: true
+  splot_plots: true
+  train: true
+  apply: true
+  threshold: true
+  apply_threshold: true
+
+use_splot: true                # true: o threshold e os .root finais usam as saidas do sPlot (blocos de run, cross-feeds,
+                               # pesos do MC); false: nao dependem do sPlot (so aplicar um modelo pronto)
+
+b_mass_mev: 5279.34
+particle_mass_mev: {K: 493.677, PI: 139.57039, P: 938.272088}
+latex: {K: 'K', PI: '\pi', P: 'p'}
+
+# ------------------------------------------------------------------------- nomes das branches nas ntuplas
+# {CH} = canal, {i} = traco 1-3, {c} = X/Y/Z, {ij} = 12/13/23. Um canal pode trocar qualquer um destes em
+# channels.<CH>.branches (ex.: channels.KKK.branches: {mass: "Bu_M"}).
+branches:
+  mass: "B_M_{CH}"             # massa do B (MeV)
+  run: "RUNNUMBER"             # numero do run (blocos de run do sPlot)
+  event: "EVENTNUMBER"         # numero do evento: escolhe o fold do k-fold (o modelo que nao viu o candidato)
+  track_momentum: "p{i}_P{c}"  # momentos dos tracos (Dalitz, square Dalitz, veto de reflexoes); uma lista de 3 moldes
+                               # = um por traco: ["K1_P{c}", "K2_P{c}", "Km_P{c}"]
+  two_body_mass: "B_M{ij}_{CH}"   # massas de dois corpos do sPlot; null = calcula dos momentos
+
+# variaveis construidas: os nomes aqui dentro tambem sao branches das ntuplas
+engineered:
+  Pointing_PT: {kind: pointing_pt, b_momentum: "B_P{c}", track_momentum: "p{i}_P{c}",
+                end_vertex: "B_END_V{c}", pv: "B_V{c}_OWNPV"}
+  ipownpvsum: {kind: sum, branches: [p1_IP_OWNPV, p2_IP_OWNPV, p3_IP_OWNPV]}
+  min_ipchi2: {kind: min, branches: [p1_IPCHI2_OWNPV, p2_IPCHI2_OWNPV, p3_IPCHI2_OWNPV]}
+  B_PTMEAN: {kind: scale, branch: B_SUMPT, factor: 0.3333333333333333}
+  B_FDRHO: {kind: fd_rho, end_vertex: "B_END_V{c}", pv: "B_V{c}_OWNPV"}
+  MAX_GHOST: {kind: max, branches: [p1_TRGHOSTPROB, p2_TRGHOSTPROB, p3_TRGHOSTPROB]}
+
+channels:
+  KKK:
+    active: true
+    species: [K, K, K]
+    charges: [1, 1, -1]
+    decay: '$B^{\pm} \to K^{\pm} K^{\pm} K^{\mp}$'
+    mass_label: '$m(K^{\pm}K^{\pm}K^{\mp})$'
+    tree: DecayTree
+    data: "/courses/analises/Jorge_data/KKK/VETO/l4_data_KKK__*.root"
+    mc: "/courses/analises/Jorge_data/KKK/VETO/l4_mc_KKK__*.root"
+    crossfeeds:
+      KPIPI: {file: "/courses/analises/Jorge_data/CROSSFEED/final/KPIPI_KKK.root", range_mev: [5247, 5547], mass_guess_mev: 5397}
+    fit_range_mev: [5160, 5450]
+    sideband_mev: [5525, 5700]
+    mass_model:
+      options: {free_tails: true}
+    threshold_value: null
+  KPIPI:
+    active: true
+    species: [K, PI, PI]
+    charges: [1, 1, -1]
+    decay: '$B^{\pm} \to K^{\pm} \pi^{\pm} \pi^{\mp}$'
+    mass_label: '$m(K^{\pm}\pi^{\pm}\pi^{\mp})$'
+    tree: DecayTree
+    data: "/courses/analises/Jorge_data/KPIPI/VETO/l4_data_KPIPI__*.root"
+    mc: "/courses/analises/Jorge_data/KPIPI/VETO/l4_mc_KPIPI__*.root"
+    crossfeeds:
+      PIPIPI: {file: "/courses/analises/Jorge_data/CROSSFEED/final/PIPIPI_KPIPI.root", range_mev: [5200, 5550], mass_guess_mev: 5330}
+      KPIK: {file: "/courses/analises/Jorge_data/CROSSFEED/final/KPIK_KPIPI.root", range_mev: [5050, 5350], mass_guess_mev: 5230}
+    fit_range_mev: [5160, 5450]
+    sideband_mev: [5450, 5650]
+    mass_model:
+      options: {comb: exp2, peak_stretch: true, peak_scale: true}
+    dalitz: {pair: [2, 3], sq_pair: [2, 3]}   # square Dalitz no par em que o MC foi gerado plano (pi+ pi-)
+    threshold_value: null
+  KPIK:
+    active: true
+    species: [K, PI, K]
+    charges: [1, 1, -1]
+    decay: '$B^{\pm} \to K^{\pm} \pi^{\pm} K^{\mp}$'
+    mass_label: '$m(K^{\pm}\pi^{\pm}K^{\mp})$'
+    tree: DecayTree
+    data: "/courses/analises/Jorge_data/KPIK/VETO/l4_data_KPIK__*.root"
+    mc: "/courses/analises/Jorge_data/KPIK/VETO/l4_mc_KPIK__*.root"
+    crossfeeds:
+      KKK: {file: "/courses/analises/Jorge_data/CROSSFEED/final/KKK_KPIK.root", range_mev: [5050, 5350], mass_guess_mev: 5230}
+      KPIPI: {file: "/courses/analises/Jorge_data/CROSSFEED/final/KPIPI_KPIK.root", range_mev: [5250, 5530], mass_guess_mev: 5310}
+    fit_range_mev: [5165, 5450]
+    sideband_mev: [5450, 5650]
+    mass_model:
+      options: {peak_shift: each, peak_scale: true}
+    dalitz: {pair: [1, 3], sq_pair: [2, 3]}   # Dalitz normal com K+ K-; square Dalitz no par gerado plano (pi+ K-)
+    threshold_value: null
+  PIPIPI:
+    active: true
+    species: [PI, PI, PI]
+    charges: [1, 1, -1]
+    decay: '$B^{\pm} \to \pi^{\pm} \pi^{\pm} \pi^{\mp}$'
+    mass_label: '$m(\pi^{\pm}\pi^{\pm}\pi^{\mp})$'
+    tree: DecayTree
+    data: "/courses/analises/Jorge_data/PIPIPI/VETO/l4_data_PIPIPI__*.root"
+    mc: "/courses/analises/Jorge_data/PIPIPI/VETO/l4_mc_PIPIPI__*.root"
+    crossfeeds:
+      KPIPI: {file: "/courses/analises/Jorge_data/CROSSFEED/final/KPIPI_PIPIPI.root", range_mev: [5050, 5350], mass_guess_mev: 5230}
+      KPIK: {file: "/courses/analises/Jorge_data/CROSSFEED/final/KPIK_PIPIPI.root", range_mev: [5006, 5306], mass_guess_mev: 5156}
+    fit_range_mev: [5200, 5450]
+    sideband_mev: [5450, 5650]
+    mass_model:
+      options: {peak_stretch: true, peak_scale: true}
+    threshold_value: null
+
+splot:
+  drop_multiple_candidates: true
+  use_crossfeeds: true
+  min_crossfeed_yield: 5.0
+  fit_bins: 2000
+  fit_retries: 3
+  max_edm_accept: 0.01
+  max_chi2_ndf: null
+  require_valid_signal_mc: false
+  n_bins_plot: 90
+  blocks: {}
+  use_blocks: []
+  auto_blocks: true
+  mc_period_order: [magdown_w21, magup_w22_25, magdown_w28_36, magup_w37_43, magdown_w43_45]
+  min_period_fraction: 0.005
+  signal_mc:
+    m0: [5279.0, 5240.0, 5320.0]
+    sigG: [30.0, 5.0, 80.0]
+    sig1: [15.0, 5.0, 60.0]
+    sig2: [15.0, 5.0, 60.0]
+    a1: [1.5, 0.3, 5.0]
+    n1: [3.0, 0.5, 30.0]
+    a2: [-1.5, -5.0, -0.3]
+    n2: [3.0, 0.5, 30.0]
+    fG: [0.2, 0.0, 1.0]
+    fCB: [0.5, 0.0, 1.0]
+  data_fit:
+    shift: [0.0, -20.0, 20.0]
+    scale: [1.0, 0.8, 1.5]
+    slope: [-0.005, -0.1, 0.0]
+  option_bounds:
+    alpha1: [null, 0.2, 8.0]
+    alpha2: [null, -8.0, -0.2]
+    n1: [null, 0.5, 60.0]
+    n2: [null, 0.5, 60.0]
+    k1: [1.0, 0.5, 2.0]
+    k2: [1.0, 0.5, 2.0]
+    slope2: [-0.008, -0.04, -0.0005]
+    f_exp: [0.7, 0.0, 1.0]
+    peak_shift: [0.0, -30.0, 30.0]
+    peak_scale: [1.0, 0.6, 1.8]
+    peak_stretch: [1.0, 0.5, 2.0]
+  crossfeed_fit:
+    min_events: 50
+    n_retries: 6
+    bounds:
+      sigma1: [15.0, 5.0, 80.0]
+      alpha1: [1.5, 0.1, 5.0]
+      n1: [2.0, 0.5, 30.0]
+      sigma2: [30.0, 10.0, 100.0]
+      alpha2: [-1.5, -5.0, -0.1]
+      n2: [2.0, 0.5, 30.0]
+      f: [0.5, 0.01, 0.99]
+  nlt_bins: 15
+  multiplicity_branch: nLongTracks
+  sdp_bins: 50
+  reweighter:
+    folds: 3
+    n_max: 200000
+    w_max: 5.0
+    closure_n_max: 200000
+    dalitz:
+      vars: null
+      params: {n_estimators: 400, learning_rate: 0.1, max_depth: 3, min_samples_leaf: 60, loss_regularization: 5.0}
+    kinematics_vertex:
+      vars: [B_P, B_PT, B_ETA, B_PHI,
+             p1_P, p1_PT, p1_ETA, p1_PHI, p2_P, p2_PT, p2_ETA, p2_PHI, p3_P, p3_PT, p3_ETA, p3_PHI,
+             B_IPCHI2_OWNPV, B_FDCHI2_OWNPV, B_DIRA_OWNPV, B_VCHI2DOF, B_MAXDOCA, B_SUM_IPCHI2_OWNPV]
+      with_mva_features: true
+      params: {n_estimators: 100, learning_rate: 0.1, max_depth: 4, min_samples_leaf: 150, loss_regularization: 5.0}
+    acceptance:
+      vars: [B_P, B_PT, B_ETA, B_PHI, B_IPCHI2_OWNPV, B_FDCHI2_OWNPV, B_DIRA_OWNPV, B_VCHI2DOF, B_MAXDOCA,
+             B_SUM_IPCHI2_OWNPV]
+      params: {n_estimators: 100, learning_rate: 0.1, max_depth: 4, min_samples_leaf: 150, loss_regularization: 5.0}
+  validation_groups:
+    - mva
+    - [nLongTracks, nTracks]
+    - [B_P, B_PT, B_ETA, B_PHI]
+    - [p1_P, p1_PT, p1_ETA, p1_PHI, p2_P, p2_PT, p2_ETA, p2_PHI, p3_P, p3_PT, p3_ETA, p3_PHI]
+    - [B_IPCHI2_OWNPV, B_FDCHI2_OWNPV, B_DIRA_OWNPV, B_VCHI2DOF, B_MAXDOCA, B_SUM_IPCHI2_OWNPV, min_ipchi2,
+       p1_IPCHI2_OWNPV, p2_IPCHI2_OWNPV, p3_IPCHI2_OWNPV]
+    - dalitz
+  window_nsigma: 2.0
+  independence_flag: 0.05
+  n_bins_validation: 40
+  plot_range: {ipownpvsum: [0.0, 15.0]}
+  compare:
+    - [Pointing_PT, 'Pointing', null]
+    - [B_MAXDOCA, 'max DOCA [mm]', null]
+    - [B_SUM_IPCHI2_OWNPV, 'log$_{10}$ $\Sigma$ IP$\chi^2$(tracks)', log10]
+    - [B_VCHI2DOF, '$B$ vertex $\chi^2$/ndf', null]
+    - [B_FDRHO, 'log$_{10}$ flight distance $\rho$($B$) [mm]', log10]
+    - [MAX_GHOST, 'max ghost probability (tracks)', null]
+    - [B_DELTAR_05_CC_CONE_ASYM_PT, '$p_T$ asymmetry (cone 0.5)', null]
+    - [B_PTMEAN, 'mean $p_T$(tracks) [GeV/$c$]', gev]
+    - [B_MAXPT, 'max $p_T$(tracks) [GeV/$c$]', gev]
+    - [B_P, '$p$($B$) [GeV/$c$]', gev]
+    - [B_PT, '$p_T$($B$) [GeV/$c$]', gev]
+    - [B_ETA, '$\eta$($B$)', null]
+    - [B_PHI, '$\phi$($B$)', null]
+    - [B_IPCHI2_OWNPV, 'log$_{10}$ IP$\chi^2$($B$)', log10]
+    - [B_DIRA_OWNPV, 'log$_{10}$(1 $-$ DIRA($B$))', 1m_log10]
+    - [B_FDCHI2_OWNPV, 'log$_{10}$ FD$\chi^2$($B$)', log10]
+    - [min_ipchi2, 'log$_{10}$ min IP$\chi^2$(tracks)', log10]
+    - [p1_P, '$p$(@1) [GeV/$c$]', gev]
+    - [p1_PT, '$p_T$(@1) [GeV/$c$]', gev]
+    - [p1_ETA, '$\eta$(@1)', null]
+    - [p1_PHI, '$\phi$(@1)', null]
+    - [p2_P, '$p$(@2) [GeV/$c$]', gev]
+    - [p2_PT, '$p_T$(@2) [GeV/$c$]', gev]
+    - [p2_ETA, '$\eta$(@2)', null]
+    - [p2_PHI, '$\phi$(@2)', null]
+    - [p3_P, '$p$(@3) [GeV/$c$]', gev]
+    - [p3_PT, '$p_T$(@3) [GeV/$c$]', gev]
+    - [p3_ETA, '$\eta$(@3)', null]
+    - [p3_PHI, '$\phi$(@3)', null]
+    - [p1_IPCHI2_OWNPV, 'log$_{10}$ IP$\chi^2$(@1)', log10]
+    - [p2_IPCHI2_OWNPV, 'log$_{10}$ IP$\chi^2$(@2)', log10]
+    - [p3_IPCHI2_OWNPV, 'log$_{10}$ IP$\chi^2$(@3)', log10]
+    - [nLongTracks, nLongTracks, null]
+    - [nTracks, nTracks, null]
+
+mva:
+  model_dir: null              # null = o modelo treinado aqui; um caminho ({CH} = canal) = modelo pronto (steps.train: false)
+  # variaveis do BDT: o mesmo set nos quatro canais; nunca uma variavel junto com a versao chi2 dela.
+  #   branch: nome da variavel na ntupla, se for diferente do nome do modelo (a esquerda). Sem branch: a branch com o
+  #           mesmo nome, ou a receita do bloco engineered (Pointing_PT, B_FDRHO, MAX_GHOST).
+  #   label / range / log_y: o painel da variavel no FEATURES_<CH> (log_y = eixo y em log)
+  # Com um modelo pronto, as variaveis lidas sao as do modelo; aqui so entra o nome de cada uma na ntupla.
+  features:
+    Pointing_PT:                 {branch: null, label: 'Pointing', range: [0.0, 0.3]}
+    B_DELTAR_05_CC_CONE_ASYM_PT: {branch: null, label: '$p_T$ asymmetry (cone 0.5)', range: [-1.0, 1.0]}
+    B_SUM_IPCHI2_OWNPV:          {branch: null, label: '$\sum$ IP$\chi^2$(tracks)', log_y: true}
+    B_IPCHI2_OWNPV:              {branch: null, label: 'IP$\chi^2(B)$'}
+    B_VCHI2DOF:                  {branch: null, label: 'vertex $\chi^2$/ndf'}
+    B_MAXDOCA:                   {branch: null, label: 'max DOCA [mm]'}
+    B_FDRHO:                     {branch: null, label: 'flight distance $\rho(B)$ [mm]', log_y: true}
+    B_ETA:                       {branch: null, label: '$\eta(B)$', range: [1.5, 5.5]}
+    MAX_GHOST:                   {branch: null, label: 'max ghost probability (tracks)', log_y: true}
+  background_min_mev: 5450
+  background_max_mev: null
+  max_background: null
+  reflection_veto_mev: 60
+  signal_weights: weight
+  train_weight_cap: 0.99       # no treino, o peso do sinal acima deste quantil e cortado
+  classifier: ugb              # ugb (hep_ml, eficiencia do sinal plana no square Dalitz) | xgboost
+  ugb: {n_estimators: 250, max_depth: 3, learning_rate: 0.1, subsample: 0.7, min_samples_leaf: 500,
+        flatness: 50.0, flatness_bins: 8, max_per_class: 100000}
+  n_folds: 5
+  fold_mode: event             # aplicacao: event = cada candidato com o modelo do fold dele (branches.event % n_folds),
+                               # o que nao o viu no treino; mean = media dos k modelos (ntupla sem o numero do evento)
+  validation_fraction: 0.2
+  n_train_monitor: 100000
+  params: {max_depth: 3, learning_rate: 0.05, subsample: 0.8, colsample_bytree: 0.8}
+  n_estimators: 300
+  early_stopping_rounds: null
+  plateau_fraction: null
+  score_branch: XGB_PROB
+
+threshold:
+  fom: sideband                # sideband = como no PID tight (S = S0 x eficiencia do MC, B extrapolado da sideband);
+                               # fit = S e B de um fit do dado em cada corte
+  fit_efficiencies: [0.995, 0.99, 0.98, 0.97, 0.96, 0.95, 0.93, 0.90, 0.85, 0.80]
+  n_sigma_window: 2.0
+  scan: [0.0, 0.98, 50]
+  lambda_fixed: true
+  fits_per_block: true
+  mc_weight: splot             # peso do MC na eficiencia do sinal: splot = w_total do sPlot; null = sem peso;
+                               # ou o nome de uma branch de peso do MC
+  dalitz_mass_window_mev: 50.0
+  dalitz_bins: [100, 50]
+  dalitz_ratio_bins: [25, 24]
+  dalitz_1d_bins: 20
+
+plots:
+  font_size: 28                # rotulos e escalas das variaveis: em mva.features

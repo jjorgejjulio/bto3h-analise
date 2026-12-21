@@ -1,0 +1,14 @@
+channel: KPIPI
+stage: veto
+expression: (B_M23_pipi < 1812.5752 || B_M23_pipi > 1900.5049) && (B_M13_Kpi < 1812.5752
+  || B_M13_Kpi > 1900.5049) && (B_M23_Kpi < 1804.9933 || B_M23_Kpi > 1905.7853) &&
+  (B_M13_KK < 1804.9933 || B_M13_KK > 1905.7853)
+source: steps/step_veto_windows.py
+units: MeV, MeV/c, MeV/c^2
+written: '2026-12-21T00:04:26'
+details:
+  veto_effective: ./RESULTS_KPIPI/VETO/veto_effective_KPIPI.yaml
+  settings: /home/jovyan/WORK_JORGE/btohhh-run-3-analysis/Analysis/study_selections/FINAL/configs/veto/veto_windows.yaml
+  n_sigma: 5.0
+  strip: false
+  override: {}

@@ -1,0 +1,127 @@
+# sPlot por bloco de run e correcao do MC de sinal (utils_selections/splot.py + mccorr.py), nivel pre-MVA (L4)
+#   1. blocos de run: cada amostra de MC com o periodo dela no dado (maiores buracos de RUNNUMBER)
+#   2. em cada bloco: forma do sinal no MC do bloco, fit de massa do dado (fits/mass_model.yaml) e sWeights
+#   3. correcao do MC (bloco correction): w_nLT x UM GBReweighter por bloco com todas as variaveis juntas
+#      (nLongTracks + cinematica do B + variaveis do MVA + Dalitz), alvo = dado sWeighted; hiperparametros do Optuna
+#      (um conjunto por canal; objetivo = chi2/ndf medio dado x MC das projecoes, fora do fold), 30% de TESTE que o
+#      Optuna nunca ve; producao em 2 folds sobre todos os eventos
+#        w_mc     -> peso do sinal no MVA          w_mc_alt -> sistematica          w_acc -> eficiencia (sem Dalitz)
+#   4. fechamento no TESTE (sem correcao / correcao antiga / nova, bootstrap) e validacao dado x MC
+#   Sem PID nesta etapa (nao ha PIDCalib): nenhuma variavel de PID entra na correcao nem no MVA (o codigo confere).
+
+run_blocks: {}             # {amostra de MC: [run inicial, run final]}; vazio = automatico
+max_edm_accept: 0.01       # fit que o Minuit chama de invalido mas convergiu com edm < isto: aceito, com aviso
+
+correction:                # receita: w_PID = w_nLT (bloco nlt, sem PIDCalib) -> GBReweighter por bloco
+  seed: 12345
+  test_fraction: 0.30      # por bloco, MC e dado: conjunto de TESTE (fechamento final; o Optuna nunca ve)
+  n_folds: 2               # folds do reweighter (Optuna e producao): cada candidato recebe o peso do modelo que nao o viu
+  n_max: 200000            # candidatos por bloco no treino de producao
+  w_max: 20.0              # teto do multiplicador (o Dalitz do MC e plano: precisa de multiplicador grande no phi)
+  vars:
+    # treino: multiplicidade, cinematica do B, as variaveis do MVA (@mva) e o Dalitz (@dalitz = eixos do Dalitz do
+    # canal + m', theta'). A cinematica das filhas sai do B + Dalitz (B sem spin: decaimento isotropico), entao ela
+    # nao entra no treino, so no chi2 do Optuna (check) e na validacao.
+    train: [nLongTracks, B_P, B_PT, B_ETA, "@mva", "@dalitz"]
+    check: [p1_P, p1_PT, p1_ETA, p2_P, p2_PT, p2_ETA, p3_P, p3_PT, p3_ETA]
+  params: {max_depth: 4, n_estimators: 80, learning_rate: 0.21, min_samples_leaf: 1000, loss_regularization: 25.0,
+           subsample: 0.75}   # so sem Optuna (optuna.mode: never): o melhor trial do KKK na rodada de 19/12
+  optuna:
+    mode: always           # always = roda; auto = so se o canal nao tem optuna_best com as mesmas variaveis; never
+    n_trials: 40           # no maximo; para antes se patience trials seguidos nao melhoram o melhor
+    patience: 12
+    timeout_s: 3600        # teto de 1 h por canal (na rodada de 19/12 cada trial levou 15 s - 3 min)
+    n_parallel: 1          # 1 tentativa por vez; cada uma treina os blocos x folds em paralelo (resources.n_threads)
+    n_max_per_block: 40000
+    n_bins: 30             # bins (quantis do dado) do chi2 de cada variavel
+    lambda_neff: 1.0       # objetivo = media dos chi2/ndf (treino + check, fora do fold) + lambda_neff (1 - N_eff/N)
+    lambda_cap: 5.0        #            + lambda_cap f_teto
+    # espaco: a regiao boa da rodada de 19/12 (KKK, 13 trials: learning_rate < 0.04 com poucas arvores e
+    # min_samples_leaf ~3000 ficaram ruins, objetivo 5-11; os melhores, ~2.5, tem depth 4-6 e min_samples_leaf ~1000)
+    space: {max_depth: [3, 6], n_estimators: [60, 450], learning_rate: [0.04, 0.3], min_samples_leaf: [200, 1500],
+            loss_regularization: [3.0, 40.0], subsample: [0.6, 1.0]}
+    start:                 # primeiros trials (os 3 melhores daquela rodada); o TPE refina a partir deles
+      - {max_depth: 4, n_estimators: 78, learning_rate: 0.21, min_samples_leaf: 984, loss_regularization: 24.6, subsample: 0.75}
+      - {max_depth: 5, n_estimators: 132, learning_rate: 0.053, min_samples_leaf: 233, loss_regularization: 27.7, subsample: 0.96}
+      - {max_depth: 6, n_estimators: 448, learning_rate: 0.089, min_samples_leaf: 941, loss_regularization: 6.2, subsample: 0.66}
+  closure:                 # classificador de fechamento FIXO, nas variaveis de treino
+    classifier: {max_depth: 5, max_iter: 300, learning_rate: 0.1, min_samples_leaf: 100}
+    n_folds: 2
+    n_max: 200000
+    n_bootstrap: 50
+
+# ---- w_nLT e listas antigas (reweighter.*.vars ainda definem o que e lido)
+nlt:
+  n_bins: 15               # bins de nLongTracks em quantis do dado
+
+reweighter:
+  folds: 3
+  n_max: 200000            # candidatos (dado e MC) no treino de cada reweighter; o resto do MC usa a media dos folds
+  w_max: 5.0               # teto do multiplicador de cada reweighter
+  dalitz:
+    vars: null             # null = m', theta' e os eixos do Dalitz (dalitz.yaml)
+    params: {n_estimators: 400, learning_rate: 0.1, max_depth: 3, min_samples_leaf: 60, loss_regularization: 5.0}
+  kinematics_vertex:
+    vars: [B_P, B_PT, B_ETA, B_PHI,
+           p1_P, p1_PT, p1_ETA, p1_PHI, p2_P, p2_PT, p2_ETA, p2_PHI, p3_P, p3_PT, p3_ETA, p3_PHI,
+           B_IPCHI2_OWNPV, B_FDCHI2_OWNPV, B_DIRA_OWNPV, B_VCHI2DOF, B_MAXDOCA, B_SUM_IPCHI2_OWNPV]
+    with_mva_features: true          # + as variaveis do BDT (mva_config)
+    params: {n_estimators: 100, learning_rate: 0.1, max_depth: 4, min_samples_leaf: 150, loss_regularization: 5.0}
+  acceptance:
+    vars: [B_P, B_PT, B_ETA, B_PHI, B_IPCHI2_OWNPV, B_FDCHI2_OWNPV, B_DIRA_OWNPV, B_VCHI2DOF, B_MAXDOCA,
+           B_SUM_IPCHI2_OWNPV]
+    params: {n_estimators: 100, learning_rate: 0.1, max_depth: 4, min_samples_leaf: 150, loss_regularization: 5.0}
+
+
+mva_config: "../../MVA/mva.yaml"   # relativo a study_selections/FINAL
+
+validation_groups:         # um PDF (2 x 2 paineis) por grupo: validation/splot_validation_<CH>_<grupo>_<i>.pdf
+  mva: mva                 #   as variaveis do BDT (todas no treino do reweighter, via @mva)
+  kinematics: [nLongTracks, B_P, B_PT, B_ETA]          # o resto do treino do reweighter
+  dalitz: dalitz           #   eixos do Dalitz do canal + m', theta' (no treino, via @dalitz)
+  daughters: [p1_P, p1_PT, p1_ETA, p2_P, p2_PT, p2_ETA, p3_P, p3_PT, p3_ETA]   # controle: so no chi2 do Optuna
+
+n_bins_compare: 40
+compare:                   # [branch, rotulo, log10 | 1m_log10 | gev | null]; @i = traco i
+  - [LOG_1M_DIRA, 'log$_{10}$(1 $-$ DIRA($B$))', null]
+  - [B_MAXDOCA, 'max DOCA [mm]', null]
+  - [B_SUM_IPCHI2_OWNPV, 'log$_{10}$ $\Sigma$ IP$\chi^2$(tracks)', log10]
+  - [B_VCHI2DOF, '$B$ vertex $\chi^2$/ndf', null]
+  - [LOG_FDCHI2, 'log$_{10}$ FD$\chi^2$($B$)', null]
+  - [LOG_MIN_IPCHI2, 'log$_{10}$ min IP$\chi^2$(tracks)', null]
+  - [MAX_GHOST, 'max ghost probability (tracks)', null]
+  - [B_DELTAR_05_CC_CONE_ASYM_PT, '$p_T$ asymmetry (cone 0.5)', null]
+  - [B_PTMEAN, 'mean $p_T$(tracks) [GeV/$c$]', gev]
+  - [B_MAXPT, 'max $p_T$(tracks) [GeV/$c$]', gev]
+  - [B_P, '$p$($B$) [GeV/$c$]', gev]
+  - [B_PT, '$p_T$($B$) [GeV/$c$]', gev]
+  - [B_ETA, '$\eta$($B$)', null]
+  - [B_PHI, '$\phi$($B$)', null]
+  - [B_IPCHI2_OWNPV, 'log$_{10}$ IP$\chi^2$($B$)', log10]
+  - [B_DIRA_OWNPV, 'log$_{10}$(1 $-$ DIRA($B$))', 1m_log10]
+  - [B_FDCHI2_OWNPV, 'log$_{10}$ FD$\chi^2$($B$)', log10]
+  - [B_ENDVERTEX_CHI2, '$B$ vertex $\chi^2$', null]
+  - [min_ipchi2, 'log$_{10}$ min IP$\chi^2$(tracks)', log10]
+  - [B_SUMPT, '$\Sigma p_T$(tracks) [GeV/$c$]', gev]
+  - [ipownpvsum, '$\Sigma$ IP(tracks) [mm]', null]
+  - [p1_P, '$p$(@1) [GeV/$c$]', gev]
+  - [p1_PT, '$p_T$(@1) [GeV/$c$]', gev]
+  - [p1_ETA, '$\eta$(@1)', null]
+  - [p1_PHI, '$\phi$(@1)', null]
+  - [p2_P, '$p$(@2) [GeV/$c$]', gev]
+  - [p2_PT, '$p_T$(@2) [GeV/$c$]', gev]
+  - [p2_ETA, '$\eta$(@2)', null]
+  - [p2_PHI, '$\phi$(@2)', null]
+  - [p3_P, '$p$(@3) [GeV/$c$]', gev]
+  - [p3_PT, '$p_T$(@3) [GeV/$c$]', gev]
+  - [p3_ETA, '$\eta$(@3)', null]
+  - [p3_PHI, '$\phi$(@3)', null]
+  - [p1_IPCHI2_OWNPV, 'log$_{10}$ IP$\chi^2$(@1)', log10]
+  - [p2_IPCHI2_OWNPV, 'log$_{10}$ IP$\chi^2$(@2)', log10]
+  - [p3_IPCHI2_OWNPV, 'log$_{10}$ IP$\chi^2$(@3)', log10]
+  - [nLongTracks, nLongTracks, null]
+  - [nTracks, nTracks, null]
+plot_range: {ipownpvsum: [0.0, 15.0], B_DELTAR_05_CC_CONE_ASYM_PT: [-1.0, 1.0]}
+
+# ---- gravado pelo pipeline so com optuna.mode auto (mccorr.save_best): melhores hiperparametros por canal -- deixe por ultimo
+optuna_best: {}

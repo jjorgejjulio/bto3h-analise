@@ -1,0 +1,1311 @@
+CUMULATIVE:
+  reference: 'start (mc_truth: entrada da selecao)'
+  definition: cumulative_efficiency = N_after / N_start
+  mc:
+  - stage: start
+    label: start
+    n_before: null
+    n_after: 302283
+    stage_efficiency: null
+    cumulative_efficiency: 1.0
+  - stage: HLT1
+    label: HLT1
+    n_before: 302283
+    n_after: 297242
+    stage_efficiency: 0.9833235742664986
+    cumulative_efficiency: 0.9833235742664986
+  - stage: loose_sel
+    label: loose_sel
+    n_before: 297242
+    n_after: 256844
+    stage_efficiency: 0.8640905390220763
+    cumulative_efficiency: 0.8496805973210535
+  - stage: V_K
+    label: V_K
+    n_before: 256844
+    n_after: 243767
+    stage_efficiency: 0.9490858264160347
+    cumulative_efficiency: 0.806419811898122
+  - stage: PID_LOOSE
+    label: PID_LOOSE
+    n_before: 243767
+    n_after: 242583
+    stage_efficiency: 0.9951429028539548
+    cumulative_efficiency: 0.8025029525312373
+  - stage: PID_TIGHT
+    label: PID_TIGHT
+    n_before: 242583
+    n_after: 165406
+    stage_efficiency: 0.6818532213716543
+    cumulative_efficiency: 0.5471892233436879
+  - stage: VETO
+    label: VETO
+    n_before: 165406
+    n_after: 152986
+    stage_efficiency: 0.9249120346299409
+    cumulative_efficiency: 0.5061018978903875
+  data:
+  - stage: start
+    label: start
+    n_before: null
+    n_after: 213470647
+    stage_efficiency: null
+    cumulative_efficiency: 1.0
+  - stage: HLT1
+    label: HLT1
+    n_before: 213470647
+    n_after: 114239007
+    stage_efficiency: 0.5351508912604739
+    cumulative_efficiency: 0.5351508912604739
+  - stage: loose_sel
+    label: loose_sel
+    n_before: 114239007
+    n_after: 77217333
+    stage_efficiency: 0.6759279078817623
+    cumulative_efficiency: 0.36172342233075255
+  - stage: V_K
+    label: V_K
+    n_before: 77217333
+    n_after: 61645307
+    stage_efficiency: 0.7983350966032458
+    cumulative_efficiency: 0.28877650331007804
+  - stage: PID_LOOSE
+    label: PID_LOOSE
+    n_before: 61645307
+    n_after: 21447303
+    stage_efficiency: 0.3479146109208281
+    cumulative_efficiency: 0.10046956479220302
+  - stage: PID_TIGHT
+    label: PID_TIGHT
+    n_before: 21447303
+    n_after: 6946795
+    stage_efficiency: 0.32390063216806325
+    cumulative_efficiency: 0.03254215554984475
+  - stage: VETO
+    label: VETO
+    n_before: 6946795
+    n_after: 5890929
+    stage_efficiency: 0.8480067426777385
+    cumulative_efficiency: 0.027595967327536136
+  data_sideband:
+  - stage: start
+    label: start
+    n_before: null
+    n_after: 35962282
+    stage_efficiency: null
+    cumulative_efficiency: 1.0
+  - stage: HLT1
+    label: HLT1
+    n_before: 35962282
+    n_after: 9488283
+    stage_efficiency: 0.26383984753804
+    cumulative_efficiency: 0.26383984753804
+  - stage: loose_sel
+    label: loose_sel
+    n_before: 9488283
+    n_after: 6634549
+    stage_efficiency: 0.6992359945418998
+    cumulative_efficiency: 0.1844863181930446
+  - stage: V_K
+    label: V_K
+    n_before: 6634549
+    n_after: 1396967
+    stage_efficiency: 0.21055945174268817
+    cumulative_efficiency: 0.03884533801275458
+  - stage: PID_LOOSE
+    label: PID_LOOSE
+    n_before: 1396967
+    n_after: 653363
+    stage_efficiency: 0.4677010981648099
+    cumulative_efficiency: 0.018168007247148555
+  - stage: PID_TIGHT
+    label: PID_TIGHT
+    n_before: 653363
+    n_after: 290813
+    stage_efficiency: 0.44510172752359717
+    cumulative_efficiency: 0.008086611411367054
+  - stage: VETO
+    label: VETO
+    n_before: 290813
+    n_after: 272558
+    stage_efficiency: 0.9372277030256556
+    cumulative_efficiency: 0.0075789962383366
+base_sel:
+  data_FINITE_MASS:
+    label: FINITE_MASS
+    cut: std::isfinite(B_M_pipipi)
+    n_before: 213470650
+    n_after: 213470647
+    eff_marginal: 0.9999999859465458
+    eff_cumulative: 0.9999999859465458
+  mc_MC_TRUTH:
+    label: MC_TRUTH
+    cut: (B_BKGCAT == 0)
+    n_before: 343567
+    n_after: 302283
+    eff_marginal: 0.8798371205616372
+    eff_cumulative: 0.8798371205616372
+  mc_FINITE_MASS:
+    label: FINITE_MASS
+    cut: std::isfinite(B_M_pipipi)
+    n_before: 302283
+    n_after: 302283
+    eff_marginal: 1.0
+    eff_cumulative: 0.8798371205616372
+HLT1:
+  VETO_HLT1_TOS_AND:
+    label: RUN3
+    cut: == 1
+    expression: B_Hlt1TrackMVADecision_TOS == 1 || B_Hlt1TwoTrackMVADecision_TOS == 1
+    eff_mc: 0.9833235742664986
+    eff_sb: 0.26383984753804
+    acc_mc: 0.9833235742664986
+    acc_sb: 0.26383984753804
+    n_total_mc: 302283
+    n_pass_mc: 297242
+    n_acc_mc: 297242
+    n_total_sb: 35962282
+    n_pass_sb: 9488283
+    n_acc_sb: 9488283
+    n_total_dt: 213470647
+    n_acc_dt: 114239007
+    range: null
+    log_y: false
+    xlabel: null
+    title: null
+    cumulative_eff_mc: 0.9833235742664986
+    cumulative_eff_sb: 0.26383984753804
+  VETO_HLT1_OR:
+    label: RUN3
+    cut: == 1
+    expression: Hlt1TrackMVADecision == 1 || Hlt1TwoTrackMVADecision == 1
+    eff_mc: 0.9901052986770675
+    eff_sb: 0.821607900188314
+    acc_mc: 0.9833235742664986
+    acc_sb: 0.26383984753804
+    n_total_mc: 302283
+    n_pass_mc: 299292
+    n_acc_mc: 297242
+    n_total_sb: 35962282
+    n_pass_sb: 29546895
+    n_acc_sb: 9488283
+    n_total_dt: 213470647
+    n_acc_dt: 114239007
+    range: null
+    log_y: false
+    xlabel: null
+    title: null
+    cumulative_eff_mc: 0.9833235742664986
+    cumulative_eff_sb: 0.26383984753804
+loose_sel:
+  p1_TRGHOSTPROB:
+    label: RUN3
+    cut: < 0.5
+    expression: p1_TRGHOSTPROB < 0.5
+    eff_mc: 0.9997207662443396
+    eff_sb: 0.9975847052622693
+    acc_mc: 0.9997207662443396
+    acc_sb: 0.9975847052622693
+    n_total_mc: 297242
+    n_pass_mc: 297159
+    n_acc_mc: 297159
+    n_total_sb: 9488283
+    n_pass_sb: 9465366
+    n_acc_sb: 9465366
+    n_total_dt: 114239007
+    n_acc_dt: 114121412
+    range:
+    - 0
+    - 1
+    log_y: true
+    xlabel: $p_1$ ghost probability
+    title: null
+    cumulative_eff_mc: 0.9830489971318268
+    cumulative_eff_sb: 0.2632025965426777
+  p2_TRGHOSTPROB:
+    label: RUN3
+    cut: < 0.5
+    expression: p2_TRGHOSTPROB < 0.5
+    eff_mc: 0.9976921161881565
+    eff_sb: 0.9849141304069451
+    acc_mc: 0.997412882432496
+    acc_sb: 0.9826553444917273
+    n_total_mc: 297242
+    n_pass_mc: 296556
+    n_acc_mc: 296473
+    n_total_sb: 9488283
+    n_pass_sb: 9345144
+    n_acc_sb: 9323712
+    n_total_dt: 114239007
+    n_acc_dt: 113395373
+    range:
+    - 0
+    - 1
+    log_y: true
+    xlabel: $p_2$ ghost probability
+    title: null
+    cumulative_eff_mc: 0.980779600572973
+    cumulative_eff_sb: 0.25926363627313753
+  p3_TRGHOSTPROB:
+    label: RUN3
+    cut: < 0.5
+    expression: p3_TRGHOSTPROB < 0.5
+    eff_mc: 0.9987384017063538
+    eff_sb: 0.9923397099348744
+    acc_mc: 0.9961512841388498
+    acc_sb: 0.9751896101749916
+    n_total_mc: 297242
+    n_pass_mc: 296867
+    n_acc_mc: 296098
+    n_total_sb: 9488283
+    n_pass_sb: 9415600
+    n_acc_sb: 9252875
+    n_total_dt: 114239007
+    n_acc_dt: 113003326
+    range:
+    - 0
+    - 1
+    log_y: true
+    xlabel: $p_3$ ghost probability
+    title: null
+    cumulative_eff_mc: 0.9795390412295762
+    cumulative_eff_sb: 0.25729387806925047
+  p1_PROBNN_MU:
+    label: RUN3
+    cut: < 0.5
+    expression: p1_PROBNN_MU < 0.5
+    eff_mc: 0.96278789673061
+    eff_sb: 0.9234423130085813
+    acc_mc: 0.9590737513541155
+    acc_sb: 0.9004720875209983
+    n_total_mc: 297242
+    n_pass_mc: 286181
+    n_acc_mc: 285077
+    n_total_sb: 9488283
+    n_pass_sb: 8761882
+    n_acc_sb: 8543934
+    n_total_dt: 114239007
+    n_acc_dt: 101311763
+    range:
+    - 0
+    - 1
+    log_y: true
+    xlabel: $p_1$ ProbNN($\mu$)
+    title: null
+    cumulative_eff_mc: 0.9430798291667081
+    cumulative_eff_sb: 0.23758041828380078
+  p2_PROBNN_MU:
+    label: RUN3
+    cut: < 0.5
+    expression: p2_PROBNN_MU < 0.5
+    eff_mc: 0.9629493813121968
+    eff_sb: 0.9369524496687125
+    acc_mc: 0.9243209236918066
+    acc_sb: 0.8444554193840972
+    n_total_mc: 297242
+    n_pass_mc: 286229
+    n_acc_mc: 274747
+    n_total_sb: 9488283
+    n_pass_sb: 8890070
+    n_acc_sb: 8012432
+    n_total_dt: 114239007
+    n_acc_dt: 90202788
+    range:
+    - 0
+    - 1
+    log_y: true
+    xlabel: $p_2$ ProbNN($\mu$)
+    title: null
+    cumulative_eff_mc: 0.9089065544539389
+    cumulative_eff_sb: 0.22280098910297183
+  p3_PROBNN_MU:
+    label: RUN3
+    cut: < 0.5
+    expression: p3_PROBNN_MU < 0.5
+    eff_mc: 0.9622327934814057
+    eff_sb: 0.9214232965015904
+    acc_mc: 0.88950081078717
+    acc_sb: 0.7873193706385022
+    n_total_mc: 297242
+    n_pass_mc: 286016
+    n_acc_mc: 264397
+    n_total_sb: 9488283
+    n_pass_sb: 8742725
+    n_acc_sb: 7470309
+    n_total_dt: 114239007
+    n_acc_dt: 83783372
+    range:
+    - 0
+    - 1
+    log_y: true
+    xlabel: $p_3$ ProbNN($\mu$)
+    title: null
+    cumulative_eff_mc: 0.8746671165761886
+    cumulative_eff_sb: 0.20772622271300803
+  p1_PROBNN_E:
+    label: RUN3
+    cut: < 0.9
+    expression: p1_PROBNN_E < 0.9
+    eff_mc: 0.9898163785736874
+    eff_sb: 0.9624600151576423
+    acc_mc: 0.8802423614428647
+    acc_sb: 0.7559277057819629
+    n_total_mc: 297242
+    n_pass_mc: 294215
+    n_acc_mc: 261645
+    n_total_sb: 9488283
+    n_pass_sb: 9132093
+    n_acc_sb: 7172456
+    n_total_dt: 114239007
+    n_acc_dt: 81547542
+    range:
+    - 0
+    - 1
+    log_y: true
+    xlabel: $p_1$ ProbNN($e$)
+    title: null
+    cumulative_eff_mc: 0.8655630650747809
+    cumulative_eff_sb: 0.19944385064329342
+  p2_PROBNN_E:
+    label: RUN3
+    cut: < 0.9
+    expression: p2_PROBNN_E < 0.9
+    eff_mc: 0.9907516434420438
+    eff_sb: 0.9601125936062405
+    acc_mc: 0.8721647681014123
+    acc_sb: 0.7257591283902473
+    n_total_mc: 297242
+    n_pass_mc: 294493
+    n_acc_mc: 259244
+    n_total_sb: 9488283
+    n_pass_sb: 9109820
+    n_acc_sb: 6886208
+    n_total_dt: 114239007
+    n_acc_dt: 79374375
+    range:
+    - 0
+    - 1
+    log_y: true
+    xlabel: $p_2$ ProbNN($e$)
+    title: null
+    cumulative_eff_mc: 0.8576201771187927
+    cumulative_eff_sb: 0.19148417778382362
+  p3_PROBNN_E:
+    label: RUN3
+    cut: < 0.9
+    expression: p3_PROBNN_E < 0.9
+    eff_mc: 0.9909602276932601
+    eff_sb: 0.960090461045481
+    acc_mc: 0.8640905390220763
+    acc_sb: 0.6992359945418998
+    n_total_mc: 297242
+    n_pass_mc: 294555
+    n_acc_mc: 256844
+    n_total_sb: 9488283
+    n_pass_sb: 9109610
+    n_acc_sb: 6634549
+    n_total_dt: 114239007
+    n_acc_dt: 77217333
+    range:
+    - 0
+    - 1
+    log_y: true
+    xlabel: $p_3$ ProbNN($e$)
+    title: null
+    cumulative_eff_mc: 0.8496805973210535
+    cumulative_eff_sb: 0.1844863181930446
+V_K:
+  B_ENDVERTEX_CHI2:
+    label: RUN3
+    cut: < 4
+    expression: B_ENDVERTEX_CHI2 < 4
+    eff_mc: 1.0
+    eff_sb: 0.9759120024586448
+    acc_mc: 1.0
+    acc_sb: 0.9759120024586448
+    n_total_mc: 256844
+    n_pass_mc: 256844
+    n_acc_mc: 256844
+    n_total_sb: 6634549
+    n_pass_sb: 6474736
+    n_acc_sb: 6474736
+    n_total_dt: 77217333
+    n_acc_dt: 76142082
+    range:
+    - 0
+    - 15
+    log_y: true
+    xlabel: $B$ vertex $\chi^2$
+    title: B Vertex Quality
+    cumulative_eff_mc: 0.8496805973210535
+    cumulative_eff_sb: 0.1800424122139969
+  B_MAXDOCA:
+    label: RUN3
+    cut: < 0.15
+    expression: B_MAXDOCA < 0.15
+    eff_mc: 0.9989098441077074
+    eff_sb: 0.9735564542518264
+    acc_mc: 0.9989098441077074
+    acc_sb: 0.9524730317011751
+    n_total_mc: 256844
+    n_pass_mc: 256564
+    n_acc_mc: 256564
+    n_total_sb: 6634549
+    n_pass_sb: 6459108
+    n_acc_sb: 6319229
+    n_total_dt: 77217333
+    n_acc_dt: 75569650
+    range:
+    - 0
+    - 0.3
+    log_y: false
+    xlabel: Max DOCA (mm)
+    title: Maximum Distance of Closest Approach
+    cumulative_eff_mc: 0.8487543130113172
+    cumulative_eff_sb: 0.17571824279671686
+  B_IPCHI2_OWNPV:
+    label: RUN3
+    cut: < 10
+    expression: B_IPCHI2_OWNPV < 10
+    eff_mc: 0.9994043076731401
+    eff_sb: 0.9673417138075249
+    acc_mc: 0.9983141517808475
+    acc_sb: 0.9220304198522009
+    n_total_mc: 256844
+    n_pass_mc: 256691
+    n_acc_mc: 256411
+    n_total_sb: 6634549
+    n_pass_sb: 6417876
+    n_acc_sb: 6117256
+    n_total_dt: 77217333
+    n_acc_dt: 73873743
+    range:
+    - 0.5
+    - 19
+    log_y: true
+    xlabel: $B$ IP $\chi^2$ (own PV)
+    title: B Impact Parameter (Own PV)
+    cumulative_eff_mc: 0.8482481647992114
+    cumulative_eff_sb: 0.17010199742051965
+  B_FDCHI2_OWNPV:
+    label: RUN3
+    cut: '> 500'
+    expression: B_FDCHI2_OWNPV > 500
+    eff_mc: 1.0
+    eff_sb: 0.9995826393022345
+    acc_mc: 0.9983141517808475
+    acc_sb: 0.921708619530883
+    n_total_mc: 256844
+    n_pass_mc: 256844
+    n_acc_mc: 256411
+    n_total_sb: 6634549
+    n_pass_sb: 6631780
+    n_acc_sb: 6115121
+    n_total_dt: 77217333
+    n_acc_dt: 73868381
+    range:
+    - 500
+    - 5000
+    log_y: true
+    xlabel: $B$ flight-distance $\chi^2$ (own PV)
+    title: B Flight Distance Significance
+    cumulative_eff_mc: 0.8482481647992114
+    cumulative_eff_sb: 0.17004262966404635
+  B_DIRA_OWNPV:
+    label: RUN3
+    cut: '> 0.99996'
+    expression: B_DIRA_OWNPV > 0.99996
+    eff_mc: 0.9909478126800704
+    eff_sb: 0.8824795777376879
+    acc_mc: 0.9893242590833347
+    acc_sb: 0.816089684468379
+    n_total_mc: 256844
+    n_pass_mc: 254519
+    n_acc_mc: 254102
+    n_total_sb: 6634549
+    n_pass_sb: 5854854
+    n_acc_sb: 5414387
+    n_total_dt: 77217333
+    n_acc_dt: 71183188
+    range:
+    - 0.9999
+    - 1.0
+    log_y: true
+    xlabel: ''
+    title: B Direction Angle (DIRA)
+    cumulative_eff_mc: 0.8406096274021364
+    cumulative_eff_sb: 0.15055738120289475
+  B_SUMIPCHI2_OWNPV:
+    label: RUN3
+    cut: '> 500'
+    expression: B_SUMIPCHI2_OWNPV > 500
+    eff_mc: 0.9999649592748906
+    eff_sb: 0.997029941296688
+    acc_mc: 0.9892892183582253
+    acc_sb: 0.8140105680129878
+    n_total_mc: 256844
+    n_pass_mc: 256835
+    n_acc_mc: 254093
+    n_total_sb: 6634549
+    n_pass_sb: 6614844
+    n_acc_sb: 5400593
+    n_total_dt: 77217333
+    n_acc_dt: 71122558
+    range:
+    - 490
+    - 1000
+    log_y: true
+    xlabel: Sum of daughters' IP $\chi^2$
+    title: Sum of Daughters' Impact Parameter
+    cumulative_eff_mc: 0.8405798539778949
+    cumulative_eff_sb: 0.15017381266294502
+  p1_IPCHI2_OWNPV:
+    label: RUN3
+    cut: '> 9'
+    expression: p1_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_sb: 0.9969988917106498
+    acc_mc: 0.9892892183582253
+    acc_sb: 0.8119263268686387
+    n_total_mc: 256844
+    n_pass_mc: 256844
+    n_acc_mc: 254093
+    n_total_sb: 6634549
+    n_pass_sb: 6614638
+    n_acc_sb: 5386765
+    n_total_dt: 77217333
+    n_acc_dt: 71077424
+    range:
+    - 0
+    - 100
+    log_y: false
+    xlabel: $p_1$ IP $\chi^2$ (best PV)
+    title: Track 1 Impact Parameter
+    cumulative_eff_mc: 0.8405798539778949
+    cumulative_eff_sb: 0.14978929868799762
+  p1_TRCHI2DOF:
+    label: RUN3
+    cut: < 3
+    expression: p1_TRCHI2DOF < 3
+    eff_mc: 0.9943934839824952
+    eff_sb: 0.9781638510771418
+    acc_mc: 0.9837761442743456
+    acc_sb: 0.7942771995504141
+    n_total_mc: 256844
+    n_pass_mc: 255404
+    n_acc_mc: 252677
+    n_total_sb: 6634549
+    n_pass_sb: 6489676
+    n_acc_sb: 5269671
+    n_total_dt: 77217333
+    n_acc_dt: 70270141
+    range:
+    - 0.8
+    - 4.3
+    log_y: true
+    xlabel: $p_1$ track fit $\chi^2$/ndf
+    title: Track 1 Fit Quality
+    cumulative_eff_mc: 0.8358955018972287
+    cumulative_eff_sb: 0.14653327616973805
+  p2_IPCHI2_OWNPV:
+    label: RUN3
+    cut: '> 9'
+    expression: p2_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_sb: 0.9820191244348335
+    acc_mc: 0.9837761442743456
+    acc_sb: 0.7826614891230738
+    n_total_mc: 256844
+    n_pass_mc: 256844
+    n_acc_mc: 252677
+    n_total_sb: 6634549
+    n_pass_sb: 6515254
+    n_acc_sb: 5192606
+    n_total_dt: 77217333
+    n_acc_dt: 70091075
+    range:
+    - 0
+    - 100
+    log_y: false
+    xlabel: $p_2$ IP $\chi^2$ (best PV)
+    title: Track 2 Impact Parameter
+    cumulative_eff_mc: 0.8358955018972287
+    cumulative_eff_sb: 0.1443903365198015
+  p2_TRCHI2DOF:
+    label: RUN3
+    cut: < 3
+    expression: p2_TRCHI2DOF < 3
+    eff_mc: 0.9885455763031257
+    eff_sb: 0.9500228274747838
+    acc_mc: 0.9726293002756538
+    acc_sb: 0.7452236768467608
+    n_total_mc: 256844
+    n_pass_mc: 253902
+    n_acc_mc: 249814
+    n_total_sb: 6634549
+    n_pass_sb: 6302973
+    n_acc_sb: 4944223
+    n_total_dt: 77217333
+    n_acc_dt: 68481266
+    range:
+    - 0.8
+    - 4.3
+    log_y: true
+    xlabel: $p_2$ track fit $\chi^2$/ndf
+    title: Track 2 Fit Quality
+    cumulative_eff_mc: 0.8264242448301757
+    cumulative_eff_sb: 0.13748357237174214
+  p3_IPCHI2_OWNPV:
+    label: RUN3
+    cut: '> 9'
+    expression: p3_IPCHI2_OWNPV > 9
+    eff_mc: 1.0
+    eff_sb: 0.990903375647689
+    acc_mc: 0.9726293002756538
+    acc_sb: 0.7394433291547021
+    n_total_mc: 256844
+    n_pass_mc: 256844
+    n_acc_mc: 249814
+    n_total_sb: 6634549
+    n_pass_sb: 6574197
+    n_acc_sb: 4905873
+    n_total_dt: 77217333
+    n_acc_dt: 68386435
+    range:
+    - 0
+    - 100
+    log_y: false
+    xlabel: $p_3$ IP $\chi^2$ (best PV)
+    title: Track 3 Impact Parameter
+    cumulative_eff_mc: 0.8264242448301757
+    cumulative_eff_sb: 0.13641717730815858
+  p3_TRCHI2DOF:
+    label: RUN3
+    cut: < 3
+    expression: p3_TRCHI2DOF < 3
+    eff_mc: 0.9922754668203267
+    eff_sb: 0.9686619241187306
+    acc_mc: 0.96512669168834
+    acc_sb: 0.7172677449514654
+    n_total_mc: 256844
+    n_pass_mc: 254860
+    n_acc_mc: 247887
+    n_total_sb: 6634549
+    n_pass_sb: 6426635
+    n_acc_sb: 4758748
+    n_total_dt: 77217333
+    n_acc_dt: 67230214
+    range:
+    - 0.8
+    - 4.3
+    log_y: true
+    xlabel: $p_3$ track fit $\chi^2$/ndf
+    title: Track 3 Fit Quality
+    cumulative_eff_mc: 0.820049423884241
+    cumulative_eff_sb: 0.1323260854247236
+  B_PT:
+    label: RUN3
+    cut: '> 900'
+    expression: B_PT > 900
+    eff_mc: 0.998532182959306
+    eff_sb: 0.9414730375794949
+    acc_mc: 0.9637562099951722
+    acc_sb: 0.6740310456671584
+    n_total_mc: 256844
+    n_pass_mc: 256467
+    n_acc_mc: 247535
+    n_total_sb: 6634549
+    n_pass_sb: 6246249
+    n_acc_sb: 4471892
+    n_total_dt: 77217333
+    n_acc_dt: 66691042
+    range:
+    - 100
+    - 10000
+    log_y: true
+    xlabel: $B$ $p_T$ (MeV/c)
+    title: B Transverse Momentum
+    cumulative_eff_mc: 0.8188849521805726
+    cumulative_eff_sb: 0.12434950596294195
+  B_SUMPT:
+    label: RUN3
+    cut: '> 4000'
+    expression: B_SUMPT > 4000
+    eff_mc: 0.9995911915403902
+    eff_sb: 0.9825921852412274
+    acc_mc: 0.9633746554328697
+    acc_sb: 0.6659058513246341
+    n_total_mc: 256844
+    n_pass_mc: 256739
+    n_acc_mc: 247437
+    n_total_sb: 6634549
+    n_pass_sb: 6519056
+    n_acc_sb: 4417985
+    n_total_dt: 77217333
+    n_acc_dt: 66175809
+    range:
+    - 3000
+    - 10000
+    log_y: true
+    xlabel: Sum of daughters' $p_T$ (MeV/c)
+    title: Sum of Daughters' Transverse Momentum
+    cumulative_eff_mc: 0.8185607526721648
+    cumulative_eff_sb: 0.12285051877408669
+  B_SUMP:
+    label: RUN3
+    cut: '> 20000'
+    expression: B_SUMP > 20000
+    eff_mc: 0.9999415987914844
+    eff_sb: 0.9999965332986462
+    acc_mc: 0.9633396147077603
+    acc_sb: 0.6659053991461966
+    n_total_mc: 256844
+    n_pass_mc: 256829
+    n_acc_mc: 247428
+    n_total_sb: 6634549
+    n_pass_sb: 6634526
+    n_acc_sb: 4417982
+    n_total_dt: 77217333
+    n_acc_dt: 66174556
+    range:
+    - 19000
+    - 200000
+    log_y: true
+    xlabel: Sum of daughters' momentum (MeV/c)
+    title: Sum of Daughters' Momentum
+    cumulative_eff_mc: 0.8185309792479233
+    cumulative_eff_sb: 0.1228504353533516
+  B_MCORR_OWNPV:
+    label: RUN3
+    cut: '> 4500 and < 6500'
+    expression: B_MCORR_OWNPV > 4500 && B_MCORR_OWNPV < 6500
+    eff_mc: 0.9998209029605519
+    eff_sb: 0.3081782951636954
+    acc_mc: 0.963218918876828
+    acc_sb: 0.2274856964655774
+    n_total_mc: 256844
+    n_pass_mc: 256798
+    n_acc_mc: 247397
+    n_total_sb: 6634549
+    n_pass_sb: 2044624
+    n_acc_sb: 1509265
+    n_total_dt: 77217333
+    n_acc_dt: 62845652
+    range:
+    - 3990
+    - 7500
+    log_y: false
+    xlabel: Corrected mass (MeV/c$^2$)
+    title: B Corrected Mass
+    cumulative_eff_mc: 0.8184284263422025
+    cumulative_eff_sb: 0.04196799858251487
+  p1_PT:
+    label: RUN3
+    cut: '> 500'
+    expression: p1_PT > 500
+    eff_mc: 1.0
+    eff_sb: 0.9999241847486544
+    acc_mc: 0.963218918876828
+    acc_sb: 0.2274710760294332
+    n_total_mc: 256844
+    n_pass_mc: 256844
+    n_acc_mc: 247397
+    n_total_sb: 6634549
+    n_pass_sb: 6634046
+    n_acc_sb: 1509168
+    n_total_dt: 77217333
+    n_acc_dt: 62843527
+    range:
+    - 50
+    - 5000
+    log_y: false
+    xlabel: $p_1$ $p_T$ (MeV/c)
+    title: Track 1 Transverse Momentum
+    cumulative_eff_mc: 0.8184284263422025
+    cumulative_eff_sb: 0.041965301312080254
+  p1_P:
+    label: RUN3
+    cut: '> 1500'
+    expression: p1_P > 1500
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 0.963218918876828
+    acc_sb: 0.2274710760294332
+    n_total_mc: 256844
+    n_pass_mc: 256844
+    n_acc_mc: 247397
+    n_total_sb: 6634549
+    n_pass_sb: 6634549
+    n_acc_sb: 1509168
+    n_total_dt: 77217333
+    n_acc_dt: 62843527
+    range:
+    - 1000
+    - 150000
+    log_y: true
+    xlabel: $p_1$ momentum (MeV/c)
+    title: Track 1 Momentum
+    cumulative_eff_mc: 0.8184284263422025
+    cumulative_eff_sb: 0.041965301312080254
+  p1_ETA:
+    label: RUN3
+    cut: '> 1.8 and < 4.8'
+    expression: p1_ETA > 1.8 && p1_ETA < 4.8
+    eff_mc: 0.9984659949229883
+    eff_sb: 0.99036905146077
+    acc_mc: 0.961836756941957
+    acc_sb: 0.22615704549020588
+    n_total_mc: 256844
+    n_pass_mc: 256450
+    n_acc_mc: 247042
+    n_total_sb: 6634549
+    n_pass_sb: 6570652
+    n_acc_sb: 1500450
+    n_total_dt: 77217333
+    n_acc_dt: 62747915
+    range:
+    - 1
+    - 6
+    log_y: false
+    xlabel: $p_1$ $\eta$
+    title: Track 1 Pseudorapidity
+    cumulative_eff_mc: 0.817254030163787
+    cumulative_eff_sb: 0.04172288065590499
+  p2_PT:
+    label: RUN3
+    cut: '> 500'
+    expression: p2_PT > 500
+    eff_mc: 0.9999961065860989
+    eff_sb: 0.9997525076685695
+    acc_mc: 0.961832863528056
+    acc_sb: 0.22612072048906415
+    n_total_mc: 256844
+    n_pass_mc: 256843
+    n_acc_mc: 247041
+    n_total_sb: 6634549
+    n_pass_sb: 6632907
+    n_acc_sb: 1500209
+    n_total_dt: 77217333
+    n_acc_dt: 62744321
+    range:
+    - 50
+    - 5000
+    log_y: false
+    xlabel: $p_2$ $p_T$ (MeV/c)
+    title: Track 2 Transverse Momentum
+    cumulative_eff_mc: 0.8172507220055378
+    cumulative_eff_sb: 0.041716179190185984
+  p2_P:
+    label: RUN3
+    cut: '> 1500'
+    expression: p2_P > 1500
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 0.961832863528056
+    acc_sb: 0.22612072048906415
+    n_total_mc: 256844
+    n_pass_mc: 256844
+    n_acc_mc: 247041
+    n_total_sb: 6634549
+    n_pass_sb: 6634549
+    n_acc_sb: 1500209
+    n_total_dt: 77217333
+    n_acc_dt: 62744320
+    range:
+    - 1000
+    - 150000
+    log_y: true
+    xlabel: $p_2$ momentum (MeV/c)
+    title: Track 2 Momentum
+    cumulative_eff_mc: 0.8172507220055378
+    cumulative_eff_sb: 0.041716179190185984
+  p2_ETA:
+    label: RUN3
+    cut: '> 1.8 and < 4.8'
+    expression: p2_ETA > 1.8 && p2_ETA < 4.8
+    eff_mc: 0.9907336749155129
+    eff_sb: 0.9171663364005601
+    acc_mc: 0.9537228823721792
+    acc_sb: 0.21546860231192805
+    n_total_mc: 256844
+    n_pass_mc: 254464
+    n_acc_mc: 244958
+    n_total_sb: 6634549
+    n_pass_sb: 6084985
+    n_acc_sb: 1429537
+    n_total_dt: 77217333
+    n_acc_dt: 62001151
+    range:
+    - 1
+    - 6
+    log_y: false
+    xlabel: $p_2$ $\eta$
+    title: Track 2 Pseudorapidity
+    cumulative_eff_mc: 0.81035982837275
+    cumulative_eff_sb: 0.039751009126728944
+  p3_PT:
+    label: RUN3
+    cut: '> 500'
+    expression: p3_PT > 500
+    eff_mc: 1.0
+    eff_sb: 0.9998501782110585
+    acc_mc: 0.9537228823721792
+    acc_sb: 0.21544855573453447
+    n_total_mc: 256844
+    n_pass_mc: 256844
+    n_acc_mc: 244958
+    n_total_sb: 6634549
+    n_pass_sb: 6633555
+    n_acc_sb: 1429404
+    n_total_dt: 77217333
+    n_acc_dt: 61997328
+    range:
+    - 50
+    - 5000
+    log_y: false
+    xlabel: $p_3$ $p_T$ (MeV/c)
+    title: Track 3 Transverse Momentum
+    cumulative_eff_mc: 0.81035982837275
+    cumulative_eff_sb: 0.03974731080747323
+  p3_P:
+    label: RUN3
+    cut: '> 1500'
+    expression: p3_P > 1500
+    eff_mc: 1.0
+    eff_sb: 1.0
+    acc_mc: 0.9537228823721792
+    acc_sb: 0.21544855573453447
+    n_total_mc: 256844
+    n_pass_mc: 256844
+    n_acc_mc: 244958
+    n_total_sb: 6634549
+    n_pass_sb: 6634549
+    n_acc_sb: 1429404
+    n_total_dt: 77217333
+    n_acc_dt: 61997328
+    range:
+    - 1000
+    - 150000
+    log_y: true
+    xlabel: $p_3$ momentum (MeV/c)
+    title: Track 3 Momentum
+    cumulative_eff_mc: 0.81035982837275
+    cumulative_eff_sb: 0.03974731080747323
+  p3_ETA:
+    label: RUN3
+    cut: '> 1.8 and < 4.8'
+    expression: p3_ETA > 1.8 && p3_ETA < 4.8
+    eff_mc: 0.9948840541340269
+    eff_sb: 0.9618620647763699
+    acc_mc: 0.9490858264160347
+    acc_sb: 0.21055945174268817
+    n_total_mc: 256844
+    n_pass_mc: 255530
+    n_acc_mc: 243767
+    n_total_sb: 6634549
+    n_pass_sb: 6381521
+    n_acc_sb: 1396967
+    n_total_dt: 77217333
+    n_acc_dt: 61645307
+    range:
+    - 1
+    - 6
+    log_y: false
+    xlabel: $p_3$ $\eta$
+    title: Track 3 Pseudorapidity
+    cumulative_eff_mc: 0.806419811898122
+    cumulative_eff_sb: 0.03884533801275458
+PID_LOOSE:
+  p1_PID_K:
+    label: RUN3
+    cut: < 15.0
+    expression: p1_PID_K < 15.0
+    eff_mc: 0.9988636689953931
+    eff_sb: 0.7874531037597882
+    acc_mc: 0.9988636689953931
+    acc_sb: 0.7874531037597882
+    n_total_mc: 243767
+    n_pass_mc: 243490
+    n_acc_mc: 243490
+    n_total_sb: 1396967
+    n_pass_sb: 1100046
+    n_acc_sb: 1100046
+    n_total_dt: 61645307
+    n_acc_dt: 41799682
+    range:
+    - -60
+    - 60
+    log_y: true
+    xlabel: $p_1$ ($\pi$) DLL$(K-\pi)$
+    title: null
+    cumulative_eff_mc: 0.8055034520631329
+    cumulative_eff_sb: 0.03058888198474168
+  p2_PID_K:
+    label: RUN3
+    cut: < 15.0
+    expression: p2_PID_K < 15.0
+    eff_mc: 0.9978216903846706
+    eff_sb: 0.7567880987883036
+    acc_mc: 0.9967099730480335
+    acc_sb: 0.5933432930054897
+    n_total_mc: 243767
+    n_pass_mc: 243236
+    n_acc_mc: 242965
+    n_total_sb: 1396967
+    n_pass_sb: 1057208
+    n_acc_sb: 828881
+    n_total_dt: 61645307
+    n_acc_dt: 25122186
+    range:
+    - -60
+    - 60
+    log_y: true
+    xlabel: $p_2$ ($\pi$) DLL$(K-\pi)$
+    title: null
+    cumulative_eff_mc: 0.8037666689823775
+    cumulative_eff_sb: 0.023048620774399134
+  p3_PID_K:
+    label: RUN3
+    cut: < 15.0
+    expression: p3_PID_K < 15.0
+    eff_mc: 0.9984206229719363
+    eff_sb: 0.774639629998418
+    acc_mc: 0.9951429028539548
+    acc_sb: 0.4677010981648099
+    n_total_mc: 243767
+    n_pass_mc: 243382
+    n_acc_mc: 242583
+    n_total_sb: 1396967
+    n_pass_sb: 1082146
+    n_acc_sb: 653363
+    n_total_dt: 61645307
+    n_acc_dt: 21447303
+    range:
+    - -60
+    - 60
+    log_y: true
+    xlabel: $p_3$ ($\pi$) DLL$(K-\pi)$
+    title: null
+    cumulative_eff_mc: 0.8025029525312373
+    cumulative_eff_sb: 0.018168007247148555
+PID_TIGHT:
+  P1_PID_PIK:
+    cut: P1_PID_PIK > 0.445
+    expression: P1_PID_PIK > 0.445
+    n_total_mc: 242583
+    n_pass_mc: 207088
+    n_acc_mc: 207088
+    n_total_sb: 653363
+    n_pass_sb: 475912
+    n_acc_sb: 475912
+    n_total_dt: 21447303
+    n_pass_dt: 13306449
+    n_acc_dt: 13306449
+    eff_mc: 0.8536789469995837
+    eff_sb: 0.7284036592215966
+    acc_mc: 0.8536789469995837
+    acc_sb: 0.7284036592215966
+    cumulative_eff_mc: 0.6850798754809235
+    cumulative_eff_sb: 0.013233642959587491
+  P2_PID_PIK:
+    cut: P2_PID_PIK > 0.445
+    expression: P2_PID_PIK > 0.445
+    n_total_mc: 242583
+    n_pass_mc: 215283
+    n_acc_mc: 186670
+    n_total_sb: 653363
+    n_pass_sb: 530746
+    n_acc_sb: 381967
+    n_total_dt: 21447303
+    n_pass_dt: 15368036
+    n_acc_dt: 9265928
+    eff_mc: 0.8874611988474048
+    eff_sb: 0.812329440142769
+    acc_mc: 0.7695098172584229
+    acc_sb: 0.5846168209708845
+    cumulative_eff_mc: 0.6175339003516572
+    cumulative_eff_sb: 0.010621322640203977
+  P3_PID_PIK:
+    cut: P3_PID_PIK > 0.445
+    expression: P3_PID_PIK > 0.445
+    n_total_mc: 242583
+    n_pass_mc: 211262
+    n_acc_mc: 165406
+    n_total_sb: 653363
+    n_pass_sb: 504579
+    n_acc_sb: 290813
+    n_total_dt: 21447303
+    n_pass_dt: 16568845
+    n_acc_dt: 6946795
+    eff_mc: 0.870885428904746
+    eff_sb: 0.7722797281143866
+    acc_mc: 0.6818532213716543
+    acc_sb: 0.44510172752359717
+    cumulative_eff_mc: 0.5471892233436879
+    cumulative_eff_sb: 0.008086611411367054
+VETO:
+  B_M13_pipi:
+    cut: B_M13_pipi < 1786.9173 || B_M13_pipi > 1885.8500
+    expression: B_M13_pipi < 1786.9173 || B_M13_pipi > 1885.8500
+    n_total_mc: 165406
+    n_pass_mc: 162522
+    n_acc_mc: 162522
+    n_total_sb: 290813
+    n_pass_sb: 286004
+    n_acc_sb: 286004
+    n_total_dt: 6946795
+    n_pass_dt: 6680328
+    n_acc_dt: 6680328
+    eff_mc: 0.9825641149655998
+    eff_sb: 0.9834636003204809
+    acc_mc: 0.9825641149655998
+    acc_sb: 0.9834636003204809
+    class: 'true'
+    window_mev:
+    - 1786.9173
+    - 1885.85
+    bridge:
+      down:
+        misid_variables:
+        - B_M13_Kpi
+        - B_M13_piK
+        edge_mev: 1803.7159
+        end_mev: 1786.9173
+        end_from: borda cinematica - 2 sigma misID
+    source: media dos fits (true) - 5 / + 3 sigma + strip
+    cumulative_eff_mc: 0.5376484949534046
+    cumulative_eff_sb: 0.007952887973015728
+  B_M23_pipi:
+    cut: B_M23_pipi < 1786.9173 || B_M23_pipi > 1885.8500
+    expression: B_M23_pipi < 1786.9173 || B_M23_pipi > 1885.8500
+    n_total_mc: 165406
+    n_pass_mc: 162424
+    n_acc_mc: 159591
+    n_total_sb: 290813
+    n_pass_sb: 286607
+    n_acc_sb: 281869
+    n_total_dt: 6946795
+    n_pass_dt: 6672052
+    n_acc_dt: 6412522
+    eff_mc: 0.9819716334353047
+    eff_sb: 0.9855370977225915
+    acc_mc: 0.9648440806258539
+    acc_sb: 0.9692448411866045
+    class: 'true'
+    window_mev:
+    - 1786.9173
+    - 1885.85
+    bridge:
+      down:
+        misid_variables:
+        - B_M23_Kpi
+        - B_M23_piK
+        edge_mev: 1803.7159
+        end_mev: 1786.9173
+        end_from: borda cinematica - 2 sigma misID
+    source: media dos fits (true) - 5 / + 3 sigma + strip
+    cumulative_eff_mc: 0.5279522831254155
+    cumulative_eff_sb: 0.007837906393148244
+  B_M13_Kpi:
+    cut: B_M13_Kpi < 1821.7920 || B_M13_Kpi > 1888.9867
+    expression: B_M13_Kpi < 1821.7920 || B_M13_Kpi > 1888.9867
+    n_total_mc: 165406
+    n_pass_mc: 163361
+    n_acc_mc: 157874
+    n_total_sb: 290813
+    n_pass_sb: 287486
+    n_acc_sb: 278914
+    n_total_dt: 6946795
+    n_pass_dt: 6759134
+    n_acc_dt: 6249851
+    eff_mc: 0.9876364823525144
+    eff_sb: 0.9885596586122354
+    acc_mc: 0.9544635623858868
+    acc_sb: 0.9590836723255151
+    class: mis
+    window_mev:
+    - 1821.792
+    - 1888.9867
+    bridge: null
+    source: media dos fits (mis) - 5 / + 3 sigma
+    cumulative_eff_mc: 0.522272175411783
+    cumulative_eff_sb: 0.00775573696908333
+  B_M23_Kpi:
+    cut: B_M23_Kpi < 1821.7920 || B_M23_Kpi > 1888.9867
+    expression: B_M23_Kpi < 1821.7920 || B_M23_Kpi > 1888.9867
+    n_total_mc: 165406
+    n_pass_mc: 163406
+    n_acc_mc: 156197
+    n_total_sb: 290813
+    n_pass_sb: 288182
+    n_acc_sb: 276602
+    n_total_dt: 6946795
+    n_pass_dt: 6710528
+    n_acc_dt: 6039036
+    eff_mc: 0.9879085401980581
+    eff_sb: 0.9909529491460148
+    acc_mc: 0.9443248733419586
+    acc_sb: 0.9511335462995121
+    class: mis
+    window_mev:
+    - 1821.792
+    - 1888.9867
+    bridge: null
+    source: media dos fits (mis) - 5 / + 3 sigma
+    cumulative_eff_mc: 0.5167243940281128
+    cumulative_eff_sb: 0.007691447389239648
+  B_M13_piK:
+    cut: B_M13_piK < 1821.7920 || B_M13_piK > 1888.9867
+    expression: B_M13_piK < 1821.7920 || B_M13_piK > 1888.9867
+    n_total_mc: 165406
+    n_pass_mc: 163182
+    n_acc_mc: 154554
+    n_total_sb: 290813
+    n_pass_sb: 287611
+    n_acc_sb: 274357
+    n_total_dt: 6946795
+    n_pass_dt: 6834463
+    n_acc_dt: 5962228
+    eff_mc: 0.9865542967002406
+    eff_sb: 0.9889894880902849
+    acc_mc: 0.9343917391146633
+    acc_sb: 0.9434138088737436
+    class: mis
+    window_mev:
+    - 1821.792
+    - 1888.9867
+    bridge: null
+    source: media dos fits (mis) - 5 / + 3 sigma
+    cumulative_eff_mc: 0.5112890900249104
+    cumulative_eff_sb: 0.007629020872479672
+  B_M23_piK:
+    cut: B_M23_piK < 1821.7920 || B_M23_piK > 1888.9867
+    expression: B_M23_piK < 1821.7920 || B_M23_piK > 1888.9867
+    n_total_mc: 165406
+    n_pass_mc: 163160
+    n_acc_mc: 152986
+    n_total_sb: 290813
+    n_pass_sb: 288141
+    n_acc_sb: 272558
+    n_total_dt: 6946795
+    n_pass_dt: 6834161
+    n_acc_dt: 5890929
+    eff_mc: 0.9864212906424192
+    eff_sb: 0.9908119650772146
+    acc_mc: 0.9249120346299409
+    acc_sb: 0.9372277030256556
+    class: mis
+    window_mev:
+    - 1821.792
+    - 1888.9867
+    bridge: null
+    source: media dos fits (mis) - 5 / + 3 sigma
+    cumulative_eff_mc: 0.5061018978903875
+    cumulative_eff_sb: 0.0075789962383366
+TOTAL:
+  eff_total_mc: 0.5061018978903875
+  eff_total_sb: 0.0075789962383366
+  n_base_mc: 302283
+  n_final_mc: 152986
+  n_base_sb: 35962282
+  n_final_sb: 272558

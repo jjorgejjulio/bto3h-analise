@@ -1,0 +1,486 @@
+channel: PIPIPI
+level: L4
+reference: start = entrada da selecao (1.000)
+mc:
+  start:
+    n: 302283
+    cumulative_efficiency: 1.0
+  HLT1:
+    n: 297242
+    cumulative_efficiency: 0.9833235742664986
+  loose_sel:
+    n: 256844
+    cumulative_efficiency: 0.8496805973210535
+  V_K:
+    n: 243767
+    cumulative_efficiency: 0.806419811898122
+  PID_LOOSE:
+    n: 242583
+    cumulative_efficiency: 0.8025029525312373
+  PID_TIGHT:
+    n: 165406
+    cumulative_efficiency: 0.5471892233436879
+  VETO:
+    n: 152986
+    cumulative_efficiency: 0.5061018978903875
+data_sideband:
+  start:
+    n: 35962282
+    cumulative_efficiency: 1.0
+  HLT1:
+    n: 9488283
+    cumulative_efficiency: 0.26383984753804
+  loose_sel:
+    n: 6634549
+    cumulative_efficiency: 0.1844863181930446
+  V_K:
+    n: 1396967
+    cumulative_efficiency: 0.03884533801275458
+  PID_LOOSE:
+    n: 653363
+    cumulative_efficiency: 0.018168007247148555
+  PID_TIGHT:
+    n: 290813
+    cumulative_efficiency: 0.008086611411367054
+  VETO:
+    n: 272558
+    cumulative_efficiency: 0.0075789962383366
+cut_efficiencies:
+  HLT1:
+    VETO_HLT1_TOS_AND:
+      expression: B_Hlt1TrackMVADecision_TOS == 1 || B_Hlt1TwoTrackMVADecision_TOS == 1
+      cut: == 1
+      eff_mc: 0.9833235742664986
+      eff_sb: 0.26383984753804
+      acc_mc: 0.9833235742664986
+      acc_sb: 0.26383984753804
+      cumulative_eff_mc: 0.9833235742664986
+      cumulative_eff_sb: 0.26383984753804
+    VETO_HLT1_OR:
+      expression: Hlt1TrackMVADecision == 1 || Hlt1TwoTrackMVADecision == 1
+      cut: == 1
+      eff_mc: 0.9901052986770675
+      eff_sb: 0.821607900188314
+      acc_mc: 0.9833235742664986
+      acc_sb: 0.26383984753804
+      cumulative_eff_mc: 0.9833235742664986
+      cumulative_eff_sb: 0.26383984753804
+  loose_sel:
+    p1_TRGHOSTPROB:
+      expression: p1_TRGHOSTPROB < 0.5
+      cut: < 0.5
+      eff_mc: 0.9997207662443396
+      eff_sb: 0.9975847052622693
+      acc_mc: 0.9997207662443396
+      acc_sb: 0.9975847052622693
+      cumulative_eff_mc: 0.9830489971318268
+      cumulative_eff_sb: 0.2632025965426777
+    p2_TRGHOSTPROB:
+      expression: p2_TRGHOSTPROB < 0.5
+      cut: < 0.5
+      eff_mc: 0.9976921161881565
+      eff_sb: 0.9849141304069451
+      acc_mc: 0.997412882432496
+      acc_sb: 0.9826553444917273
+      cumulative_eff_mc: 0.980779600572973
+      cumulative_eff_sb: 0.25926363627313753
+    p3_TRGHOSTPROB:
+      expression: p3_TRGHOSTPROB < 0.5
+      cut: < 0.5
+      eff_mc: 0.9987384017063538
+      eff_sb: 0.9923397099348744
+      acc_mc: 0.9961512841388498
+      acc_sb: 0.9751896101749916
+      cumulative_eff_mc: 0.9795390412295762
+      cumulative_eff_sb: 0.25729387806925047
+    p1_PROBNN_MU:
+      expression: p1_PROBNN_MU < 0.5
+      cut: < 0.5
+      eff_mc: 0.96278789673061
+      eff_sb: 0.9234423130085813
+      acc_mc: 0.9590737513541155
+      acc_sb: 0.9004720875209983
+      cumulative_eff_mc: 0.9430798291667081
+      cumulative_eff_sb: 0.23758041828380078
+    p2_PROBNN_MU:
+      expression: p2_PROBNN_MU < 0.5
+      cut: < 0.5
+      eff_mc: 0.9629493813121968
+      eff_sb: 0.9369524496687125
+      acc_mc: 0.9243209236918066
+      acc_sb: 0.8444554193840972
+      cumulative_eff_mc: 0.9089065544539389
+      cumulative_eff_sb: 0.22280098910297183
+    p3_PROBNN_MU:
+      expression: p3_PROBNN_MU < 0.5
+      cut: < 0.5
+      eff_mc: 0.9622327934814057
+      eff_sb: 0.9214232965015904
+      acc_mc: 0.88950081078717
+      acc_sb: 0.7873193706385022
+      cumulative_eff_mc: 0.8746671165761886
+      cumulative_eff_sb: 0.20772622271300803
+    p1_PROBNN_E:
+      expression: p1_PROBNN_E < 0.9
+      cut: < 0.9
+      eff_mc: 0.9898163785736874
+      eff_sb: 0.9624600151576423
+      acc_mc: 0.8802423614428647
+      acc_sb: 0.7559277057819629
+      cumulative_eff_mc: 0.8655630650747809
+      cumulative_eff_sb: 0.19944385064329342
+    p2_PROBNN_E:
+      expression: p2_PROBNN_E < 0.9
+      cut: < 0.9
+      eff_mc: 0.9907516434420438
+      eff_sb: 0.9601125936062405
+      acc_mc: 0.8721647681014123
+      acc_sb: 0.7257591283902473
+      cumulative_eff_mc: 0.8576201771187927
+      cumulative_eff_sb: 0.19148417778382362
+    p3_PROBNN_E:
+      expression: p3_PROBNN_E < 0.9
+      cut: < 0.9
+      eff_mc: 0.9909602276932601
+      eff_sb: 0.960090461045481
+      acc_mc: 0.8640905390220763
+      acc_sb: 0.6992359945418998
+      cumulative_eff_mc: 0.8496805973210535
+      cumulative_eff_sb: 0.1844863181930446
+  V_K:
+    B_ENDVERTEX_CHI2:
+      expression: B_ENDVERTEX_CHI2 < 4
+      cut: < 4
+      eff_mc: 1.0
+      eff_sb: 0.9759120024586448
+      acc_mc: 1.0
+      acc_sb: 0.9759120024586448
+      cumulative_eff_mc: 0.8496805973210535
+      cumulative_eff_sb: 0.1800424122139969
+    B_MAXDOCA:
+      expression: B_MAXDOCA < 0.15
+      cut: < 0.15
+      eff_mc: 0.9989098441077074
+      eff_sb: 0.9735564542518264
+      acc_mc: 0.9989098441077074
+      acc_sb: 0.9524730317011751
+      cumulative_eff_mc: 0.8487543130113172
+      cumulative_eff_sb: 0.17571824279671686
+    B_IPCHI2_OWNPV:
+      expression: B_IPCHI2_OWNPV < 10
+      cut: < 10
+      eff_mc: 0.9994043076731401
+      eff_sb: 0.9673417138075249
+      acc_mc: 0.9983141517808475
+      acc_sb: 0.9220304198522009
+      cumulative_eff_mc: 0.8482481647992114
+      cumulative_eff_sb: 0.17010199742051965
+    B_FDCHI2_OWNPV:
+      expression: B_FDCHI2_OWNPV > 500
+      cut: '> 500'
+      eff_mc: 1.0
+      eff_sb: 0.9995826393022345
+      acc_mc: 0.9983141517808475
+      acc_sb: 0.921708619530883
+      cumulative_eff_mc: 0.8482481647992114
+      cumulative_eff_sb: 0.17004262966404635
+    B_DIRA_OWNPV:
+      expression: B_DIRA_OWNPV > 0.99996
+      cut: '> 0.99996'
+      eff_mc: 0.9909478126800704
+      eff_sb: 0.8824795777376879
+      acc_mc: 0.9893242590833347
+      acc_sb: 0.816089684468379
+      cumulative_eff_mc: 0.8406096274021364
+      cumulative_eff_sb: 0.15055738120289475
+    B_SUMIPCHI2_OWNPV:
+      expression: B_SUMIPCHI2_OWNPV > 500
+      cut: '> 500'
+      eff_mc: 0.9999649592748906
+      eff_sb: 0.997029941296688
+      acc_mc: 0.9892892183582253
+      acc_sb: 0.8140105680129878
+      cumulative_eff_mc: 0.8405798539778949
+      cumulative_eff_sb: 0.15017381266294502
+    p1_IPCHI2_OWNPV:
+      expression: p1_IPCHI2_OWNPV > 9
+      cut: '> 9'
+      eff_mc: 1.0
+      eff_sb: 0.9969988917106498
+      acc_mc: 0.9892892183582253
+      acc_sb: 0.8119263268686387
+      cumulative_eff_mc: 0.8405798539778949
+      cumulative_eff_sb: 0.14978929868799762
+    p1_TRCHI2DOF:
+      expression: p1_TRCHI2DOF < 3
+      cut: < 3
+      eff_mc: 0.9943934839824952
+      eff_sb: 0.9781638510771418
+      acc_mc: 0.9837761442743456
+      acc_sb: 0.7942771995504141
+      cumulative_eff_mc: 0.8358955018972287
+      cumulative_eff_sb: 0.14653327616973805
+    p2_IPCHI2_OWNPV:
+      expression: p2_IPCHI2_OWNPV > 9
+      cut: '> 9'
+      eff_mc: 1.0
+      eff_sb: 0.9820191244348335
+      acc_mc: 0.9837761442743456
+      acc_sb: 0.7826614891230738
+      cumulative_eff_mc: 0.8358955018972287
+      cumulative_eff_sb: 0.1443903365198015
+    p2_TRCHI2DOF:
+      expression: p2_TRCHI2DOF < 3
+      cut: < 3
+      eff_mc: 0.9885455763031257
+      eff_sb: 0.9500228274747838
+      acc_mc: 0.9726293002756538
+      acc_sb: 0.7452236768467608
+      cumulative_eff_mc: 0.8264242448301757
+      cumulative_eff_sb: 0.13748357237174214
+    p3_IPCHI2_OWNPV:
+      expression: p3_IPCHI2_OWNPV > 9
+      cut: '> 9'
+      eff_mc: 1.0
+      eff_sb: 0.990903375647689
+      acc_mc: 0.9726293002756538
+      acc_sb: 0.7394433291547021
+      cumulative_eff_mc: 0.8264242448301757
+      cumulative_eff_sb: 0.13641717730815858
+    p3_TRCHI2DOF:
+      expression: p3_TRCHI2DOF < 3
+      cut: < 3
+      eff_mc: 0.9922754668203267
+      eff_sb: 0.9686619241187306
+      acc_mc: 0.96512669168834
+      acc_sb: 0.7172677449514654
+      cumulative_eff_mc: 0.820049423884241
+      cumulative_eff_sb: 0.1323260854247236
+    B_PT:
+      expression: B_PT > 900
+      cut: '> 900'
+      eff_mc: 0.998532182959306
+      eff_sb: 0.9414730375794949
+      acc_mc: 0.9637562099951722
+      acc_sb: 0.6740310456671584
+      cumulative_eff_mc: 0.8188849521805726
+      cumulative_eff_sb: 0.12434950596294195
+    B_SUMPT:
+      expression: B_SUMPT > 4000
+      cut: '> 4000'
+      eff_mc: 0.9995911915403902
+      eff_sb: 0.9825921852412274
+      acc_mc: 0.9633746554328697
+      acc_sb: 0.6659058513246341
+      cumulative_eff_mc: 0.8185607526721648
+      cumulative_eff_sb: 0.12285051877408669
+    B_SUMP:
+      expression: B_SUMP > 20000
+      cut: '> 20000'
+      eff_mc: 0.9999415987914844
+      eff_sb: 0.9999965332986462
+      acc_mc: 0.9633396147077603
+      acc_sb: 0.6659053991461966
+      cumulative_eff_mc: 0.8185309792479233
+      cumulative_eff_sb: 0.1228504353533516
+    B_MCORR_OWNPV:
+      expression: B_MCORR_OWNPV > 4500 && B_MCORR_OWNPV < 6500
+      cut: '> 4500 and < 6500'
+      eff_mc: 0.9998209029605519
+      eff_sb: 0.3081782951636954
+      acc_mc: 0.963218918876828
+      acc_sb: 0.2274856964655774
+      cumulative_eff_mc: 0.8184284263422025
+      cumulative_eff_sb: 0.04196799858251487
+    p1_PT:
+      expression: p1_PT > 500
+      cut: '> 500'
+      eff_mc: 1.0
+      eff_sb: 0.9999241847486544
+      acc_mc: 0.963218918876828
+      acc_sb: 0.2274710760294332
+      cumulative_eff_mc: 0.8184284263422025
+      cumulative_eff_sb: 0.041965301312080254
+    p1_P:
+      expression: p1_P > 1500
+      cut: '> 1500'
+      eff_mc: 1.0
+      eff_sb: 1.0
+      acc_mc: 0.963218918876828
+      acc_sb: 0.2274710760294332
+      cumulative_eff_mc: 0.8184284263422025
+      cumulative_eff_sb: 0.041965301312080254
+    p1_ETA:
+      expression: p1_ETA > 1.8 && p1_ETA < 4.8
+      cut: '> 1.8 and < 4.8'
+      eff_mc: 0.9984659949229883
+      eff_sb: 0.99036905146077
+      acc_mc: 0.961836756941957
+      acc_sb: 0.22615704549020588
+      cumulative_eff_mc: 0.817254030163787
+      cumulative_eff_sb: 0.04172288065590499
+    p2_PT:
+      expression: p2_PT > 500
+      cut: '> 500'
+      eff_mc: 0.9999961065860989
+      eff_sb: 0.9997525076685695
+      acc_mc: 0.961832863528056
+      acc_sb: 0.22612072048906415
+      cumulative_eff_mc: 0.8172507220055378
+      cumulative_eff_sb: 0.041716179190185984
+    p2_P:
+      expression: p2_P > 1500
+      cut: '> 1500'
+      eff_mc: 1.0
+      eff_sb: 1.0
+      acc_mc: 0.961832863528056
+      acc_sb: 0.22612072048906415
+      cumulative_eff_mc: 0.8172507220055378
+      cumulative_eff_sb: 0.041716179190185984
+    p2_ETA:
+      expression: p2_ETA > 1.8 && p2_ETA < 4.8
+      cut: '> 1.8 and < 4.8'
+      eff_mc: 0.9907336749155129
+      eff_sb: 0.9171663364005601
+      acc_mc: 0.9537228823721792
+      acc_sb: 0.21546860231192805
+      cumulative_eff_mc: 0.81035982837275
+      cumulative_eff_sb: 0.039751009126728944
+    p3_PT:
+      expression: p3_PT > 500
+      cut: '> 500'
+      eff_mc: 1.0
+      eff_sb: 0.9998501782110585
+      acc_mc: 0.9537228823721792
+      acc_sb: 0.21544855573453447
+      cumulative_eff_mc: 0.81035982837275
+      cumulative_eff_sb: 0.03974731080747323
+    p3_P:
+      expression: p3_P > 1500
+      cut: '> 1500'
+      eff_mc: 1.0
+      eff_sb: 1.0
+      acc_mc: 0.9537228823721792
+      acc_sb: 0.21544855573453447
+      cumulative_eff_mc: 0.81035982837275
+      cumulative_eff_sb: 0.03974731080747323
+    p3_ETA:
+      expression: p3_ETA > 1.8 && p3_ETA < 4.8
+      cut: '> 1.8 and < 4.8'
+      eff_mc: 0.9948840541340269
+      eff_sb: 0.9618620647763699
+      acc_mc: 0.9490858264160347
+      acc_sb: 0.21055945174268817
+      cumulative_eff_mc: 0.806419811898122
+      cumulative_eff_sb: 0.03884533801275458
+  PID_LOOSE:
+    p1_PID_K:
+      expression: p1_PID_K < 15.0
+      cut: < 15.0
+      eff_mc: 0.9988636689953931
+      eff_sb: 0.7874531037597882
+      acc_mc: 0.9988636689953931
+      acc_sb: 0.7874531037597882
+      cumulative_eff_mc: 0.8055034520631329
+      cumulative_eff_sb: 0.03058888198474168
+    p2_PID_K:
+      expression: p2_PID_K < 15.0
+      cut: < 15.0
+      eff_mc: 0.9978216903846706
+      eff_sb: 0.7567880987883036
+      acc_mc: 0.9967099730480335
+      acc_sb: 0.5933432930054897
+      cumulative_eff_mc: 0.8037666689823775
+      cumulative_eff_sb: 0.023048620774399134
+    p3_PID_K:
+      expression: p3_PID_K < 15.0
+      cut: < 15.0
+      eff_mc: 0.9984206229719363
+      eff_sb: 0.774639629998418
+      acc_mc: 0.9951429028539548
+      acc_sb: 0.4677010981648099
+      cumulative_eff_mc: 0.8025029525312373
+      cumulative_eff_sb: 0.018168007247148555
+  PID_TIGHT:
+    P1_PID_PIK:
+      expression: P1_PID_PIK > 0.445
+      cut: P1_PID_PIK > 0.445
+      eff_mc: 0.8536789469995837
+      eff_sb: 0.7284036592215966
+      acc_mc: 0.8536789469995837
+      acc_sb: 0.7284036592215966
+      cumulative_eff_mc: 0.6850798754809235
+      cumulative_eff_sb: 0.013233642959587491
+    P2_PID_PIK:
+      expression: P2_PID_PIK > 0.445
+      cut: P2_PID_PIK > 0.445
+      eff_mc: 0.8874611988474048
+      eff_sb: 0.812329440142769
+      acc_mc: 0.7695098172584229
+      acc_sb: 0.5846168209708845
+      cumulative_eff_mc: 0.6175339003516572
+      cumulative_eff_sb: 0.010621322640203977
+    P3_PID_PIK:
+      expression: P3_PID_PIK > 0.445
+      cut: P3_PID_PIK > 0.445
+      eff_mc: 0.870885428904746
+      eff_sb: 0.7722797281143866
+      acc_mc: 0.6818532213716543
+      acc_sb: 0.44510172752359717
+      cumulative_eff_mc: 0.5471892233436879
+      cumulative_eff_sb: 0.008086611411367054
+  VETO:
+    B_M13_pipi:
+      expression: B_M13_pipi < 1786.9173 || B_M13_pipi > 1885.8500
+      cut: B_M13_pipi < 1786.9173 || B_M13_pipi > 1885.8500
+      eff_mc: 0.9825641149655998
+      eff_sb: 0.9834636003204809
+      acc_mc: 0.9825641149655998
+      acc_sb: 0.9834636003204809
+      cumulative_eff_mc: 0.5376484949534046
+      cumulative_eff_sb: 0.007952887973015728
+    B_M23_pipi:
+      expression: B_M23_pipi < 1786.9173 || B_M23_pipi > 1885.8500
+      cut: B_M23_pipi < 1786.9173 || B_M23_pipi > 1885.8500
+      eff_mc: 0.9819716334353047
+      eff_sb: 0.9855370977225915
+      acc_mc: 0.9648440806258539
+      acc_sb: 0.9692448411866045
+      cumulative_eff_mc: 0.5279522831254155
+      cumulative_eff_sb: 0.007837906393148244
+    B_M13_Kpi:
+      expression: B_M13_Kpi < 1821.7920 || B_M13_Kpi > 1888.9867
+      cut: B_M13_Kpi < 1821.7920 || B_M13_Kpi > 1888.9867
+      eff_mc: 0.9876364823525144
+      eff_sb: 0.9885596586122354
+      acc_mc: 0.9544635623858868
+      acc_sb: 0.9590836723255151
+      cumulative_eff_mc: 0.522272175411783
+      cumulative_eff_sb: 0.00775573696908333
+    B_M23_Kpi:
+      expression: B_M23_Kpi < 1821.7920 || B_M23_Kpi > 1888.9867
+      cut: B_M23_Kpi < 1821.7920 || B_M23_Kpi > 1888.9867
+      eff_mc: 0.9879085401980581
+      eff_sb: 0.9909529491460148
+      acc_mc: 0.9443248733419586
+      acc_sb: 0.9511335462995121
+      cumulative_eff_mc: 0.5167243940281128
+      cumulative_eff_sb: 0.007691447389239648
+    B_M13_piK:
+      expression: B_M13_piK < 1821.7920 || B_M13_piK > 1888.9867
+      cut: B_M13_piK < 1821.7920 || B_M13_piK > 1888.9867
+      eff_mc: 0.9865542967002406
+      eff_sb: 0.9889894880902849
+      acc_mc: 0.9343917391146633
+      acc_sb: 0.9434138088737436
+      cumulative_eff_mc: 0.5112890900249104
+      cumulative_eff_sb: 0.007629020872479672
+    B_M23_piK:
+      expression: B_M23_piK < 1821.7920 || B_M23_piK > 1888.9867
+      cut: B_M23_piK < 1821.7920 || B_M23_piK > 1888.9867
+      eff_mc: 0.9864212906424192
+      eff_sb: 0.9908119650772146
+      acc_mc: 0.9249120346299409
+      acc_sb: 0.9372277030256556
+      cumulative_eff_mc: 0.5061018978903875
+      cumulative_eff_sb: 0.0075789962383366

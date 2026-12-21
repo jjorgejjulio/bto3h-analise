@@ -1,0 +1,66 @@
+# Modelo de massa do B (MeV) usado pelo sPlot, pelo threshold do MVA e pelo fit final (fits/bmass.py): o mesmo do
+# estudo do PID tight (notebook 09, utils_selections/pid_tight.py).
+#
+#   sinal         Gauss + CB(cauda esq.) + CB(cauda dir.), media comum. A forma vem do MC de sinal; no dado flutuam a
+#                 media (mu), um fator de largura comum (scale) e os parametros de float_tails do canal
+#                 (a1, a2, n1, n2 = caudas; sig1, sig2, sigG = larguras; fG, fCB = fracoes).
+#   combinatorio  exp, ou exp2 = f_comb * exp(slope) + (1 - f_comb) * exp(slope2) (comb: exp2 no canal). O exp2 so
+#                 fica se melhorar o -log L em mais de 3; senao vira uma exponencial so.
+#   peakings      CB + CB de cada cross-feed (MC do canal de origem reconstruido na hipotese deste canal), forma do
+#                 MC. Com peak_float o dado ajusta, em comum aos peakings: shift (mu + d), shift_each (um d por
+#                 peaking), stretch (m_B + k (mu - m_B)) e scale (fator de largura).
+# channels.<CH>.data_params sobrescreve os data_params globais so naquele canal.
+# No fit simultaneo B-/B+ cada especie tem N e A_raw; a forma e comum as duas cargas, menos os parametros de
+# simultaneous.per_charge do FINAL_FIT/final_fit.yaml.
+
+range_mev: [5180, 5500] # intervalo do fit, igual em todos os canais (channels.<CH>.range_mev sobrescreve)
+comb: exp               # exp | exp2 (channels.<CH>.comb sobrescreve)
+
+fit_bins: 1000          # bins do fit (0 = nao binado)
+plot_bins: 100          # bins dos plots e do chi2
+min_peak_yield: 5.0     # peaking com rendimento menor que isso sai do modelo e o fit e refeito
+peak_start_fractions: [0.02, 0.10]   # chutes do rendimento de cada peaking (fracao do total); fica o fit de menor NLL
+
+data_params:            # [chute, min, max]
+  scale: [1.1, 0.7, 1.8]
+  slope: [-0.02, -0.10, -0.003]      # exponencial ingreme (1/MeV)
+  slope2: [-0.001, -0.003, 0.020]    # exponencial plana (1/MeV)
+  f_comb: [0.3, 0.0, 1.0]            # fracao da ingreme no combinatorio
+  mu_window: 25.0       # mu livre em m0(MC) +- isso
+  tail_factor: [0.25, 4.0]           # caudas livres: entre 0.25x e 4x o valor do MC
+  width_factor: [0.5, 2.0]           # larguras livres (sig1, sig2, sigG): entre 0.5x e 2x o valor do MC
+  peak_shift: [0.0, -30.0, 30.0]     # deslocamento dos peakings no dado (MeV)
+  peak_stretch: [1.0, 0.5, 2.0]      # distancia dos peakings ao m_B no dado
+  peak_scale: [1.0, 0.6, 1.8]        # fator de largura dos peakings no dado
+
+signal_mc:              # chute e limites do fit do MC de sinal (MeV)
+  m0: [5279.0, 5250.0, 5310.0]
+  sigG: [20.0, 5.0, 80.0]
+  sig1: [15.0, 5.0, 60.0]
+  sig2: [15.0, 5.0, 60.0]
+  a1: [1.5, 0.3, 5.0]
+  n1: [3.0, 0.5, 50.0]
+  a2: [-1.5, -5.0, -0.3]
+  n2: [3.0, 0.5, 50.0]
+  fG: [0.2, 0.0, 1.0]
+  fCB: [0.5, 0.0, 1.0]
+
+channels:               # peaks = canais de origem dos cross-feeds; float_tails = parametros do sinal livres no dado;
+                        # peak_float = [shift | shift_each, stretch, scale] livres nos peakings
+  KKK:
+    peaks: [KPIPI]
+    float_tails: [a1, a2, sig1, sig2]
+    peak_float: [shift, scale]
+    data_params: {peak_shift: [10.0, 0.0, 40.0], peak_scale: [1.2, 0.8, 2.5]}
+  KPIPI:
+    peaks: [PIPIPI, KPIK]
+    comb: exp2
+    float_tails: [a1, a2]
+  KPIK:
+    peaks: [KKK, KPIPI]
+    float_tails: [a1, a2, sig1, sig2]
+    peak_float: [shift_each, scale]
+  PIPIPI:
+    peaks: [KPIPI]
+    float_tails: [a1, a2]
+    peak_float: [stretch, scale]

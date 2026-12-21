@@ -1,0 +1,12 @@
+folder_prefix: "base_sel"
+
+# Veto do J/psi -> pi+ pi- (so no KPIPI: selection.stages, channels: [KPIPI]), igual ao notebook 09. O veto roda depois
+# da escolha do kaon (reconstruction.assign_kaon: p1 = kaon, p2 = pion de mesmo sinal, todas as massas ja trocadas), entao
+# o par pi+ pi- e sempre p2 com p3: B_M23_pipi. Corta 3050 < m(pi pi) < 3140 MeV.
+JPSI_M23_PIPI:
+  expr: "B_M23_pipi"
+  cuts:
+    - ["JPSI_M23_PIPI < 3050.0 || JPSI_M23_PIPI > 3140.0", true, "RUN3"]
+  range: [2800, 3400]
+  log_y: false
+  xlabel: '$m_{23}(\pi^{\pm}\pi^{\mp})$ [MeV/$c^2$]'

@@ -1,0 +1,15 @@
+channel: KKK
+stage: veto
+expression: (B_M13_KK < 1827.2301 || B_M13_KK > 1940.8219) && (B_M23_KK < 1827.2301
+  || B_M23_KK > 1940.8219) && (B_M13_piK < 1821.7920 || B_M13_piK > 1888.9867) &&
+  (B_M23_piK < 1821.7920 || B_M23_piK > 1888.9867) && (B_M13_Kpi < 1821.7920 || B_M13_Kpi
+  > 1888.9867) && (B_M23_Kpi < 1821.7920 || B_M23_Kpi > 1888.9867)
+source: steps/step_veto_windows.py
+units: MeV, MeV/c, MeV/c^2
+written: '2026-12-21T00:04:26'
+details:
+  veto_effective: ./RESULTS_KKK/VETO/veto_effective_KKK.yaml
+  settings: /home/jovyan/WORK_JORGE/btohhh-run-3-analysis/Analysis/study_selections/FINAL/configs/veto/veto_windows.yaml
+  n_sigma: 3.0
+  strip: true
+  override: {}

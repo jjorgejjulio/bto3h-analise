@@ -1,0 +1,44 @@
+produce:
+  - {src: KKK,    dst: KPIK}
+  - {src: KPIK,   dst: KKK}
+  - {src: KPIK,   dst: KPIPI}
+  - {src: KPIPI,  dst: KPIK}
+  - {src: KPIPI,  dst: PIPIPI}
+  - {src: PIPIPI, dst: KPIPI}
+  - {src: KKK,    dst: KPIPI}
+  - {src: KPIPI,  dst: KKK}
+  - {src: PIPIPI, dst: KPIK}
+  - {src: PPPI,   dst: PPK}
+  - {src: PPK,    dst: PPPI}
+
+use_in_fits:
+  KKK:    [KPIPI, KPIK]
+  KPIPI:  [PIPIPI, KPIK]
+  KPIK:   [KKK, KPIPI]
+  PIPIPI: [KPIPI]          # KPIK -> PIPIPI tirado (pedido do Jorge, 2026-11-12)
+  PPK:    [PPPI]
+  PPPI:   [PPK]
+
+fit:
+  min_events: 50
+  n_retries: 6
+  bounds:
+    sigma1: [15.0, 5.0, 80.0]
+    alpha1: [1.5, 0.1, 5.0]
+    n1: [2.0, 0.5, 30.0]
+    sigma2: [30.0, 10.0, 100.0]
+    alpha2: [-1.5, -5.0, -0.1]
+    n2: [2.0, 0.5, 30.0]
+    f: [0.5, 0.01, 0.99]
+  default: {range_mev: [5000.0, 5600.0], mass_guess_mev: auto}
+  pairs:
+    KKK_KPIK:      {range_mev: [5050.0, 5350.0], mass_guess_mev: 5230.0}
+    KKK_KPIPI:     {range_mev: [4890.0, 5250.0], mass_guess_mev: 5150.0}
+    KPIK_KPIPI:    {range_mev: [5050.0, 5350.0], mass_guess_mev: 5230.0}
+    KPIPI_KPIK:    {range_mev: [5250.0, 5530.0], mass_guess_mev: 5310.0}
+    KPIPI_PIPIPI:  {range_mev: [5050.0, 5350.0], mass_guess_mev: 5230.0}
+    PIPIPI_KPIPI:  {range_mev: [5200.0, 5550.0], mass_guess_mev: 5330.0}
+    KPIK_KKK:      {range_mev: [5250.0, 5530.0], mass_guess_mev: 5310.0}
+    KPIPI_KKK:     {range_mev: [5247.0, 5547.0], mass_guess_mev: 5397.0}
+    PPPI_PPK:      {range_mev: [5250.0, 5550.0], mass_guess_mev: 5330.0}
+    PPK_PPPI:      {range_mev: [5050.0, 5350.0], mass_guess_mev: 5230.0}

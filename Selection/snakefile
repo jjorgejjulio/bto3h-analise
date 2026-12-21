@@ -1,0 +1,119 @@
+configfile: "config.yaml"
+
+datasets = config["dataset"]
+campaigns_2024 = list(datasets["Data"]["2024"].keys())
+campaigns_2025 = list(datasets["Data"]["2025"].keys())
+campaigns_all = campaigns_2024 + campaigns_2025
+MC_blocks_2024 = list(datasets["MC"].keys())
+channels = ["KKK", "KPIK", "KPIPI", "PIPIPI", "PPPI", "PPK"]
+
+rule run_data_tight_selection:
+    input:
+        lambda wildcards: [ f for f in expand(
+            "output/{campaign}/BTo{channel}_Data_{campaign}_tightsel.root",
+            campaign=campaigns_all,
+            channel=channels,
+            ) if ("PPPI_Data_sprucing2024c2"  not in  f) and ("PPK_Data_sprucing2024c2"  not in f) 
+        ],
+
+rule run_data_loose_selection:
+    input:
+        script="Analysis/Selection/RunLooseSelection.py",
+        selection_yaml="Analysis/Selection/Cuts/BaseSel_BToHHH_loose.yaml",
+    output:
+        root_file="output/{campaign}/BToHHH_Data_{campaign}_loosesel.root",
+    resources:
+        tmpdir="scratch/tmp",
+    params:
+        campaign=lambda wc: wc.campaign,
+        input_type="Data",
+        branches="[*]",
+        year=lambda wc: "2024" if "24" in wc.campaign else "2025",
+        n_events=config["n_events"],
+        save_flag="--save_to_disk",
+        output_tree_path="DecayTree",
+        dask_address=config["dask_address"],
+    shell:
+        """
+        python {input.script} \
+            --input_type {params.input_type} \
+            --address {params.dask_address} \
+            --year {params.year} \
+            --campaign {params.campaign} \
+            --branches {params.branches} \
+            --range {params.n_events} \
+            --selection_yaml {input.selection_yaml} \
+            --output {output.root_file} {params.output_tree_path} \
+            {params.save_flag}
+        """
+
+
+rule run_data_pid_selection:
+    input:
+        script="Analysis/Selection/RunTightSelection.py",
+        selection_yaml="Analysis/Selection/Cuts/BaseSel_BTo{channel}_Run2.yaml",
+        input_files=rules.run_data_loose_selection.output.root_file,
+    output:
+        root_file="output/{campaign}/BTo{channel}_Data_{campaign}_tightsel.root",
+    params:
+        channel=lambda wc: wc.channel,
+        campaign=lambda wc: wc.campaign,
+        branches="[*]" ,
+        n_events=config["n_events"],
+        save_flag="--save_to_disk",
+        output_tree_path=lambda wc: "Turbo_BuToKpKpKm/DecayTree" if wc.channel in ["KKK","PIPIPI","KPIK","KPIPI"] else "Turbo_BuToPpPmKp/DecayTree" ,
+        dask_address=config["dask_address"],
+    resources:
+        tmpdir="scratch/tmp",
+    shell:
+        """
+        python {input.script} \
+            --input {input.input_files}\
+            --channel {params.channel} \
+            --address {params.dask_address} \
+            --branches {params.branches} \
+            --range {params.n_events} \
+            --selection_yaml {input.selection_yaml} \
+            --output {output.root_file} {params.output_tree_path} \
+            {params.save_flag}
+        """
+
+
+# rule run_mc_tight_selection:
+#     input: 
+#         expand(
+#             "output/{campaign}/BTo{channel}_MC_{blocks}_tightsel.root",
+#             blocks=MC_blocks_2024,
+#             channel=channels,
+#         ) 
+
+# rule run_mc_loose_selection:
+#     input:
+#         script="Analysis/Selection/RunLooseSelection.py",
+#         selection_yaml="Analysis/Selection/Cuts/BaseSel_BToHHH_loose.yaml",
+#     output:
+#         root_file="output/{campaign}/BToHHH_MC_{campaign}_loosesel.root",
+#     params:
+#         campaign=lambda wc: wc.campaign,
+#         input_type="MC",
+#         branches="[*]",
+#         year=lambda wc: "2024" if "24" in wc.campaign else "2025",
+#         n_events=config["n_events"],
+#         save_flag="--save_to_disk",
+#         output_tree_path="DecayTree",
+#         dask_address=config["dask_address"],
+#     resources:
+#         tmpdir="scratch/tmp",
+#     shell:
+#         """
+#         python {input.script} \
+#             --input_type {params.input_type} \
+#             --address {params.dask_address} \
+#             --year {params.year} \
+#             --campaign {params.campaign} \
+#             --branches {params.branches} \
+#             --range {params.n_events} \
+#             --selection_yaml {input.selection_yaml} \
+#             --output {output.root_file} {params.output_tree_path} \
+#             {params.save_flag}
+#         """

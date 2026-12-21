@@ -1,0 +1,37 @@
+# Fit final -- python run_final_fit.py --channel <CH|all>
+#
+# Entrada: dado e MC de sinal depois do corte do MVA (<data_root>/<CH>/MVA/FINAL/l5_*_mvacut*.root).
+# Modelo de massa: study_selections/FINAL/fits/mass_model.yaml (o mesmo do sPlot e do threshold do MVA).
+# Fit: simultaneo por categoria = bloco de run (os do sPlot) x carga do B (final_fit/catfit.py). Cada bloco usa a
+# forma do sinal do MC dele; mu e a largura mudam com o alinhamento de cada periodo e com a carga. Rendimentos por
+# especie e bloco, A_raw por especie comum aos blocos. Os plots sao projecoes desse fit:
+#   mass/FIT_SIMULTANEOUS (B- | B+), mass/FIT_ALL (todas as cargas), blocks/ (cada bloco), charges/ (cada carga
+#   ajustada sozinha, sem A_raw).
+
+final_pipeline_dir: "../study_selections/FINAL"
+results_root: "RESULTS_FINAL_FIT"
+n_threads: 16
+
+inputs:
+  data: "@data_root/{CH}/MVA/FINAL/l5_data_{CH}_mvacut*.root"
+  mc:   "@data_root/{CH}/MVA/FINAL/l5_mc_{CH}_mvacut*.root"
+  tree: "DecayTree"
+
+charge_branch: B_CHARGE     # sem ela no arquivo, usa o sinal de B_ID
+signal_mc_weight: false     # forma do sinal: false = MC sem peso (como no sPlot e no threshold); true = MC x w_mc
+fit_per_block: true         # plots de cada bloco de run
+separate_charges: true      # B- e B+ ajustados sozinhos (charges/), com mu(B-) - mu(B+) no summary
+simultaneous:               # grupo de cada parametro de forma (o que nao estiver em nenhum e comum a tudo)
+  per_category: [mu, scale]               # um valor por bloco x carga
+  per_charge: [a1, a2, n1, n2, sig1, sig2] # um valor por carga, comum aos blocos (so os parametros livres do sinal)
+  per_block: []                           # um valor por bloco, comum as cargas (ex.: [slope, f_comb]); invalido -> comum
+  fixed: {}                               # parametros fixos, ex.: {A_xf_KPIPI: 0.0}
+  channels: {}                            # por canal, sobrescreve os de cima, ex.: {KKK: {per_category: [mu, scale, a1]}}
+extra_float_tails: {}       # parametros do sinal livres so no fit final, alem das float_tails do mass_model.yaml
+dalitz: true                # Dalitz do dado e do MC por carga (RESULTS_FINAL_FIT/<CH>/dalitz/)
+
+plot:
+  show_yield: true
+  show_a_raw: true
+
+channels: [KKK, KPIPI, KPIK, PIPIPI]

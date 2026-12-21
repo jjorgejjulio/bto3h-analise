@@ -1,0 +1,82 @@
+channel: KPIPI
+source: media dos fits do D0 de todos os canais
+level: L3 (todas as amostras)
+sideband: m > 5500 MeV
+b_mass_window_mev: 40.0
+efficiency:
+  applied:
+    mc: 0.929317
+    sideband: 0.916795
+    data: 0.626911
+  no_strip:
+    mc: 0.929317
+    sideband: 0.916795
+    data: 0.626911
+  run2:
+    mc: 0.931943
+    sideband: 0.919024
+    data: 0.627364
+counts:
+  mc:
+    total: 174781
+    applied: 162427
+    no_strip: 162427
+    run2: 162886
+  sideband:
+    total: 793676
+    applied: 727638
+    no_strip: 727638
+    run2: 729407
+  data:
+    total: 35477065
+    applied: 22240962
+    no_strip: 22240962
+    run2: 22257049
+strip: []
+windows_mev:
+  applied:
+    B_M23_pipi:
+    - 1812.58
+    - 1900.5
+    B_M13_Kpi:
+    - 1812.58
+    - 1900.5
+    B_M23_Kpi:
+    - 1804.99
+    - 1905.79
+    B_M13_KK:
+    - 1804.99
+    - 1905.79
+  no_strip:
+    B_M23_pipi:
+    - 1812.58
+    - 1900.5
+    B_M13_Kpi:
+    - 1812.58
+    - 1900.5
+    B_M23_Kpi:
+    - 1804.99
+    - 1905.79
+    B_M13_KK:
+    - 1804.99
+    - 1905.79
+  run2:
+    B_M23_pipi:
+    - 1834.84
+    - 1894.84
+    B_M13_Kpi:
+    - 1834.84
+    - 1894.84
+    B_M23_Kpi:
+    - 1804.84
+    - 1924.84
+    B_M13_KK:
+    - 1804.84
+    - 1924.84
+l4_check:
+  l4_report: ./RESULTS_KPIPI/SELECTION/apply_L4_KPIPI.yaml
+  l4_data_in: 35477065
+  l4_data_out: 22240962
+  here_data_in: 35477065
+  here_data_out: 22240962
+  ok: true

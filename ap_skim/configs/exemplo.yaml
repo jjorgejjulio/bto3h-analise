@@ -1,0 +1,18 @@
+ap_path: /eos/lhcb/grid/prod/lhcb/anaprod/lhcb/LHCb/Collision25/REALDATA.ROOT/00416941
+cuts_yaml: cuts/OfflineSel_BToHHH_loose.yaml
+name: butohhh_collision25_sprucing25r1_magdown
+output_dir: /eos/user/j/jobarrei/dados_2025/data
+
+trees: null
+copy_trees: null
+max_part_gb: 49
+files_per_job: 2
+compression: 505
+job_flavour: workday
+merge_flavour: tomorrow
+cpus_per_job: 1
+disk_per_job_gb: 10
+lbconda_env: default
+tmp_dir: null
+ap_version: null
+ap_tags: null

@@ -1,0 +1,13 @@
+schemas:
+  run3:
+    rules: []
+
+  legacy_hlt2:
+    rules:
+      - ['^(p[123])_HLT2_(IPCHI2|IP)_OWNPV$', '\1_\2_OWNPV']
+      - ['^(p[123])_HLT2_(IPCHI2|IP)_BESTPV$', '\1_\2_OWNPV']
+      - ['^(p[123])_HLT2_(MINIPCHI2|MINIP)_BESTPV$', '\1_\2_BPV']
+      - ['^B_HLT2_(.+)_OWNPV$', 'B_\1_OWNPV']
+      - ['^B_HLT2_(MAX_IPCHI2|MIN_IPCHI2|SUM_IPCHI2|DLS|VDZ)_BESTPV$', 'B_\1_OWNPV']
+      - ['^B_CALIB_(Hlt[12]\w+Decision_T[OI]S)$', 'B_\1']
+      - ['^(B|p[123])_HLT2_(.+)$', '\1_\2']

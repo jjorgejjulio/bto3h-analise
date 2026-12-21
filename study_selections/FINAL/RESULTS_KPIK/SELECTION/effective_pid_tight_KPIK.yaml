@@ -1,0 +1,12 @@
+channel: KPIK
+stage: pid_tight
+expression: P1_PID_KPI > 0.5 && P3_PID_KPI > 0.5 && P2_PID_PIK > 0.375
+source: steps/step_pid_tight.py
+units: MeV, MeV/c, MeV/c^2
+written: '2026-12-20T23:39:14'
+details:
+  cuts:
+    K: 0.5
+    PI: 0.375
+  rule: max
+  summary: pid_tight_KPIK.yaml

@@ -1,0 +1,239 @@
+folder_prefix: "V_K"
+
+topology_FINAL:
+
+  B_ENDVERTEX_CHI2:
+    cuts:
+      - ["< 4", true, "RUN3"]
+      - ["< 12", true, "RUN2"]
+    range: [0, 15]
+    log_y: true
+    xlabel: '$B$ vertex $\chi^2$'
+    title: 'B Vertex Quality'
+
+  B_MAXDOCA:
+    cuts:
+      - ["< 0.15", true, "RUN3"]
+      - ["< 0.2", true, "RUN2"]
+    range: [0, 0.3]
+    log_y: false
+    xlabel: 'Max DOCA (mm)'
+    title: 'Maximum Distance of Closest Approach'
+
+  B_IPCHI2_OWNPV:
+    cuts:
+      - ["< 10", true, "RUN3"]
+      - ["< 10", true, "RUN2"]
+    range: [0.5, 19]
+    log_y: true
+    xlabel: '$B$ IP $\chi^2$ (own PV)'
+    title: 'B Impact Parameter (Own PV)'
+
+  B_FDCHI2_OWNPV:
+    cuts:
+      - ["> 500", true, "RUN3"]
+      - ["> 500", true, "RUN2"]
+    range: [500, 5000]
+    log_y: true
+    xlabel: '$B$ flight-distance $\chi^2$ (own PV)'
+    title: 'B Flight Distance Significance'
+
+  B_DIRA_OWNPV:
+    cuts:
+      - ["> 0.99996", true, "RUN3"]
+      - ["> 0.99998", true, "RUN2"]
+    range: [0.9999, 1.0]
+    log_y: true
+    xlabel: ''
+    title: 'B Direction Angle (DIRA)'
+
+  B_SUMIPCHI2_OWNPV:
+    cuts:
+      - ["> 500", true, "RUN3"]
+      - ["> 500", true, "RUN2"]
+    range: [490, 1000]
+    log_y: true
+    xlabel: 'Sum of daughters'' IP $\chi^2$'
+    title: 'Sum of Daughters'' Impact Parameter'
+
+  p1_IPCHI2_OWNPV:
+    cuts:
+      - ["> 9", true, "RUN3"]
+      - ["> 1", true, "RUN2"]
+    range: [0, 100]
+    log_y: false
+    xlabel: '$p_1$ IP $\chi^2$ (best PV)'
+    title: 'Track 1 Impact Parameter'
+
+  p1_TRCHI2DOF:
+    cuts:
+      - ["< 3", true, "RUN3"]
+      - ["< 3", true, "RUN2"]
+    range: [0.8, 4.3]
+    log_y: true
+    xlabel: '$p_1$ track fit $\chi^2$/ndf'
+    title: 'Track 1 Fit Quality'
+
+  p2_IPCHI2_OWNPV:
+    cuts:
+      - ["> 9", true, "RUN3"]
+      - ["> 1", true, "RUN2"]
+    range: [0, 100]
+    log_y: false
+    xlabel: '$p_2$ IP $\chi^2$ (best PV)'
+    title: 'Track 2 Impact Parameter'
+
+  p2_TRCHI2DOF:
+    cuts:
+      - ["< 3", true, "RUN3"]
+      - ["< 3", true, "RUN2"]
+    range: [0.8, 4.3]
+    log_y: true
+    xlabel: '$p_2$ track fit $\chi^2$/ndf'
+    title: 'Track 2 Fit Quality'
+
+  p3_IPCHI2_OWNPV:
+    cuts:
+      - ["> 9", true, "RUN3"]
+      - ["> 1", true, "RUN2"]
+    range: [0, 100]
+    log_y: false
+    xlabel: '$p_3$ IP $\chi^2$ (best PV)'
+    title: 'Track 3 Impact Parameter'
+
+  p3_TRCHI2DOF:
+    cuts:
+      - ["< 3", true, "RUN3"]
+      - ["< 3", true, "RUN2"]
+    range: [0.8, 4.3]
+    log_y: true
+    xlabel: '$p_3$ track fit $\chi^2$/ndf'
+    title: 'Track 3 Fit Quality'
+
+kinematics_FINAL:
+
+  B_PT:
+    cuts:
+      - ["> 900", true, "RUN3"]
+      - ["> 1000", true, "RUN2"]
+    range: [100, 10000]
+    log_y: true
+    xlabel: '$B$ $p_T$ (MeV/c)'
+    title: 'B Transverse Momentum'
+
+  B_SUMPT:
+    cuts:
+      - ["> 4000", true, "RUN3"]
+      - ["> 4500", true, "RUN2"]
+    range: [3000, 10000]
+    log_y: true
+    xlabel: 'Sum of daughters'' $p_T$ (MeV/c)'
+    title: 'Sum of Daughters'' Transverse Momentum'
+
+  B_SUMP:
+    cuts:
+      - ["> 20000", true, "RUN3"]
+      - ["> 20000", true, "RUN2"]
+    range: [19000, 200000]
+    log_y: true
+    xlabel: 'Sum of daughters'' momentum (MeV/c)'
+    title: 'Sum of Daughters'' Momentum'
+
+  max_TRACK_PT:
+    expr: "std::max({(double)p1_PT, (double)p2_PT, (double)p3_PT})"
+    cuts:
+      - ["> 1500", true, "RUN2"]
+    range: [1000, 3500]
+    log_y: true
+    xlabel: 'Max. track $p_T$ (MeV/c)'
+    title: 'Maximum Track Transverse Momentum'
+
+  B_MCORR_OWNPV:
+    cuts:
+      - ["> 4500 and < 6500", true, "RUN3"]
+      - ["> 4000 and < 7000", true, "RUN2"]
+    range: [3990, 7500]
+    log_y: false
+    xlabel: 'Corrected mass (MeV/c$^2$)'
+    title: 'B Corrected Mass'
+
+  p1_PT:
+    cuts:
+      - ["> 500", true, "RUN3"]
+      - ["> 100", true, "RUN2"]
+    range: [50, 5000]
+    log_y: false
+    xlabel: '$p_1$ $p_T$ (MeV/c)'
+    title: 'Track 1 Transverse Momentum'
+
+  p1_P:
+    cuts:
+      - ["> 1500", true, "RUN3"]
+      - ["> 1500 and < 100000", true, "RUN2"]
+    range: [1000, 150000]
+    log_y: true
+    xlabel: '$p_1$ momentum (MeV/c)'
+    title: 'Track 1 Momentum'
+
+  p1_ETA:
+    cuts:
+      - ["> 1.8 and < 4.8", true, "RUN3"]
+      - ["> 1.5 and < 5.5", true, "RUN2"]
+    range: [1, 6]
+    log_y: false
+    xlabel: '$p_1$ $\eta$'
+    title: 'Track 1 Pseudorapidity'
+
+  p2_PT:
+    cuts:
+      - ["> 500", true, "RUN3"]
+      - ["> 100", true, "RUN2"]
+    range: [50, 5000]
+    log_y: false
+    xlabel: '$p_2$ $p_T$ (MeV/c)'
+    title: 'Track 2 Transverse Momentum'
+
+  p2_P:
+    cuts:
+      - ["> 1500", true, "RUN3"]
+      - ["> 1500 and < 100000", true, "RUN2"]
+    range: [1000, 150000]
+    log_y: true
+    xlabel: '$p_2$ momentum (MeV/c)'
+    title: 'Track 2 Momentum'
+
+  p2_ETA:
+    cuts:
+      - ["> 1.8 and < 4.8", true, "RUN3"]
+      - ["> 1.5 and < 5.5", true, "RUN2"]
+    range: [1, 6]
+    log_y: false
+    xlabel: '$p_2$ $\eta$'
+    title: 'Track 2 Pseudorapidity'
+
+  p3_PT:
+    cuts:
+      - ["> 500", true, "RUN3"]
+      - ["> 100", true, "RUN2"]
+    range: [50, 5000]
+    log_y: false
+    xlabel: '$p_3$ $p_T$ (MeV/c)'
+    title: 'Track 3 Transverse Momentum'
+
+  p3_P:
+    cuts:
+      - ["> 1500", true, "RUN3"]
+      - ["> 1500 and < 100000", true, "RUN2"]
+    range: [1000, 150000]
+    log_y: true
+    xlabel: '$p_3$ momentum (MeV/c)'
+    title: 'Track 3 Momentum'
+
+  p3_ETA:
+    cuts:
+      - ["> 1.8 and < 4.8", true, "RUN3"]
+      - ["> 1.5 and < 5.5", true, "RUN2"]
+    range: [1, 6]
+    log_y: false
+    xlabel: '$p_3$ $\eta$'
+    title: 'Track 3 Pseudorapidity'

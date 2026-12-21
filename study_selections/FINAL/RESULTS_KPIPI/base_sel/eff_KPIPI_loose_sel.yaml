@@ -1,0 +1,198 @@
+p1_TRGHOSTPROB:
+  label: RUN3
+  cut: < 0.5
+  expression: p1_TRGHOSTPROB < 0.5
+  eff_mc: 0.9989662741025701
+  eff_sb: 0.9862208175252153
+  acc_mc: 0.9989662741025701
+  acc_sb: 0.9862208175252153
+  n_total_mc: 211855
+  n_pass_mc: 211636
+  n_acc_mc: 211636
+  n_total_sb: 11528623
+  n_pass_sb: 11369768
+  n_acc_sb: 11369768
+  n_total_dt: 100895889
+  n_acc_dt: 100345732
+  range:
+  - 0
+  - 1
+  log_y: true
+  xlabel: $p_1$ ghost probability
+  title: null
+p2_TRGHOSTPROB:
+  label: RUN3
+  cut: < 0.5
+  expression: p2_TRGHOSTPROB < 0.5
+  eff_mc: 0.9986972221566638
+  eff_sb: 0.9943286375137776
+  acc_mc: 0.9976634962592339
+  acc_sb: 0.9807364678331488
+  n_total_mc: 211855
+  n_pass_mc: 211579
+  n_acc_mc: 211360
+  n_total_sb: 11528623
+  n_pass_sb: 11463240
+  n_acc_sb: 11306541
+  n_total_dt: 100895889
+  n_acc_dt: 100094223
+  range:
+  - 0
+  - 1
+  log_y: true
+  xlabel: $p_2$ ghost probability
+  title: null
+p3_TRGHOSTPROB:
+  label: RUN3
+  cut: < 0.5
+  expression: p3_TRGHOSTPROB < 0.5
+  eff_mc: 0.9986641806896226
+  eff_sb: 0.99268472913027
+  acc_mc: 0.9963276769488565
+  acc_sb: 0.9736156694515902
+  n_total_mc: 211855
+  n_pass_mc: 211572
+  n_acc_mc: 211077
+  n_total_sb: 11528623
+  n_pass_sb: 11444288
+  n_acc_sb: 11224448
+  n_total_dt: 100895889
+  n_acc_dt: 99716988
+  range:
+  - 0
+  - 1
+  log_y: true
+  xlabel: $p_3$ ghost probability
+  title: null
+p1_PROBNN_MU:
+  label: RUN3
+  cut: < 0.5
+  expression: p1_PROBNN_MU < 0.5
+  eff_mc: 0.9943168676689245
+  eff_sb: 0.9498031985259645
+  acc_mc: 0.9906587052465129
+  acc_sb: 0.9238744297562683
+  n_total_mc: 211855
+  n_pass_mc: 210651
+  n_acc_mc: 209876
+  n_total_sb: 11528623
+  n_pass_sb: 10949923
+  n_acc_sb: 10651000
+  n_total_dt: 100895889
+  n_acc_dt: 95948352
+  range:
+  - 0
+  - 1
+  log_y: true
+  xlabel: $p_1$ ProbNN($\mu$)
+  title: null
+p2_PROBNN_MU:
+  label: RUN3
+  cut: < 0.5
+  expression: p2_PROBNN_MU < 0.5
+  eff_mc: 0.9619456703877652
+  eff_sb: 0.9114787602994737
+  acc_mc: 0.9529395105142668
+  acc_sb: 0.8427354246903555
+  n_total_mc: 211855
+  n_pass_mc: 203793
+  n_acc_mc: 201885
+  n_total_sb: 11528623
+  n_pass_sb: 10508095
+  n_acc_sb: 9715579
+  n_total_dt: 100895889
+  n_acc_dt: 87274802
+  range:
+  - 0
+  - 1
+  log_y: true
+  xlabel: $p_2$ ProbNN($\mu$)
+  title: null
+p3_PROBNN_MU:
+  label: RUN3
+  cut: < 0.5
+  expression: p3_PROBNN_MU < 0.5
+  eff_mc: 0.9623374477826816
+  eff_sb: 0.9168251923928816
+  acc_mc: 0.9172688867385712
+  acc_sb: 0.7840118459940966
+  n_total_mc: 211855
+  n_pass_mc: 203876
+  n_acc_mc: 194328
+  n_total_sb: 11528623
+  n_pass_sb: 10569732
+  n_acc_sb: 9038577
+  n_total_dt: 100895889
+  n_acc_dt: 81644971
+  range:
+  - 0
+  - 1
+  log_y: true
+  xlabel: $p_3$ ProbNN($\mu$)
+  title: null
+p1_PROBNN_E:
+  label: RUN3
+  cut: < 0.9
+  expression: p1_PROBNN_E < 0.9
+  eff_mc: 0.9993580514974865
+  eff_sb: 0.9642073472261171
+  acc_mc: 0.9166694201222534
+  acc_sb: 0.7551691993050688
+  n_total_mc: 211855
+  n_pass_mc: 211719
+  n_acc_mc: 194201
+  n_total_sb: 11528623
+  n_pass_sb: 11115983
+  n_acc_sb: 8706061
+  n_total_dt: 100895889
+  n_acc_dt: 80214906
+  range:
+  - 0
+  - 1
+  log_y: true
+  xlabel: $p_1$ ProbNN($e$)
+  title: null
+p2_PROBNN_E:
+  label: RUN3
+  cut: < 0.9
+  expression: p2_PROBNN_E < 0.9
+  eff_mc: 0.9906917467135541
+  eff_sb: 0.9575009088249308
+  acc_mc: 0.9079228717755068
+  acc_sb: 0.7216324967864766
+  n_total_mc: 211855
+  n_pass_mc: 209883
+  n_acc_mc: 192348
+  n_total_sb: 11528623
+  n_pass_sb: 11038667
+  n_acc_sb: 8319429
+  n_total_dt: 100895889
+  n_acc_dt: 77395173
+  range:
+  - 0
+  - 1
+  log_y: true
+  xlabel: $p_2$ ProbNN($e$)
+  title: null
+p3_PROBNN_E:
+  label: RUN3
+  cut: < 0.9
+  expression: p3_PROBNN_E < 0.9
+  eff_mc: 0.9908003115338321
+  eff_sb: 0.9603071416248063
+  acc_mc: 0.8994925774704396
+  acc_sb: 0.6955711015964352
+  n_total_mc: 211855
+  n_pass_mc: 209906
+  n_acc_mc: 190562
+  n_total_sb: 11528623
+  n_pass_sb: 11071019
+  n_acc_sb: 8018977
+  n_total_dt: 100895889
+  n_acc_dt: 75298921
+  range:
+  - 0
+  - 1
+  log_y: true
+  xlabel: $p_3$ ProbNN($e$)
+  title: null
