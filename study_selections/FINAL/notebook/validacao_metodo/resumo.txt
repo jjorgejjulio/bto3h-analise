@@ -1,0 +1,18 @@
+Validation of the signal MC correction with the production weights (production folds redone with seed 12346; classifier seed 12345; FAST = False)
+
+KKK: test AUC 0.8013 -> 0.5280 | fit AUC 0.8012 -> 0.5271 | median D_KS (11 features, test) 0.0311 -> 0.0041
+    negative signal sWeights 10.3%; n_eff data 1774256 of 2577022; n_eff corrected test MC 56146 of 279284; campaigns without reweighter: none
+PIPIPI: test AUC 0.8496 -> 0.5174 | fit AUC 0.8493 -> 0.5158 | median D_KS (11 features, test) 0.0211 -> 0.0057
+    negative signal sWeights 29.0%; n_eff data 206578 of 791364; n_eff corrected test MC 26741 of 152544; campaigns without reweighter: none
+KPIK: test AUC 0.8310 -> 0.5074 | fit AUC 0.8313 -> 0.5039 | median D_KS (11 features, test) 0.0171 -> 0.0074
+    negative signal sWeights 42.1%; n_eff data 73843 of 587528; n_eff corrected test MC 52149 of 198745; campaigns without reweighter: none
+KPIPI: test AUC 0.8684 -> 0.5183 | fit AUC 0.8683 -> 0.5227 | median D_KS (11 features, test) 0.0258 -> 0.0053
+    negative signal sWeights 24.8%; n_eff data 1581537 of 3966719; n_eff corrected test MC 22102 of 161726; campaigns without reweighter: none
+
+Limitations:
+- with these sample sizes the KS p-values are ~0; D_KS and the AUC are the meaningful numbers;
+- sWeights keep their sign in the ECDF, histograms, n_eff and AUC; only the classifier training sets them to 0;
+- the sWeights come from fits to the full data of each campaign (fixed target);
+- with 2 production folds, the test data of one fold is training data of the other model: the two folds are not independent of each other, and their spread is only a rough uncertainty;
+- the over-training control only probes the data side (the MC is always out of fold);
+- a fit AUC clearly below the test AUC (corrected) would signal over-training of the correction.
