@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Componentes de cada canal e o modo de origem de cada reflexão (misID).}
+\label{tab:tab_reflexoes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+canal & componente & modo & troca de identificação & tratamento no fit \\
+\midrule
+$B^{\pm}\to K^{\pm}K^+K^-$ & sinal & $B^{\pm}\to K^{\pm}K^+K^-$ & - & DSCB + Gaussiana; nL, nR do MC \\
+$B^{\pm}\to K^{\pm}K^+K^-$ & combinatório & - & - & exponencial \\
+$B^{\pm}\to K^{\pm}K^+K^-$ & misID KPIPI & $B^{\pm}\to K^{\pm}\pi^+\pi^-$ & $2\times$ $\pi \to K$ & forma do MC, delta e k livres; rendimento livre \\
+$B^{\pm}\to \pi^{\pm}\pi^+\pi^-$ & sinal & $B^{\pm}\to \pi^{\pm}\pi^+\pi^-$ & - & DSCB + Gaussiana; nL, nR do MC \\
+$B^{\pm}\to \pi^{\pm}\pi^+\pi^-$ & combinatório & - & - & exponencial \\
+$B^{\pm}\to \pi^{\pm}\pi^+\pi^-$ & misID KPIPI & $B^{\pm}\to K^{\pm}\pi^+\pi^-$ & $K \to \pi$ & forma do MC, posição e largura seguem o sinal; f vinculado a f0 \\
+$B^{\pm}\to \pi^{\pm}K^+K^-$ & sinal & $B^{\pm}\to \pi^{\pm}K^+K^-$ & - & DSCB + Gaussiana; nL, nR do MC \\
+$B^{\pm}\to \pi^{\pm}K^+K^-$ & combinatório & - & - & exponencial \\
+$B^{\pm}\to \pi^{\pm}K^+K^-$ & misID KKK & $B^{\pm}\to K^{\pm}K^+K^-$ & $K \to \pi$ & forma do MC, posição e largura seguem o sinal; f vinculado a f0 \\
+$B^{\pm}\to \pi^{\pm}K^+K^-$ & misID KPIPI & $B^{\pm}\to K^{\pm}\pi^+\pi^-$ & $\pi \to K$ & forma do MC, posição e largura seguem o sinal; rendimento livre \\
+$B^{\pm}\to K^{\pm}\pi^+\pi^-$ & sinal & $B^{\pm}\to K^{\pm}\pi^+\pi^-$ & - & DSCB + Gaussiana; nL, nR do MC \\
+$B^{\pm}\to K^{\pm}\pi^+\pi^-$ & combinatório & - & - & exponencial \\
+$B^{\pm}\to K^{\pm}\pi^+\pi^-$ & misID PIPIPI & $B^{\pm}\to \pi^{\pm}\pi^+\pi^-$ & $\pi \to K$ & forma do MC, delta e k livres; f vinculado a f0 \\
+$B^{\pm}\to K^{\pm}\pi^+\pi^-$ & misID KPIK & $B^{\pm}\to \pi^{\pm}K^+K^-$ & $K \to \pi$ & forma do MC, posição e largura seguem o sinal; f vinculado a f0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

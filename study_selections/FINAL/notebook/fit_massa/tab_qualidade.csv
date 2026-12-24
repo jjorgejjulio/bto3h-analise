@@ -1,0 +1,32 @@
+fit,canal,status,covQual,EDM,-lnL,chi2/ndf,parametros livres,no limite,inicios no minimo,valido
+MC de sinal,PIPIPI,0,3,2.2e-04,637015.64,1.11,8,-,18/24,sim
+MC de sinal,KPIPI,0,3,2.4e-04,696573.88,1.23,8,-,14/24,sim
+MC de sinal,KPIK,0,3,1.3e-04,812968.91,0.95,8,-,17/24,sim
+MC de sinal,KKK,0,3,7.1e-04,1183182.70,1.21,8,-,10/24,sim
+MC de misID,KPIPI -> PIPIPI,0,3,4.7e-06,10340.58,1.79,6,nL,16/24,sim
+MC de misID,PIPIPI -> KPIPI,0,3,2.2e-06,237037.56,2.01,6,-,23/24,sim
+MC de misID,KPIK -> KPIPI,0,3,9.5e-07,160247.31,2.03,6,-,24/24,sim
+MC de misID,KKK -> KPIPI,0,3,1.2e-05,51874.99,0.93,6,-,24/24,sim
+MC de misID,KKK -> KPIK,0,3,4.8e-06,36528.88,1.48,6,nL,21/24,sim
+MC de misID,KPIPI -> KPIK,0,3,2.3e-06,23414.65,1.55,6,-,24/24,sim
+MC de misID,KPIPI -> KKK,0,3,6.7e-06,25461.50,1.22,6,-,23/24,sim
+"MC de sinal, por carga",PIPIPI B-,0,3,3.4e-04,318886.17,1.61,8,-,10/24,sim
+"MC de sinal, por carga",PIPIPI B+,0,3,5.8e-05,318126.71,1.12,8,-,11/24,sim
+"MC de sinal, por carga",KPIPI B-,0,3,2.2e-04,345670.80,1.06,8,-,13/24,sim
+"MC de sinal, por carga",KPIPI B+,0,3,6.3e-05,350899.11,1.10,8,-,18/24,sim
+"MC de sinal, por carga",KPIK B-,0,3,6.7e-05,406161.72,0.90,8,-,22/24,sim
+"MC de sinal, por carga",KPIK B+,0,3,6.3e-05,406803.04,1.34,8,-,17/24,sim
+"MC de sinal, por carga",KKK B-,0,3,1.9e-04,589759.18,1.20,8,-,17/24,sim
+"MC de sinal, por carga",KKK B+,0,3,2.4e-04,593416.29,1.10,8,-,14/24,sim
+"dados, total",PIPIPI,0,3,5.9e-06,-81.43,1.27,10,-,5/24,sim
+"dados, total",KPIPI,0,3,8.8e-05,-684.62,0.97,13,-,6/24,sim
+"dados, total",KPIK,0,3,9.9e-05,-6.12,1.31,11,rG,15/24,sim
+"dados, total",KKK,0,3,8.7e-08,789.80,1.65,12,rG,14/24,sim
+"dados, por carga",PIPIPI B-,0,3,4.5e-07,-19.22,1.06,6,-,24/24,sim
+"dados, por carga",PIPIPI B+,0,3,6.7e-06,-6.38,1.35,6,-,23/24,sim
+"dados, por carga",KPIPI B-,0,3,1.6e-09,-319.33,1.35,6,-,24/24,sim
+"dados, por carga",KPIPI B+,0,3,3.4e-08,-283.70,1.60,6,-,24/24,sim
+"dados, por carga",KPIK B-,0,3,1.2e-06,36.11,1.12,6,-,24/24,sim
+"dados, por carga",KPIK B+,0,3,5.6e-07,20.15,1.15,6,-,24/24,sim
+"dados, por carga",KKK B-,0,3,6.3e-07,507.39,1.70,6,-,23/24,sim
+"dados, por carga",KKK B+,0,3,5.9e-09,378.19,1.78,6,-,24/24,sim

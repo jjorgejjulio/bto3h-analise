@@ -1,0 +1,15 @@
+canal,componente,modo,troca de identificacao,tratamento no fit
+KKK,sinal,$B^{\pm}\to K^{\pm}K^+K^-$,-,"DSCB + Gaussiana; nL, nR do MC"
+KKK,combinatório,-,-,exponencial
+KKK,misID KPIPI,$B^{\pm}\to K^{\pm}\pi^+\pi^-$,$2\times$ $\pi \to K$,"forma do MC, delta e k livres; rendimento livre"
+PIPIPI,sinal,$B^{\pm}\to \pi^{\pm}\pi^+\pi^-$,-,"DSCB + Gaussiana; nL, nR do MC"
+PIPIPI,combinatório,-,-,exponencial
+PIPIPI,misID KPIPI,$B^{\pm}\to K^{\pm}\pi^+\pi^-$,$K \to \pi$,"forma do MC, posição e largura seguem o sinal; f vinculado a f0"
+KPIK,sinal,$B^{\pm}\to \pi^{\pm}K^+K^-$,-,"DSCB + Gaussiana; nL, nR do MC"
+KPIK,combinatório,-,-,exponencial
+KPIK,misID KKK,$B^{\pm}\to K^{\pm}K^+K^-$,$K \to \pi$,"forma do MC, posição e largura seguem o sinal; f vinculado a f0"
+KPIK,misID KPIPI,$B^{\pm}\to K^{\pm}\pi^+\pi^-$,$\pi \to K$,"forma do MC, posição e largura seguem o sinal; rendimento livre"
+KPIPI,sinal,$B^{\pm}\to K^{\pm}\pi^+\pi^-$,-,"DSCB + Gaussiana; nL, nR do MC"
+KPIPI,combinatório,-,-,exponencial
+KPIPI,misID PIPIPI,$B^{\pm}\to \pi^{\pm}\pi^+\pi^-$,$\pi \to K$,"forma do MC, delta e k livres; f vinculado a f0"
+KPIPI,misID KPIK,$B^{\pm}\to \pi^{\pm}K^+K^-$,$K \to \pi$,"forma do MC, posição e largura seguem o sinal; f vinculado a f0"
